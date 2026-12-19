@@ -369,7 +369,7 @@ html{scroll-padding-top:0}
   <div class="track" id="track"></div>
   <div class="tprog" aria-hidden="true"><i id="tbar"></i></div>
   <script id="projeler-veri" type="application/json">[{"no": "1", "ad": "Nalçakan Rezidans", "etiket": "Proje 1", "aciklama": "", "gorseller": ["img/projeler/1/1", "img/projeler/1/2", "img/projeler/1/3"]}, {"no": "2", "ad": "3 Katlı Apartman Projesi", "etiket": "Proje 2", "aciklama": "", "gorseller": ["img/projeler/2/img_3103", "img/projeler/2/img_3102", "img/projeler/2/img_3104", "img/projeler/2/img_3105", "img/projeler/2/img_3106"]}, {"no": "3", "ad": "Halalca Villa Projesi", "etiket": "Proje 3", "aciklama": "", "gorseller": ["img/projeler/3/1_1", "img/projeler/3/2_1", "img/projeler/3/3_1"]}, {"no": "4", "ad": "Mutfak Çalışmaları", "etiket": "Proje 4", "aciklama": "", "gorseller": ["img/projeler/4/modern_zarafetli_mutfak_ve_yemek_alani", "img/projeler/4/luks_modern_l-seklinde_mutfak"]}]</script>
-  <p class="note" style="margin-top:14px">Proje kartına dokunun, tüm görselleri açılsın. Hikâye kartlarındaki görseller temsilidir.</p>
+  <p class="note" style="margin-top:14px">Proje kartına dokunun, tüm görselleri açılsın.</p>
  </div>
 </section>
 
@@ -453,7 +453,7 @@ const story=[
  ["hikaye_5_anahtar","Anahtar","Mutlu son","Siz sadece anahtarı alırsınız."]
 ];
 const track=document.getElementById('track');
-track.innerHTML=story.map(([f,s,b,d,w])=>`<figure class="card${w?' wide':''}"><img src="img/${f}.jpg" alt="${b}" loading="lazy" draggable="false"><figcaption><small>${s}</small><b>${b}</b><span>${d}</span></figcaption></figure>`).join('');
+track.innerHTML=''; /* 19 Ara: hikâye kartları kaldırıldı, sadece gerçek projeler */
 /* gerçek projeler: veri araclar/projeleri_al.py ile güncellenir */
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const PRJ=(()=>{try{return JSON.parse(document.getElementById('projeler-veri').textContent)||[]}catch(e){return[]}})();
