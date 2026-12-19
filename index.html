@@ -539,7 +539,21 @@ if(ac&&!reduce){
   try{localStorage.setItem('ebAcilis',Date.now())}catch(e){}
   scrollTo(0,0);H.classList.remove('lock');
   /* telefonda küçülme hareketi yerine sade bir solma: sayfa düzeni kare kare yeniden hesaplanmaz */
-  if(tel){ac.classList.add('gone');setTimeout(go,150);setTimeout(()=>ac.remove(),500);return}
+  if(tel){
+   /* telefon: video, sayfadaki ana görselin tam yerine ve boyuna kayar (sadece transform: telefonu yormaz), gri zemin erir, sonra perde kalkar */
+   const el=ac.querySelector('video,.anim'),r=document.querySelector('.hero .bg').getBoundingClientRect();
+   if(!el||el.classList.contains('kare')){ac.classList.add('gone');setTimeout(go,150);setTimeout(()=>ac.remove(),500);return}
+   const vr=el.getBoundingClientRect(),sc=r.width/vr.width,dx=r.left+r.width/2-(vr.left+vr.width/2),dy=r.top+r.height/2-(vr.top+vr.height/2);
+   const zemin=getComputedStyle(ac).backgroundColor;ac.style.animation='none';ac.style.background=zemin;
+   ac.querySelectorAll('.acb,button').forEach(x=>{x.style.transition='opacity .2s';x.style.opacity=0});
+   el.style.willChange='transform';void el.offsetWidth;
+   el.style.transition='transform .8s cubic-bezier(.65,0,.35,1)';
+   el.style.transform=`translate(${dx}px,${dy}px) translate(-50%,-50%) scale(${sc})`;
+   ac.style.transition='background-color .8s ease';ac.style.backgroundColor='rgba(195,185,169,0)';
+   setTimeout(go,250);
+   setTimeout(()=>{ac.style.transition='opacity .3s';ac.style.opacity=0},850);
+   setTimeout(()=>ac.remove(),1200);
+   return}
   if(hv&&innerWidth>=900&&v.isConnected&&v.currentTime>0&&!v.ended){try{hv.currentTime=v.currentTime;hv.play().catch(()=>{})}catch(e){}}
   const r=document.querySelector('.hero .bg').getBoundingClientRect();
   ac.classList.add('fly');
