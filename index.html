@@ -290,6 +290,8 @@ html{scroll-padding-top:0}
 .contact .cc b{font-size:16px}
 .contact .map{aspect-ratio:auto;height:clamp(110px,calc(100svh - 470px),340px)}
 }
+/* telefon: video oynarken her karede yeniden çizilen bulanıklık efektleri kapalı (donmayı önler) */
+@media(max-width:899px){#ac button,.top.on,.card figcaption small,.card.proj .adet{-webkit-backdrop-filter:none;backdrop-filter:none}#ac button{background:rgba(255,255,255,.85)}.top.on{background:rgba(248,246,242,.98)}#ac video{transition:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .rv,.fade,.line>span,.path>div{opacity:1!important;transform:none!important}}
 </style>
 <script>document.documentElement.classList.add('js')</script>
@@ -297,7 +299,7 @@ html{scroll-padding-top:0}
 <body>
 
 <div id="ac" aria-hidden="true">
- <video data-tel="img/hero_plan_ev_fhd.mp4" data-pc="img/hero_plan_ev_2k.mp4" muted playsinline preload="auto" disablepictureinpicture></video>
+ <video data-tel="img/hero_plan_ev_tel.mp4" data-pc="img/hero_plan_ev_2k.mp4" muted playsinline preload="auto" disablepictureinpicture></video>
  <div class="acb"><img src="img/logo_mark.png" alt=""><img src="img/logo_yazi_koyu.png" alt=""></div>
  <button type="button">Geç ›</button>
 </div>
@@ -312,7 +314,7 @@ html{scroll-padding-top:0}
 
 <main>
 <section class="hero" id="giris">
- <div class="bg" role="img" aria-label="Mimari plan kâğıdının üstünde kolonların yükselip modern, ahşap detaylı üç katlı bir eve dönüştüğü animasyon (temsili)"><video id="herov" src="img/hero_plan_ev_2k.mp4" poster="img/hero_plan_ev_son2.jpg" muted playsinline preload="metadata" aria-hidden="true"></video></div>
+ <div class="bg" role="img" aria-label="Mimari plan kâğıdının üstünde kolonların yükselip modern, ahşap detaylı üç katlı bir eve dönüştüğü animasyon (temsili)"><video id="herov" data-src="img/hero_plan_ev_2k.mp4" poster="img/hero_plan_ev_son2.jpg" muted playsinline preload="none" aria-hidden="true"></video></div>
  <div class="in">
   <div class="kicker fade" style="color:#9fd6f7;transition-delay:.05s">Balıkesir · Mimarlık ofisi</div>
   <h1><span class="line"><span>Çizimden ruhsata, şantiyeden</span></span><span class="line"><span style="transition-delay:.12s">iç mimariye kadar</span></span><span class="line"><span style="transition-delay:.24s">tek ofis, tek muhatap.</span></span></h1>
@@ -524,17 +526,20 @@ addEventListener('scroll',onScroll,{passive:true});onScroll();
 const go=()=>document.body.classList.add('go');
 /* açılış: her yüklemede tam ekran oynar, sonra ana görsele küçülür */
 const hv=document.getElementById('herov'),ac=document.getElementById('ac'),H=document.documentElement;
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,tel=innerWidth<900;
+if(hv&&!tel&&hv.dataset.src){hv.src=hv.dataset.src;hv.preload='metadata'}
 let seen=0;try{seen=+localStorage.getItem('ebAcilis')||0}catch(e){}
 const force=/acilis/.test(location.search+location.hash);
 if(ac&&!reduce){
  H.classList.add('lock');const v=ac.querySelector('video');let done=false,swapped=false;
- /* ekran boyutuna göre: telefona 1080p, bilgisayara 1440p (yapay zekâyla büyütülmüş) */
- v.src=innerWidth<900?v.dataset.tel:v.dataset.pc;
+ /* ekran boyutuna göre: telefona hafif 720p, bilgisayara 1440p (yapay zekâyla büyütülmüş) */
+ v.src=tel?v.dataset.tel:v.dataset.pc;
  const fin=()=>{
   if(done)return;done=true;
   try{localStorage.setItem('ebAcilis',Date.now())}catch(e){}
   scrollTo(0,0);H.classList.remove('lock');
+  /* telefonda küçülme hareketi yerine sade bir solma: sayfa düzeni kare kare yeniden hesaplanmaz */
+  if(tel){ac.classList.add('gone');setTimeout(go,150);setTimeout(()=>ac.remove(),500);return}
   if(hv&&innerWidth>=900&&v.isConnected&&v.currentTime>0&&!v.ended){try{hv.currentTime=v.currentTime;hv.play().catch(()=>{})}catch(e){}}
   const r=document.querySelector('.hero .bg').getBoundingClientRect();
   ac.classList.add('fly');
@@ -554,13 +559,16 @@ if(ac&&!reduce){
  };
  v.addEventListener('ended',fin);v.addEventListener('error',toImg);
  ac.querySelector('button').addEventListener('click',()=>{v.pause();fin()});
- const st=()=>{if(!done&&!swapped)v.play().catch(toImg)};
- if(v.readyState>=3)st();else v.addEventListener('canplay',st,{once:true});
- setTimeout(()=>{if(!swapped&&v.currentTime<.05)toImg()},1500);
+ /* telefonda video tamamen inmeden başlamaz: yarıda takılmasın. En fazla 4 sn bekler */
+ let basladi=false;
+ const st=()=>{if(done||swapped||basladi)return;basladi=true;v.play().catch(toImg);setTimeout(()=>{if(!swapped&&v.currentTime<.05)toImg()},1500)};
+ if(tel){v.addEventListener('canplaythrough',st,{once:true});setTimeout(st,4000)}
+ else if(v.readyState>=3)st();else v.addEventListener('canplay',st,{once:true});
+ setTimeout(st,5000);
  setTimeout(fin,17000);
 }else{
  if(ac)ac.remove();H.classList.remove('lock');setTimeout(go,150);
- if(hv&&!reduce&&innerWidth>=900)hv.play().catch(()=>{});
+ if(hv&&!reduce&&!tel)hv.play().catch(()=>{});
 }
 }
 </script>
