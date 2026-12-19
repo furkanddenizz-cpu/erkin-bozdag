@@ -543,7 +543,7 @@ mb.addEventListener('click',()=>{const o=tb.classList.toggle('open');mb.setAttri
 links.forEach(a=>a.addEventListener('click',closeM));
 addEventListener('keydown',e=>{if(e.key==='Escape')closeM()});
 const spy=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)links.forEach(a=>a.classList.toggle('act',a.getAttribute('href')==='#'+e.target.id))},{rootMargin:'-45% 0px -50% 0px'});
-['giris','hizmetler','hakkimizda','isler','video','iletisim'].forEach(id=>{const s=document.getElementById(id);if(s)spy.observe(s)});
+['giris','hizmetler','hakkimizda','isler','video','sss','iletisim'].forEach(id=>{const s=document.getElementById(id);if(s)spy.observe(s)});
 
 /* harita: kendi alan adında yayındayken Google haritasını göm */
 const framed=(()=>{try{return window.top!==window.self}catch(e){return true}})();
