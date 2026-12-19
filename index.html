@@ -84,7 +84,7 @@ html:not(.js) #ac{display:none}
 
 /* hero */
 .hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:#fff;background:#141a3d;overflow:hidden}
-.hero .bg{position:absolute;inset:0;background:#c3b9a9 url(img/hero_plan_ev_son.jpg) 50% 50%/cover}
+.hero .bg{position:absolute;inset:0;background:#c3b9a9 url(img/hero_plan_ev_son2.jpg) 50% 50%/cover}
 .hero .bg video,.hero .bg img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block}
 @media(max-width:899px){.hero{flex-direction:column;align-items:stretch;justify-content:flex-start;padding-top:62px;min-height:auto}.hero .bg{position:relative;inset:auto;width:100%;aspect-ratio:4/3;flex:none;background:#c3b9a9}.hero .bg video,.hero .bg img{object-fit:contain}.hero::after{background:linear-gradient(180deg,rgba(12,14,36,.6),transparent 70px)}.hero .in.in{padding-top:26px}}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,14,36,.55),rgba(12,14,36,.1) 30%,rgba(12,14,36,.35) 55%,rgba(12,14,36,.88))}
@@ -297,7 +297,7 @@ html{scroll-padding-top:0}
 <body>
 
 <div id="ac" aria-hidden="true">
- <video src="img/hero_plan_ev_hd.mp4" muted playsinline preload="auto" disablepictureinpicture></video>
+ <video data-tel="img/hero_plan_ev_fhd.mp4" data-pc="img/hero_plan_ev_2k.mp4" muted playsinline preload="auto" disablepictureinpicture></video>
  <div class="acb"><img src="img/logo_mark.png" alt=""><img src="img/logo_yazi_koyu.png" alt=""></div>
  <button type="button">Geç ›</button>
 </div>
@@ -312,7 +312,7 @@ html{scroll-padding-top:0}
 
 <main>
 <section class="hero" id="giris">
- <div class="bg" role="img" aria-label="Mimari plan kâğıdının üstünde kolonların yükselip modern, ahşap detaylı üç katlı bir eve dönüştüğü animasyon (temsili)"><video id="herov" src="img/hero_plan_ev_hd.mp4" poster="img/hero_plan_ev_son.jpg" muted playsinline preload="metadata" aria-hidden="true"></video></div>
+ <div class="bg" role="img" aria-label="Mimari plan kâğıdının üstünde kolonların yükselip modern, ahşap detaylı üç katlı bir eve dönüştüğü animasyon (temsili)"><video id="herov" src="img/hero_plan_ev_2k.mp4" poster="img/hero_plan_ev_son2.jpg" muted playsinline preload="metadata" aria-hidden="true"></video></div>
  <div class="in">
   <div class="kicker fade" style="color:#9fd6f7;transition-delay:.05s">Balıkesir · Mimarlık ofisi</div>
   <h1><span class="line"><span>Çizimden ruhsata, şantiyeden</span></span><span class="line"><span style="transition-delay:.12s">iç mimariye kadar</span></span><span class="line"><span style="transition-delay:.24s">tek ofis, tek muhatap.</span></span></h1>
@@ -529,6 +529,8 @@ let seen=0;try{seen=+localStorage.getItem('ebAcilis')||0}catch(e){}
 const force=/acilis/.test(location.search+location.hash);
 if(ac&&!reduce){
  H.classList.add('lock');const v=ac.querySelector('video');let done=false,swapped=false;
+ /* ekran boyutuna göre: telefona 1080p, bilgisayara 1440p (yapay zekâyla büyütülmüş) */
+ v.src=innerWidth<900?v.dataset.tel:v.dataset.pc;
  const fin=()=>{
   if(done)return;done=true;
   try{localStorage.setItem('ebAcilis',Date.now())}catch(e){}
@@ -546,8 +548,8 @@ if(ac&&!reduce){
   if(swapped||done)return;swapped=true;v.pause();
   const tel=innerWidth<900,im=new Image();im.alt='';im.className=tel?'anim kare':'anim';if(tel){v.removeAttribute('src');v.load()}
   im.onload=()=>{if(done)return;v.replaceWith(im);setTimeout(fin,6900)};
-  /* önce daha net AVIF; desteklemeyen eski telefonlarda WebP */ const b=tel?'img/hero_plan_ev_kare':'img/hero_plan_ev';let yedek=false; im.onerror=()=>{if(yedek||done)return fin();yedek=true;im.src=b+'.webp'};
-  im.src=b+(tel?'.webp':'.avif');
+  /* önce daha net AVIF; desteklemeyen eski telefonlarda WebP */ const a=tel?'img/hero_plan_ev_kare2.avif':'img/hero_plan_ev2.avif',w=tel?'img/hero_plan_ev_kare.webp':'img/hero_plan_ev.webp';let yedek=false; im.onerror=()=>{if(yedek||done)return fin();yedek=true;im.src=w};
+  im.src=a;
   setTimeout(()=>{if(!im.complete)fin()},9000);
  };
  v.addEventListener('ended',fin);v.addEventListener('error',toImg);
