@@ -218,13 +218,14 @@ function koltukPaneli() {
     <div class="renkSira" role="group" aria-label="${t.ad} rengi">${t.renkler.map(([ad, r], i) => `<button type="button" data-krenk="${i}" aria-pressed="${i === renkNo[n]}"><i style="background:${r}"></i>${ad}</button>`).join('')}</div>`;
 }
 function koltukAc() {
-  if (!uc || !ucOda || secici || uc.durum().gecis) return;
+  if (koltukKapali || !uc || !ucOda || secici || uc.durum().gecis) return;
   secici = true; $('#renkler').hidden = true; $('#renkAc').setAttribute('aria-expanded', false); ipucu.classList.add('git');
   cizPanel(); koltukDugme(); uc.gor(...ucOda.uc.koltuk); panel.querySelector('[aria-pressed=true]').focus({ preventScroll: true });
   takimlar.forEach((_, i) => i && uc.takimGetir(i).catch(() => {}));
 }
 function koltukKapat() { if (!secici) return; secici = false; cizPanel(); koltukDugme(); $('#koltukAc').focus({ preventScroll: true }); }
-const koltukDugme = () => { $('#koltukAc').hidden = !ucOda || secici; $('#koltukNokta').hidden = !ucOda || secici; };
+const koltukKapali = P.koltukSecimi === false; // proje ayarında kapatılabilir
+const koltukDugme = () => { $('#koltukAc').hidden = $('#koltukNokta').hidden = koltukKapali || !ucOda || secici; };
 async function takimKoy(i) {
   const d = t => { const e = $('#koltukDurum'); if (e) e.textContent = t; }, b = panel.querySelector(`[data-takim="${i}"]`);
   beklenen = i; const zam = setTimeout(() => { b.classList.add('geliyor'); d(`${takimlar[i].ad} getiriliyor…`); }, 200);

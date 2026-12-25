@@ -3,6 +3,7 @@ Object.assign(PROJE, {
   ad: '3 Katlı Apartman Projesi',
   tanim: 'Her katta tek daire. Gezmek için bir kat seçin.',
   telefon: '905078494577',
+  koltukSecimi: false, // kullanıcı 25 Ara'da siteden kaldırttı
   don: { ad: 'Siteye dönün', adres: '../#maket' },
   uyari: 'Kat planı, ölçüler, eşyalar ve manzara temsilîdir.',
   bilgi: {
