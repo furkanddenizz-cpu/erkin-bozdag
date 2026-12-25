@@ -95,6 +95,8 @@ html:not(.js) #ac{display:none}
 @media(max-width:920px){.top nav{display:none}.menu{display:block}.top.open nav{display:flex;flex-direction:column;gap:0;position:absolute;top:calc(100% + 6px);left:max(4vw,16px);right:max(4vw,16px);padding:8px;background:#fff;color:var(--ink);border-radius:18px;box-shadow:0 18px 40px rgba(20,26,61,.18),0 0 0 1px var(--line);font-size:17px;animation:fin .35s both}.top.open nav a{padding:14px 16px;border-radius:12px}.top.open nav a::after{display:none}.top.open nav a:hover,.top.open nav a.act{background:#eef3fc;color:var(--blue)}}
 @media(max-width:560px){.top{gap:10px}.top .btn span{display:none}.top .btn{padding:0 12px}.brand .w{height:20px}.brand .m{height:36px}}
 
+@media(min-width:921px) and (max-width:1100px){.top nav{gap:20px}.top .btn span{display:none}.top .btn{padding:0 12px}}
+
 /* hero */
 .hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:#fff;background:#141a3d;overflow:hidden}
 .hero .bg{position:absolute;inset:0;background:#c3b9a9 url(img/hero_plan_ev_son2.jpg) 50% 50%/cover}
@@ -216,6 +218,24 @@ html:not(.js) #ac{display:none}
 .lb-th img{width:100%;height:100%;object-fit:cover;display:block}
 @media(max-width:700px){.lb-o{display:none}.lb-r figure{padding:0 8px}}
 
+/* dijital maket */
+.maket{background:var(--navy);color:#fff}
+.maket .kicker{color:#7cc6f2}
+.maket .lead{color:#c3c8e4}
+.maket .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,5vw,70px);align-items:center}
+.mk-bina{position:relative;display:block;border-radius:20px;overflow:hidden;aspect-ratio:1/1;max-height:640px;width:100%;text-decoration:none}
+.mk-bina img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s var(--ez)}
+.mk-bina:hover img{transform:scale(1.04)}
+.mk-bina span{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);white-space:nowrap;display:flex;align-items:center;min-height:48px;padding:0 22px;border-radius:99px;background:#fff;color:var(--navy);font-weight:600}
+.mk-yer{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:26px 0;max-width:480px}
+.mk-yer a{text-decoration:none;font-weight:600;font-size:15px}
+.mk-yer img{width:100%;aspect-ratio:9/8;object-fit:cover;border-radius:12px;margin-bottom:8px;transition:opacity .3s}
+.mk-yer a:hover img{opacity:.8}
+.mk-ac{background:#fff;color:var(--navy)}
+.maket .note{color:#a9b0d4;margin:16px 0 0}
+@media(max-width:860px){.maket .in{grid-template-columns:minmax(0,1fr)}}
+.acyok #ac{display:none}
+
 /* video */
 .vid{background:#efe9e0}
 .vid .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,min(360px,46vh));gap:clamp(30px,6vw,90px);align-items:center}
@@ -318,7 +338,7 @@ html{scroll-padding-top:0}
 @media(max-width:899px){#ac button,.top.on,.card figcaption small,.card.proj .adet{-webkit-backdrop-filter:none;backdrop-filter:none}#ac button{background:rgba(255,255,255,.85)}.top.on{background:rgba(248,246,242,.98)}#ac video{transition:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .rv,.fade,.line>span,.path>div{opacity:1!important;transform:none!important}}
 </style>
-<script>document.documentElement.classList.add('js')</script>
+<script>document.documentElement.classList.add('js');if(location.hash==='#maket')document.documentElement.classList.add('acyok')</script>
 </head>
 <body>
 
@@ -331,7 +351,7 @@ html{scroll-padding-top:0}
 
 <header class="top" id="top">
  <a class="brand" href="#giris" aria-label="Erkin Bozdağ Mimarlık ana sayfa"><img class="m" src="img/logo_mark.png" alt=""><img class="w wl" src="img/logo_yazi_beyaz.png" alt="Erkin Bozdağ Mimarlık"><img class="w wd" src="img/logo_yazi_koyu.png" alt=""></a>
- <nav id="nav"><a href="#hizmetler">Hizmetler</a><a href="#hakkimizda">Hakkımızda</a><a href="#isler">Projelerimiz</a><a href="#iletisim">İletişim</a><a href="#sss">SSS</a></nav>
+ <nav id="nav"><a href="#hizmetler">Hizmetler</a><a href="#hakkimizda">Hakkımızda</a><a href="#isler">Projelerimiz</a><a href="#maket">Maket</a><a href="#iletisim">İletişim</a><a href="#sss">SSS</a></nav>
  <a class="btn wa js-wa" data-goatcounter-click="whatsapp" href="https://wa.me/905078494577"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-wa"/></svg><span>WhatsApp'tan yaz</span></a>
  <button class="menu" type="button" aria-label="Menü" aria-expanded="false" aria-controls="nav"><i></i><i></i></button>
 </header>
@@ -394,6 +414,24 @@ html{scroll-padding-top:0}
   <div class="tprog" aria-hidden="true"><i id="tbar"></i></div>
   <script id="projeler-veri" type="application/json">[{"no": "1", "ad": "Nalçakan Rezidans", "etiket": "Proje 1", "aciklama": "", "gorseller": ["img/projeler/1/1", "img/projeler/1/2", "img/projeler/1/3"]}, {"no": "2", "ad": "3 Katlı Apartman Projesi", "etiket": "Proje 2", "aciklama": "", "gorseller": ["img/projeler/2/img_3103", "img/projeler/2/img_3102", "img/projeler/2/img_3104", "img/projeler/2/img_3105", "img/projeler/2/img_3106"]}, {"no": "3", "ad": "Halalca Villa Projesi", "etiket": "Proje 3", "aciklama": "", "gorseller": ["img/projeler/3/1_1", "img/projeler/3/2_1", "img/projeler/3/3_1"]}, {"no": "4", "ad": "Mutfak Çalışmaları", "etiket": "Proje 4", "aciklama": "", "gorseller": ["img/projeler/4/modern_zarafetli_mutfak_ve_yemek_alani", "img/projeler/4/luks_modern_l-seklinde_mutfak"]}]</script>
   <p class="note" style="margin-top:14px">Proje kartına dokunun, tüm görselleri açılsın.</p>
+ </div>
+</section>
+
+<section class="band maket fit" id="maket">
+ <div class="in">
+  <div>
+   <div class="kicker rv">Dijital maket</div>
+   <h2 class="rv d1">Bina yapılmadan içini gezin</h2>
+   <p class="lead rv d2">3 Katlı Apartman projemizde bir kat seçin, planına inin, salonda yürüyün. Koltuğu ve renkleri de değiştirebilirsiniz.</p>
+   <div class="mk-yer rv d2">
+    <a class="js-mk" href="maket/index.html#kat-2"><img src="img/maket_plan.jpg" alt="" loading="lazy">Kat planı</a>
+    <a class="js-mk" href="maket/index.html#kat-2-salon"><img src="maket/gorsel/k_salon.jpg" alt="" loading="lazy">Salon</a>
+    <a class="js-mk" href="maket/index.html#kat-2-mutfak"><img src="maket/gorsel/k_mutfak.jpg" alt="" loading="lazy">Mutfak</a>
+   </div>
+   <a class="btn mk-ac js-mk rv d3" data-goatcounter-click="maket" href="maket/index.html">Maketi gezin</a>
+   <p class="note rv d3">Kat planı, ölçüler ve eşyalar temsilîdir.</p>
+  </div>
+  <a class="mk-bina js-mk rv d1" data-goatcounter-click="maket" href="maket/index.html" aria-label="3 Katlı Apartman maketini açın"><img src="img/maket_bina.jpg" alt="3 Katlı Apartman projesi, gün batımında köşeden görünüş" loading="lazy"><span aria-hidden="true">Bir kat seçin</span></a>
  </div>
 </section>
 
@@ -543,7 +581,7 @@ mb.addEventListener('click',()=>{const o=tb.classList.toggle('open');mb.setAttri
 links.forEach(a=>a.addEventListener('click',closeM));
 addEventListener('keydown',e=>{if(e.key==='Escape')closeM()});
 const spy=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)links.forEach(a=>a.classList.toggle('act',a.getAttribute('href')==='#'+e.target.id))},{rootMargin:'-45% 0px -50% 0px'});
-['giris','hizmetler','hakkimizda','isler','video','iletisim','sss'].forEach(id=>{const s=document.getElementById(id);if(s)spy.observe(s)});
+['giris','hizmetler','hakkimizda','isler','maket','video','iletisim','sss'].forEach(id=>{const s=document.getElementById(id);if(s)spy.observe(s)});
 
 /* harita: kendi alan adında yayındayken Google haritasını göm */
 const framed=(()=>{try{return window.top!==window.self}catch(e){return true}})();
@@ -571,7 +609,17 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,tel=innerWid
 if(hv&&!tel&&hv.dataset.src){hv.src=hv.dataset.src;hv.preload='metadata'}
 let seen=0;try{seen=+localStorage.getItem('ebAcilis')||0}catch(e){}
 const force=/acilis/.test(location.search+location.hash);
-if(ac&&!reduce){
+/* maketten dönen ziyaretçi açılış videosunu yeniden izlemez, kaldığı bölüme iner */
+const maketten=H.classList.contains('acyok');
+for(const a of document.querySelectorAll('.js-mk'))a.addEventListener('click',e=>{if(!e.ctrlKey&&!e.metaKey&&!e.shiftKey)history.replaceState(null,'','#maket')});
+if(maketten){
+ const in_=()=>document.getElementById('maket').scrollIntoView({behavior:'instant'});let oynadi=false;
+ for(const o of ['wheel','touchstart','keydown','pointerdown'])addEventListener(o,()=>oynadi=true,{once:true,passive:true});
+ document.querySelectorAll('#maket .rv').forEach(x=>{x.style.transition='none';x.classList.add('on')});
+ document.querySelectorAll('#maket img').forEach(x=>x.loading='eager');
+ in_();addEventListener('load',()=>{if(!oynadi)in_()});
+}
+if(ac&&!reduce&&!maketten){
  H.classList.add('lock');const v=ac.querySelector('video');let done=false,swapped=false;
  /* ekran boyutuna göre: telefona hafif 720p, bilgisayara 1440p (yapay zekâyla büyütülmüş) */
  v.src=tel?v.dataset.tel:v.dataset.pc;

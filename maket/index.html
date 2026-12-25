@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>3 Katlı Apartman Projesi: içini gezin | Erkin Bozdağ Mimarlık</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Bina yapılmadan daireyi gezin: katı seçin, planı görün, odalara girin.">
+<meta property="og:title" content="3 Katlı Apartman, gezilebilir dijital maket">
+<meta property="og:description" content="Katı seçin, planı görün, odalara girin.">
+<meta property="og:type" content="website">
+<link rel="preload" as="image" href="gorsel/bina.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="maket.css">
+</head>
+<body>
+<main id="sahne">
+  <div id="zemin" aria-hidden="true"></div>
+  <div id="katman">
+    <img id="bina" src="gorsel/bina.jpg" alt="Üç katlı apartman, gün batımında köşeden görünüş">
+    <div id="plan"><img id="gun" alt="Eşyalı kat planı, gündüz"><img id="gece" alt=""></div>
+    <div id="filmler" aria-hidden="true"></div>
+    <svg id="bolge" viewBox="0 0 1080 1920" aria-hidden="true"></svg>
+    <div id="noktalar"></div>
+  </div>
+  <div id="oda" hidden>
+    <canvas id="tuval" tabindex="0" aria-label="360 derece oda görünümü. Sürükleyin ya da sağ ve sol ok tuşlarını kullanın."></canvas>
+    <canvas id="tuval3" tabindex="0" hidden aria-label="Yürünebilen 3D salon. Etrafa bakmak için sürükleyin, yürümek için yere dokunun ya da ok tuşlarını kullanın."></canvas>
+    <canvas id="anlik" aria-hidden="true"></canvas>
+    <div id="kapilar"></div>
+    <button id="koltukNokta" type="button" hidden data-koltuk aria-label="Koltuk takımını değiştirin"></button>
+    <div id="renkler" hidden></div>
+    <button id="koltukAc" type="button" hidden data-koltuk>Koltuğu değiştirin</button>
+    <button id="renkAc" type="button" hidden aria-expanded="false" aria-controls="renkler">Renkler</button>
+    <p id="ipucu">Etrafa bakmak için sürükleyin</p>
+  </div>
+  <p id="bekle" role="status" hidden>Salon hazırlanıyor…</p>
+  <header>
+    <button id="geri" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span></span></button>
+    <button id="dis" type="button">Dışarıdan bakın</button>
+  </header>
+</main>
+<aside id="panel" aria-live="polite"></aside>
+<dialog id="galeri" aria-label="Dışarıdan görünüşler"></dialog>
+<dialog id="bilgi" aria-label="Bilgi alın"></dialog>
+<noscript>Bu maketi gezmek için tarayıcınızda JavaScript açık olmalı.</noscript>
+<script src="proje.js"></script>
+<script src="site_ayar.js"></script>
+<script src="maket.js"></script>
+</body>
+</html>
