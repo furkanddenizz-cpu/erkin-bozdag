@@ -617,7 +617,9 @@ if(maketten){
  for(const o of ['wheel','touchstart','keydown','pointerdown'])addEventListener(o,()=>oynadi=true,{once:true,passive:true});
  document.querySelectorAll('#maket .rv').forEach(x=>{x.style.transition='none';x.classList.add('on')});
  document.querySelectorAll('#maket img').forEach(x=>x.loading='eager');
- in_();addEventListener('load',()=>{if(!oynadi)in_()});
+ /* yazı tipi ve resimler geldikçe sayfa uzar: ziyaretçi dokunana kadar bölümde tut */
+ const tut=new ResizeObserver(()=>{if(oynadi)tut.disconnect();else in_()});tut.observe(document.body);
+ in_();addEventListener('load',()=>{if(!oynadi)in_();setTimeout(()=>tut.disconnect(),1500)});
 }
 if(ac&&!reduce&&!maketten){
  H.classList.add('lock');const v=ac.querySelector('video');let done=false,swapped=false;
