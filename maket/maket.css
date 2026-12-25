@@ -11,9 +11,9 @@ h1,h2,p{margin:0}
 h1,h2{font-weight:600;line-height:1.1;letter-spacing:-.01em;text-wrap:balance}
 
 #sahne{position:fixed;inset:0;overflow:hidden;background:#17171a}
-#zemin{position:absolute;inset:-6%;background:url(gorsel/bina.jpg) center 35%/cover;filter:blur(28px) brightness(.7);transition:opacity .6s}
+#zemin{position:absolute;inset:-6%;background:url(gorsel/bina_zemin.jpg) center 35%/cover;filter:blur(28px) brightness(.7);transition:opacity .6s}
 .plan #zemin{opacity:0}
-.katman{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform;opacity:0;pointer-events:none;transition:opacity .4s}
+.katman{position:absolute;left:0;top:0;transform-origin:0 0;opacity:0;pointer-events:none;transition:opacity .4s}
 .katman img,.katman svg{position:absolute;inset:0;width:100%;height:100%;display:block;max-width:none}
 [data-ek=bina] #kBina,[data-ek=plan] #kPlan,[data-ek=zemin] #kZemin{opacity:1;pointer-events:auto}
 [data-ek=plan],[data-ek=zemin]{background:#fff!important}
