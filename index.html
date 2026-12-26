@@ -320,7 +320,8 @@ html:not(.js) .yol li,.yol.on li{opacity:1;transform:none}
 .cc .ar{flex:none;margin-left:auto;width:22px;height:22px;color:var(--mut);transition:transform .35s var(--ez),color .35s}
 .cc:hover .ar{transform:translate(4px,-4px);color:var(--blue)}
 .saat{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 7px;margin:14px 0 0;font-size:15.5px;color:#dce8ef;max-width:none}.saat::before{content:"";width:10px;height:10px;border-radius:50%;background:#f0a35e;margin-right:3px}.saat.acik::before{background:#4fd28a}.saat b{color:#fff}.saat i{font-style:normal;color:#9fb0c8}
-.saat-f{display:block;margin-top:10px;line-height:1.7}
+.saat[hidden],.saat-f[hidden]{display:none}
+.saat-f:not([hidden]){display:block;margin-top:10px;line-height:1.7}
 .map{position:relative;border-radius:20px;overflow:hidden;border:1px solid var(--line);aspect-ratio:16/9;background:linear-gradient(135deg,#e9eef7,#f3efe8)}
 .map iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .map .ph{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;color:var(--mut);font-size:15px}
