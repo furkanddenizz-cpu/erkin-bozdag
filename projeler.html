@@ -156,8 +156,7 @@ html:not(.js) #ac{display:none}
 .onz-k .yz{position:absolute;z-index:1;left:22px;right:22px;bottom:18px}
 .onz-k .yz b{display:block;font:700 20px/1.2 Archivo,sans-serif}.onz-k.b .yz b{font-size:clamp(22px,2.2vw,28px)}
 .onz-k .yz small{display:block;font-size:16px;color:#dcdff0;margin-top:4px}
-.onz-k .gz{position:absolute;z-index:1;right:20px;bottom:20px;display:flex;align-items:center;min-height:48px;padding:0 22px;border-radius:99px;background:#fff;color:var(--navy);font-weight:600}
-@media(max-width:760px){.onz-g{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:none;height:auto}.onz-k,.onz-k.b{grid-row:auto;aspect-ratio:16/10}.onz-k.b{aspect-ratio:1/1}.onz-k.b .yz{bottom:82px}.onz-k.b::after{background:linear-gradient(transparent 32%,rgba(8,10,30,.9) 78%)}.onz-k .gz{right:auto;left:20px}}
+@media(max-width:760px){.onz-g{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:none;height:auto}.onz-k,.onz-k.b{grid-row:auto;aspect-ratio:16/10}.onz-k.b{aspect-ratio:5/4}}
 
 /* hizmetler */
 .hz-ust{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 clamp(30px,6vw,90px);align-items:end}
@@ -207,7 +206,7 @@ html:not(.js) #ac{display:none}
 .about .kicker,.vid .kicker{color:#115bbd}
 .about .in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(30px,5vw,70px);align-items:center}
 .ofis{position:relative;margin:0;border-radius:20px;overflow:hidden;aspect-ratio:4/5;background:var(--navy)}
-.ofis img{width:100%;height:100%;object-fit:cover}
+.ofis img{width:100%;height:100%;object-fit:cover;animation:suz 18s ease-in-out infinite alternate}
 .ofis figcaption{position:absolute;inset:auto 0 0 0;padding:60px 22px 18px;color:#fff;font-size:15px;font-weight:500;background:linear-gradient(transparent,rgba(8,10,30,.75))}
 .yol.yol{display:grid;grid-template-columns:minmax(0,1fr);gap:0;list-style:none;margin:28px 0 0;padding:0;counter-reset:a}
 .yol li{position:relative;counter-increment:a;padding:0 0 26px 66px;opacity:0;transform:translateY(20px);transition:opacity .7s,transform .7s var(--ez)}
@@ -216,6 +215,8 @@ html:not(.js) .yol li,.yol.on li{opacity:1;transform:none}
 .yol li::before{content:counter(a);position:absolute;left:0;top:0;z-index:1;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--navy);color:#fff;font:700 18px Archivo,sans-serif}
 .yol li:not(:last-child)::after{content:"";position:absolute;left:21px;top:44px;bottom:0;width:2px;background:linear-gradient(#1567d3,#0b93dd);transform:scaleY(0);transform-origin:50% 0;transition:transform .7s .5s var(--ez)}
 .yol.on li:not(:last-child)::after{transform:none}
+.yol li::before{transition:background .5s,transform .5s var(--ez),box-shadow .5s}.yol li.ak::before{background:var(--blue);transform:scale(1.14);box-shadow:0 0 0 7px rgba(21,103,211,.16)}
+.yol b{transition:color .5s}.yol li.ak b{color:#115bbd}
 .yol b{display:block;font:700 19px/1.3 Archivo,sans-serif;margin-bottom:3px}
 .yol span{display:block;font-size:16px;line-height:1.55;color:var(--mut);max-width:54ch;text-align:left}
 @media(max-width:860px){.about .in{grid-template-columns:minmax(0,1fr)}.ofis{aspect-ratio:1/1}}
@@ -282,11 +283,42 @@ html:not(.js) .yol li,.yol.on li{opacity:1;transform:none}
 @media(max-width:860px){.maket .in{grid-template-columns:minmax(0,1fr)}}
 .acyok #ac{display:none}
 
+/* 360 maket */
+.don{overflow:hidden}
+.don .in{grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:clamp(20px,3vw,48px)}
+.don h2{max-width:12ch}
+.don-b{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}.don-b .btn{margin:0}
+.don-s{position:relative;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.don-s.tut{cursor:grabbing}
+.don-s video{scale:1.2;width:100%;aspect-ratio:5/4;object-fit:contain;pointer-events:none;-webkit-mask:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(transparent,#000 5%,#000 95%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(transparent,#000 5%,#000 95%,transparent);mask-composite:intersect}
+.don-i{position:absolute;left:50%;bottom:3%;transform:translateX(-50%);display:flex;align-items:center;gap:9px;min-height:44px;padding:0 20px;border-radius:99px;background:rgba(255,255,255,.12);color:#fff;font-weight:600;font-size:15px;white-space:nowrap;pointer-events:none;transition:opacity .5s}
+.don-i svg{width:22px;height:22px;animation:salla 2.6s ease-in-out infinite}
+@keyframes salla{0%,100%{transform:translateX(-4px)}50%{transform:translateX(4px)}}
+.don-s.bilir .don-i{opacity:0}
+.don-d{position:absolute;left:4%;bottom:3%;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;display:grid;place-items:center;cursor:pointer}
+.don-d:hover{background:rgba(255,255,255,.26)}.don-d svg{width:20px;height:20px}
+@media(max-width:860px){.don .in{grid-template-columns:minmax(0,1fr)}.don h2{max-width:none}.don-s{order:-1;margin:-14px -10px 10px}.don-i,.don-d{bottom:-10px}}
+
+/*ORTAK-CSS*/
+/* sayfa geçişi: katlar üst üste oturur */
+#kat{position:fixed;inset:0;z-index:25;visibility:hidden;pointer-events:none;overflow:hidden}
+#kat.ac,.katli #kat{visibility:visible;pointer-events:auto}
+#kat i{position:absolute;left:0;right:0;height:20.4%;background:#18204a;border-top:3px solid #e8c887;box-shadow:0 -10px 34px rgba(232,200,135,.2)}
+#kat i:nth-child(1){top:0}#kat i:nth-child(2){top:20%;background:#161d44}#kat i:nth-child(3){top:40%;background:#141a3d}#kat i:nth-child(4){top:60%;background:#121838}#kat i:nth-child(5){top:80%;background:#101532}
+#kat b{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font:800 clamp(38px,7vw,104px)/1 Archivo,sans-serif;letter-spacing:-.02em;text-align:center;padding:0 20px}
+.katli #kat{animation:katGit 0s 4s forwards}@keyframes katGit{to{visibility:hidden;pointer-events:none}}
+h1:focus,h2:focus{outline:none}
+/* görseller hafifçe süzülür */
+.suz{overflow:hidden}.suz img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:suz 16s ease-in-out infinite alternate}
+@keyframes suz{from{scale:1}to{scale:1.07}}
+/*ORTAK-CSS-SON*/
+
 /* video */
 .vid{position:relative;overflow:hidden}
 .vid .in{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,5vw,70px);align-items:center}
 .vid h2,.vid .lead{text-wrap:balance}
 .sahne{position:relative;display:grid;place-items:center;padding:34px 0}
+.flm{position:relative;border-radius:18px}.flm button{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);display:flex;align-items:center;gap:8px;min-height:50px;padding:0 22px 0 16px;border:0;border-radius:99px;background:#fff;color:var(--navy);font:600 16px Inter,sans-serif;white-space:nowrap;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.25);transition:transform .3s var(--ez)}.flm button:hover{transform:translateX(-50%) scale(1.05)}.flm button svg{width:22px;height:22px;color:var(--blue)}
 .sahne video{position:relative;width:auto;height:min(68vh,500px);aspect-ratio:9/16;object-fit:contain;border-radius:18px;background:#000;box-shadow:0 0 0 7px #fff,0 26px 50px rgba(40,30,20,.24)}
 .vid blockquote{margin:24px 0;padding-left:20px;border-left:3px solid var(--blue);font:700 clamp(20px,2.2vw,26px)/1.35 Archivo,sans-serif}
 @media(max-width:860px){.vid .in{grid-template-columns:minmax(0,1fr)}.sahne video{height:min(62svh,440px)}}
@@ -354,6 +386,9 @@ footer small{grid-column:1/-1;border-top:1px solid #262e5c;padding-top:20px;font
 .sss summary:hover{color:var(--blue)}
 .sss summary:focus-visible{outline:2px solid var(--blue);outline-offset:4px;border-radius:6px}
 .sss details p{margin:0 4px 24px;color:var(--mut);max-width:70ch}
+/* sorular kat kat yerine oturur, cevap yumuşak açılır */
+.js .sss details.rv{transform:translateY(-54px);transition:opacity .35s,transform .7s cubic-bezier(.3,1.5,.5,1)}.js .sss details.rv.on{transform:none}
+.sss-l{interpolate-size:allow-keywords}.sss details::details-content{height:0;overflow:clip;transition:height .42s var(--ez),content-visibility .42s allow-discrete}.sss details[open]::details-content{height:auto}
 /* kaydırınca beliren öğeler (JS yoksa görünür kalır) */
 .js .rv{opacity:0;transform:translateY(28px);transition:opacity .6s,transform .65s var(--ez)}
 .js .rv.on{opacity:1;transform:none}
@@ -368,6 +403,8 @@ html{scroll-padding-top:0}
 .fit h2{font-size:clamp(28px,min(3.6vw,6.6svh),48px)}
 .fit .lead{font-size:clamp(15px,2.6svh,19px);margin-bottom:0}
 .fit .kicker{margin-bottom:8px}
+@media(max-width:1100px){.hz-b.hz-b{height:clamp(150px,calc(100svh - 554px),450px)}}
+.don .don-s video{height:min(calc(100svh - 130px),760px);width:auto;max-width:100%;margin:0 auto}
 .hz-b{margin-top:clamp(14px,3svh,30px);height:clamp(200px,calc(100svh - 452px),450px)}
 #surec .path{margin-top:clamp(24px,6svh,52px)}
 #isler .onz-g{height:clamp(300px,calc(100svh - 300px),600px);margin-top:clamp(16px,3.4svh,32px)}
@@ -407,8 +444,12 @@ html{scroll-padding-top:0}
 .pu .lead{color:#c3c8e4;margin:0;max-width:44ch}
 .pu nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:clamp(26px,4svh,44px)}
 .pu nav a{text-decoration:none;font:700 17px/1.3 Archivo,sans-serif}
-.pu nav img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;margin-bottom:10px;transition:transform .5s var(--ez)}
-.pu nav a:hover img{transform:translateY(-5px)}
+.pu nav i{display:block;position:relative;overflow:hidden;aspect-ratio:16/9;border-radius:14px;margin-bottom:10px;transition:transform .5s var(--ez)}
+.pu nav img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pu nav a:hover i{transform:translateY(-5px)}
+/* üstteki dört kart kat kat yerine oturur */
+.js .pu nav a{animation:otur .8s cubic-bezier(.3,1.35,.5,1) both}.js .pu nav a:nth-child(2){animation-delay:.1s}.js .pu nav a:nth-child(3){animation-delay:.2s}.js .pu nav a:nth-child(4){animation-delay:.3s}
+@keyframes otur{from{opacity:0;transform:translateY(-70px)}}
 .pr{padding-block:clamp(56px,7.5vw,104px)}
 .pr.ters{background:#efe9e0}
 #halalca-villa{background:var(--bg)}
@@ -416,7 +457,16 @@ html{scroll-padding-top:0}
 .pr-g button{display:block;border:0;padding:0;background:#ddd5c9;border-radius:14px;overflow:hidden;cursor:zoom-in;width:100%}
 .pr-g img{width:100%;height:100%;object-fit:cover;aspect-ratio:16/9;transition:transform 1.1s var(--ez)}
 .pr-g button:hover img{transform:scale(1.04)}
-.pr-g .pr-b{border-radius:20px}
+.pr-g .pr-b{border-radius:20px;position:relative;aspect-ratio:16/9}
+.pr-g .pr-b.suz img{aspect-ratio:auto;transition:none}
+.pr-k button{position:relative}.pr-k button::after{content:"";position:absolute;inset:0;border-radius:14px;box-shadow:inset 0 0 0 0 var(--blue);transition:box-shadow .4s}.pr-k button.ak::after{box-shadow:inset 0 0 0 4px var(--blue)}
+/* mutfak: bölüme gelince ışıklar yanar */
+.pr-g[data-tur=isik]{position:relative}.pr-g[data-tur=isik] button img{transition:filter 1.1s var(--ez)}
+.pr-g.kapali button img{filter:brightness(.3) contrast(1.22) saturate(.85)}
+.pr-g.yan button img{animation:yan 1.5s both,suz 16s ease-in-out infinite alternate}
+@keyframes yan{0%{filter:brightness(.3) contrast(1.22)}12%{filter:brightness(.8)}18%{filter:brightness(.36) contrast(1.2)}34%{filter:brightness(.95)}40%{filter:brightness(.55)}100%{filter:none}}
+.pr-g .pr-i{position:absolute;right:16px;bottom:16px;width:auto;display:flex;align-items:center;gap:8px;min-height:48px;padding:0 20px 0 14px;border-radius:99px;background:#fff;color:var(--navy);font:600 15.5px Inter,sans-serif;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.pr-i svg{width:22px;height:22px}.pr-i[aria-pressed=true] svg{color:#c98a12}
 .pr-k{display:grid;gap:12px;grid-template-columns:repeat(4,minmax(0,1fr))}
 .n1 .pr-k{grid-template-columns:minmax(0,1fr)}.n2 .pr-k{grid-template-columns:repeat(2,minmax(0,1fr))}
 .pr-y{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:4px clamp(30px,5vw,80px);margin-top:28px;align-items:start}
@@ -430,18 +480,19 @@ html{scroll-padding-top:0}
 @media(min-width:900px){.n2{grid-template-columns:minmax(0,2.06fr) minmax(0,1fr)}.n2 .pr-k{grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(2,minmax(0,1fr))}.n2 .pr-k button{height:100%}.n2 .pr-k img{aspect-ratio:auto;position:absolute;inset:0}.n2 .pr-k button{position:relative}
 .n1{grid-template-columns:repeat(2,minmax(0,1fr))}
 .n4{grid-template-columns:minmax(0,1.32fr) minmax(0,1fr)}.n4 .pr-k{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr))}.n4 .pr-k button{position:relative;height:100%}.n4 .pr-k img{position:absolute;inset:0;aspect-ratio:auto}}
-@media(max-width:760px){.pu nav{grid-template-columns:repeat(2,minmax(0,1fr))}.pr-y{display:block;margin-top:20px}.pr-y>*{margin-bottom:10px!important}.pr-k{grid-template-columns:repeat(2,minmax(0,1fr))}.pr-g img{aspect-ratio:4/3}}
+@media(max-width:760px){.pu nav{grid-template-columns:repeat(2,minmax(0,1fr))}.pr-y{display:block;margin-top:20px}.pr-y>*{margin-bottom:10px!important}.pr-k{grid-template-columns:repeat(2,minmax(0,1fr))}.pr-g img,.pr-g .pr-b{aspect-ratio:4/3}}
 .son{background:var(--navy);color:#fff;text-align:center}
 .son p{color:#c3c8e4;margin-inline:auto}.son .row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:26px}
 </style>
-<script>document.documentElement.classList.add('js')</script>
+<script>{const H=document.documentElement;H.classList.add('js');/*ORTAK-BAS*/try{const k=sessionStorage.getItem('ebKat');if(k!==null&&!matchMedia('(prefers-reduced-motion: reduce)').matches){sessionStorage.removeItem('ebKat');H.classList.add('katli');H.dataset.kat=k}}catch(e){}/*ORTAK-BAS-SON*/}</script>
 </head>
 <body>
 <!-- Bu dosyayı araclar/projeler_sayfasi.py üretir, elle düzenlemeyin -->
 <div id="prog"></div>
+<div id="kat" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><b></b></div>
 <header class="top on" id="top">
- <a class="brand" href="index.html#giris" aria-label="Erkin Bozdağ Mimarlık ana sayfa"><img class="m" src="img/logo_mark.png" alt=""><img class="w wl" src="img/logo_yazi_beyaz.png" alt="Erkin Bozdağ Mimarlık"><img class="w wd" src="img/logo_yazi_koyu.png" alt=""></a>
- <nav id="nav"><a href="index.html#giris">Ana sayfa</a><a href="index.html#hizmetler">Hizmetler</a><a href="#ust" data-b="ust">Projelerimiz</a><a href="#maket">Maket</a><a href="index.html#hakkimizda">Hakkımızda</a><a href="index.html#sss">SSS</a><a href="index.html#iletisim">İletişim</a></nav>
+ <a class="brand" href="index.html?s=e59885#giris" aria-label="Erkin Bozdağ Mimarlık ana sayfa"><img class="m" src="img/logo_mark.png" alt=""><img class="w wl" src="img/logo_yazi_beyaz.png" alt="Erkin Bozdağ Mimarlık"><img class="w wd" src="img/logo_yazi_koyu.png" alt=""></a>
+ <nav id="nav"><a href="index.html?s=e59885#giris">Ana sayfa</a><a href="index.html?s=e59885#hizmetler">Hizmetler</a><a href="#ust" data-b="ust">Projelerimiz</a><a href="index.html?s=e59885#hakkimizda">Hakkımızda</a><a href="index.html?s=e59885#sss">SSS</a><a href="index.html?s=e59885#iletisim">İletişim</a></nav>
  <a class="btn wa js-wa" data-goatcounter-click="whatsapp" href="https://wa.me/905078494577"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-wa"/></svg><span>WhatsApp'tan yaz</span></a>
  <button class="menu" type="button" aria-label="Menü" aria-expanded="false" aria-controls="nav"><i></i><i></i></button>
 </header>
@@ -450,13 +501,13 @@ html{scroll-padding-top:0}
  <div class="in">
   <h1>Projelerimiz</h1>
   <p class="lead">Kâğıtta başlayan her çizginin bugün içinde bir hayat var.</p>
-  <nav aria-label="Projeler"><a href="#nalcakan-rezidans"><img src="img/projeler/1/1_k.jpg" alt=""><span>Nalçakan Rezidans</span></a><a href="#3-katli-apartman"><img src="img/projeler/2/img_3103_k.jpg" alt=""><span>3 Katlı Apartman</span></a><a href="#halalca-villa"><img src="img/projeler/3/1_1_k.jpg" alt=""><span>Halalca Villa</span></a><a href="#mutfak-calismalari"><img src="img/projeler/4/modern_zarafetli_mutfak_ve_yemek_alani_k.jpg" alt=""><span>Mutfak Çalışmaları</span></a></nav>
+  <nav aria-label="Projeler"><a href="#nalcakan-rezidans" data-g="img/projeler/1/1 img/projeler/1/2 img/projeler/1/3"><i><img src="img/projeler/1/1_k.jpg" alt=""></i><span>Nalçakan Rezidans</span></a><a href="#3-katli-apartman" data-g="img/projeler/2/img_3103 img/projeler/2/img_3102 img/projeler/2/img_3104 img/projeler/2/img_3105 img/projeler/2/img_3106"><i><img src="img/projeler/2/img_3103_k.jpg" alt=""></i><span>3 Katlı Apartman</span></a><a href="#halalca-villa" data-g="img/projeler/3/1_1 img/projeler/3/2_1 img/projeler/3/3_1"><i><img src="img/projeler/3/1_1_k.jpg" alt=""></i><span>Halalca Villa</span></a><a href="#mutfak-calismalari" data-g="img/projeler/4/modern_zarafetli_mutfak_ve_yemek_alani img/projeler/4/luks_modern_l-seklinde_mutfak"><i><img src="img/projeler/4/modern_zarafetli_mutfak_ve_yemek_alani_k.jpg" alt=""></i><span>Mutfak Çalışmaları</span></a></nav>
  </div>
 </section>
 <section class="band pr" id="nalcakan-rezidans">
  <div class="in">
-  <div class="pr-g n2">
-   <button class="pr-b rv" type="button" data-p="0" data-g="0" aria-label="Nalçakan Rezidans: 3 görseli aç"><img src="img/projeler/1/1.jpg" width="1600" height="900" alt="Nalçakan Rezidans"></button>
+  <div class="pr-g n2" data-tur="sil" data-sira="0,1,2">
+   <button class="pr-b suz rv" type="button" data-p="0" data-g="0" aria-label="Nalçakan Rezidans: 3 görseli aç"><img src="img/projeler/1/1.jpg" width="1600" height="900" alt="Nalçakan Rezidans"></button>
    <div class="pr-k rv d1"><button type="button" data-p="0" data-g="1" aria-label="Nalçakan Rezidans, görsel 2"><img src="img/projeler/1/2.jpg" alt="" loading="lazy"></button><button type="button" data-p="0" data-g="2" aria-label="Nalçakan Rezidans, görsel 3"><img src="img/projeler/1/3.jpg" alt="" loading="lazy"></button></div>
   </div>
   <div class="pr-y">
@@ -482,8 +533,8 @@ html{scroll-padding-top:0}
 </section>
 <section class="band pr ters" id="3-katli-apartman">
  <div class="in">
-  <div class="pr-g n4">
-   <button class="pr-b rv" type="button" data-p="1" data-g="0" aria-label="3 Katlı Apartman: 5 görseli aç"><img src="img/projeler/2/img_3103.jpg" width="1600" height="900" alt="3 Katlı Apartman" loading="lazy"></button>
+  <div class="pr-g n4" data-tur="don" data-sira="0,2,3,4,1">
+   <button class="pr-b suz rv" type="button" data-p="1" data-g="0" aria-label="3 Katlı Apartman: 5 görseli aç"><img src="img/projeler/2/img_3103.jpg" width="1600" height="900" alt="3 Katlı Apartman" loading="lazy"></button>
    <div class="pr-k rv d1"><button type="button" data-p="1" data-g="1" aria-label="3 Katlı Apartman, görsel 2"><img src="img/projeler/2/img_3102.jpg" alt="" loading="lazy"></button><button type="button" data-p="1" data-g="2" aria-label="3 Katlı Apartman, görsel 3"><img src="img/projeler/2/img_3104.jpg" alt="" loading="lazy"></button><button type="button" data-p="1" data-g="3" aria-label="3 Katlı Apartman, görsel 4"><img src="img/projeler/2/img_3105.jpg" alt="" loading="lazy"></button><button type="button" data-p="1" data-g="4" aria-label="3 Katlı Apartman, görsel 5"><img src="img/projeler/2/img_3106.jpg" alt="" loading="lazy"></button></div>
   </div>
   <div class="pr-y">
@@ -497,8 +548,8 @@ html{scroll-padding-top:0}
 </section>
 <section class="band pr" id="halalca-villa">
  <div class="in">
-  <div class="pr-g n2">
-   <button class="pr-b rv" type="button" data-p="2" data-g="0" aria-label="Halalca Villa: 3 görseli aç"><img src="img/projeler/3/1_1.jpg" width="1600" height="900" alt="Halalca Villa" loading="lazy"></button>
+  <div class="pr-g n2" data-tur="yak" data-sira="0,1,2">
+   <button class="pr-b suz rv" type="button" data-p="2" data-g="0" aria-label="Halalca Villa: 3 görseli aç"><img src="img/projeler/3/1_1.jpg" width="1600" height="900" alt="Halalca Villa" loading="lazy"></button>
    <div class="pr-k rv d1"><button type="button" data-p="2" data-g="1" aria-label="Halalca Villa, görsel 2"><img src="img/projeler/3/2_1.jpg" alt="" loading="lazy"></button><button type="button" data-p="2" data-g="2" aria-label="Halalca Villa, görsel 3"><img src="img/projeler/3/3_1.jpg" alt="" loading="lazy"></button></div>
   </div>
   <div class="pr-y">
@@ -512,9 +563,9 @@ html{scroll-padding-top:0}
 </section>
 <section class="band pr ters" id="mutfak-calismalari">
  <div class="in">
-  <div class="pr-g n1">
-   <button class="pr-b rv" type="button" data-p="3" data-g="0" aria-label="Mutfak Çalışmaları: 2 görseli aç"><img src="img/projeler/4/modern_zarafetli_mutfak_ve_yemek_alani.jpg" width="1600" height="900" alt="Mutfak Çalışmaları" loading="lazy"></button>
-   <div class="pr-k rv d1"><button type="button" data-p="3" data-g="1" aria-label="Mutfak Çalışmaları, görsel 2"><img src="img/projeler/4/luks_modern_l-seklinde_mutfak.jpg" alt="" loading="lazy"></button></div>
+  <div class="pr-g n1" data-tur="isik" data-sira="0,1">
+   <button class="pr-b suz rv" type="button" data-p="3" data-g="0" aria-label="Mutfak Çalışmaları: 2 görseli aç"><img src="img/projeler/4/modern_zarafetli_mutfak_ve_yemek_alani.jpg" width="1600" height="900" alt="Mutfak Çalışmaları" loading="lazy"></button>
+   <div class="pr-k rv d1"><button type="button" data-p="3" data-g="1" aria-label="Mutfak Çalışmaları, görsel 2"><img src="img/projeler/4/luks_modern_l-seklinde_mutfak.jpg" alt="" loading="lazy"></button></div><button class="pr-i" type="button" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.7 1 1.5 1 2.5h6c0-1 .2-1.800 1-2.500A6 6 0 0 0 12 3z"/></svg><span>Işığı kapatın</span></button>
   </div>
   <div class="pr-y">
    <p class="pr-e rv">İç mimari</p>
@@ -535,7 +586,7 @@ html{scroll-padding-top:0}
 </main>
 <footer><div class="in">
  <div class="f1"><img src="img/logo_yazi_beyaz.png" alt="Erkin Bozdağ Mimarlık"><p>Çizimden ruhsata, şantiyeden iç mimariye kadar tek ofis, tek muhatap.</p></div>
- <nav aria-label="Alt menü"><b>Sayfalar</b><a href="index.html#hizmetler">Hizmetler</a><a href="#ust">Projelerimiz</a><a href="#maket">Dijital maket</a><a href="index.html#hakkimizda">Hakkımızda</a><a href="index.html#sss">Sık sorulan sorular</a></nav>
+ <nav aria-label="Alt menü"><b>Sayfalar</b><a href="index.html?s=e59885#hizmetler">Hizmetler</a><a href="#ust">Projelerimiz</a><a href="#maket">Dijital maket</a><a href="index.html?s=e59885#hakkimizda">Hakkımızda</a><a href="index.html?s=e59885#sss">Sık sorulan sorular</a></nav>
  <div class="f3"><b>Bize ulaşın</b><a data-goatcounter-click="telefon" href="tel:+905078494577">0507 849 45 77</a><a class="js-wa" data-goatcounter-click="whatsapp" href="https://wa.me/905078494577">WhatsApp</a><a data-goatcounter-click="instagram" href="https://www.instagram.com/mimarerkinbozdag/">@mimarerkinbozdag</a><a data-goatcounter-click="harita" href="https://www.google.com/maps/search/?api=1&amp;query=39.6570293,27.8635744">Kuva-i Milliye Mah. Cihat Bilgehan Cd. No:16/A, Karesi / Balıkesir</a></div>
  <small>© 2026 Erkin Bozdağ Mimarlık</small>
 </div></footer>
@@ -545,6 +596,37 @@ html{scroll-padding-top:0}
 <script id="projeler-veri" type="application/json">[{"ad": "Nalçakan Rezidans", "etiket": "Konut ve dükkân", "gorseller": ["img/projeler/1/1", "img/projeler/1/2", "img/projeler/1/3"]}, {"ad": "3 Katlı Apartman", "etiket": "Konut", "gorseller": ["img/projeler/2/img_3103", "img/projeler/2/img_3102", "img/projeler/2/img_3104", "img/projeler/2/img_3105", "img/projeler/2/img_3106"]}, {"ad": "Halalca Villa", "etiket": "Villa", "gorseller": ["img/projeler/3/1_1", "img/projeler/3/2_1", "img/projeler/3/3_1"]}, {"ad": "Mutfak Çalışmaları", "etiket": "İç mimari", "gorseller": ["img/projeler/4/modern_zarafetli_mutfak_ve_yemek_alani", "img/projeler/4/luks_modern_l-seklinde_mutfak"]}]</script>
 <script>
 {
+/*ORTAK*/
+const az=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* bölüm ekrandayken çalışan saat: her bölümün kendi hareketi bununla döner */
+const isle=(el,ms,adim,esik=.35)=>{if(!el||az)return{dur(){}};let t=0,g=false,d=false;const kur=()=>{clearInterval(t);if(g&&!d&&!document.hidden)t=setInterval(adim,ms)};
+ new IntersectionObserver(e=>{g=e[e.length-1].isIntersecting;kur()},{threshold:esik}).observe(el);document.addEventListener('visibilitychange',kur);return{dur(){d=true;kur()}}};
+/* bir görselden ötekine geçiş: sil = perde, yak = yaklaşma, don = binanın yanına yürüme, yukari = kat kat */
+const EZ='cubic-bezier(.3,.7,.15,1)';
+const degis=async(kap,src,tur,ms=1200)=>{const e=kap.querySelector('img');if(!e||kap.dataset.is)return false;kap.dataset.is=1;const n=new Image();n.alt=e.alt;n.draggable=false;n.src=src;
+ try{await n.decode()}catch(x){delete kap.dataset.is;return false}
+ e.after(n);const o={duration:ms,easing:EZ};let a;
+ if(tur==='sil')a=n.animate([{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0 0 0)'}],o);
+ else if(tur==='yak')a=n.animate([{opacity:0,transform:'scale(1.22)'},{opacity:1,transform:'none'}],o);
+ else{const x=tur==='don'?'X':'Y';e.animate([{transform:'none'},{transform:`translate${x}(-100%)`}],o);a=n.animate([{transform:`translate${x}(100%)`},{transform:'none'}],o)}
+ await Promise.race([a.finished.catch(()=>{}),new Promise(r=>setTimeout(r,ms+400))]);e.remove();delete kap.dataset.is;return true};
+/* imza geçiş: menüye basınca katlar üst üste oturur, bölüm açılınca çatıdan başlayıp kalkar */
+const KAT=(()=>{
+ const k=document.getElementById('kat'),R=document.documentElement,f=[...k.querySelectorAll('i')].reverse(),b=k.querySelector('b');let is=false;
+ const bek=ms=>new Promise(r=>setTimeout(r,ms));
+ const kapat=async ad=>{b.textContent=ad||'';k.classList.add('ac');f.forEach((x,i)=>x.animate([{transform:'translateY(-110vh)'},{transform:'none'}],{duration:400,delay:i*60,easing:'cubic-bezier(.35,.1,.3,1)',fill:'backwards'}));b.animate([{opacity:0,transform:'translateY(24px)'},{opacity:1,transform:'none'}],{duration:320,delay:330,easing:EZ,fill:'backwards'});await bek(680)};
+ const ac=async()=>{b.animate([{opacity:1},{opacity:0}],{duration:200,fill:'forwards'});const a=f.map((x,i)=>x.animate([{transform:'none'},{transform:'translateY(-110vh)'}],{duration:460,delay:80+(f.length-1-i)*55,easing:'cubic-bezier(.6,0,.7,.3)',fill:'forwards'}));await bek(800);k.classList.remove('ac');R.classList.remove('katli');a.forEach(x=>x.cancel());b.getAnimations().forEach(x=>x.cancel());is=false};
+ const git=async(id,ad)=>{const e=document.getElementById(id);if(!e)return;const in_=()=>{e.scrollIntoView({behavior:'instant'});const h=e.querySelector('h1,h2');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}history.replaceState(null,'','#'+id)};
+  if(az||is||Math.abs(e.getBoundingClientRect().top)<90){in_();return}
+  is=true;await kapat(ad);in_();await bek(140);ac()};
+ document.addEventListener('click',async v=>{const a=v.target.closest('a[href]');if(!a||v.defaultPrevented||v.button||v.ctrlKey||v.metaKey||v.shiftKey||v.altKey)return;const h=a.getAttribute('href'),ad=a.dataset.ad2||(a.matches('.brand')?'':a.closest('nav')?a.textContent.trim():'');
+  if(h[0]==='#'&&h.length>1){v.preventDefault();git(h.slice(1),ad);return}
+  if(!/^(index|projeler)\.html/.test(h)||is)return;
+  if(az)return;v.preventDefault();is=true;await kapat(ad);try{sessionStorage.setItem('ebKat',ad)}catch(x){}location.href=a.href});
+ if(R.classList.contains('katli')){b.textContent=R.dataset.kat||'';k.classList.add('ac');is=true;const gec=()=>setTimeout(ac,220);document.readyState==='complete'?gec():Promise.race([new Promise(r=>addEventListener('load',r,{once:true})),bek(900)]).then(gec)}
+ addEventListener('pageshow',e=>{if(e.persisted){k.classList.remove('ac');R.classList.remove('katli');is=false}});
+ return{git}})();
+/*ORTAK-SON*/
 const d=document,$=i=>d.getElementById(i),R=d.documentElement,N='https://wa.me/905078494577?text=',msg=t=>N+encodeURIComponent(t);
 for(const a of d.querySelectorAll('.js-wa'))a.href=msg('Merhaba Erkin Bey, sitenizden ulaşıyorum. Bir projem hakkında konuşmak istiyorum.');
 for(const a of d.querySelectorAll('.pr-w'))a.href=msg(`Merhaba Erkin Bey, sitenizde ${a.dataset.ad} projenizi gördüm. Benzer bir iş için görüşmek istiyorum.`);
@@ -558,20 +640,32 @@ const open=(i,g,el)=>{cur=PRJ[i];from=el;$('lbT').textContent=cur.ad;$('lbE').te
  [...lbTh.children].forEach((b,k)=>b.onclick=()=>show(k));
  lb.hidden=false;R.classList.add('lock');requestAnimationFrame(()=>show(g,false));$('lbX').focus()};
 const close=()=>{lb.hidden=true;R.classList.remove('lock');if(from)from.focus({preventScroll:true})};
-for(const b of d.querySelectorAll('.pr-g button'))b.onclick=()=>open(+b.dataset.p,+b.dataset.g,b);
+for(const b of d.querySelectorAll('.pr-g button[data-g]'))b.onclick=()=>open(+b.dataset.p,+b.dataset.g,b);
 $('lbX').onclick=close;$('lbP').onclick=()=>show(idx-1);$('lbS').onclick=()=>show(idx+1);
 lbR.addEventListener('scroll',()=>{const k=Math.round(lbR.scrollLeft/lbR.clientWidth);if(cur&&k!==idx&&k>=0&&k<cur.gorseller.length){idx=k;mark()}},{passive:true});
 /* menü */
 const tb=$('top'),mb=tb.querySelector('.menu'),links=[...d.querySelectorAll('#nav a')],closeM=()=>{tb.classList.remove('open');mb.setAttribute('aria-expanded','false')};
-mb.onclick=()=>mb.setAttribute('aria-expanded',String(tb.classList.toggle('open')));links.forEach(a=>a.addEventListener('click',closeM));
+mb.onclick=()=>mb.setAttribute('aria-expanded',String(tb.classList.toggle('open')));links.forEach(a=>a.addEventListener('click',closeM));d.addEventListener('pointerdown',e=>{if(!tb.contains(e.target))closeM()});
 addEventListener('keydown',e=>{if(!lb.hidden){if(e.key==='Escape')close();if(e.key==='ArrowRight')show(idx+1);if(e.key==='ArrowLeft')show(idx-1)}else if(e.key==='Escape')closeM()});
 addEventListener('resize',()=>{if(!lb.hidden)show(idx,false)});
-const spy=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)links.forEach(a=>a.classList.toggle('act',a.dataset.b?e.target.id!=='maket':a.getAttribute('href')==='#maket'&&e.target.id==='maket'))},{rootMargin:'-45% 0px -50% 0px'});
+const spy=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)links.forEach(a=>a.classList.toggle('act',!!a.dataset.b))},{rootMargin:'-45% 0px -50% 0px'});
 d.querySelectorAll('main>section').forEach(s=>spy.observe(s));
 /* beliren öğeler + ilerleme çubuğu */
 const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}},{threshold:.12});
 d.querySelectorAll('.rv').forEach(x=>io.observe(x));
 const onS=()=>{const h=R.scrollHeight-innerHeight;$('prog').style.transform=`scaleX(${h>0?scrollY/h:0})`};addEventListener('scroll',onS,{passive:true});onS();
+/* her proje kendi hareketiyle öteki cephelere geçer; galeri açıkken durur */
+for(const g of d.querySelectorAll('.pr-g')){
+ const b=g.querySelector('.pr-b'),P=PRJ[+b.dataset.p].gorseller,S=g.dataset.sira.split(',').map(Number),T=g.dataset.tur;let i=0;
+ const isaret=()=>g.querySelectorAll('.pr-k button').forEach(x=>x.classList.toggle('ak',+x.dataset.g===+b.dataset.g));
+ if(T==='isik'){const s=g.querySelector('.pr-i'),yak=v=>{g.classList.toggle('kapali',!v);g.classList.toggle('yan',v);s.setAttribute('aria-pressed',String(v));s.lastElementChild.textContent=v?'Işığı kapatın':'Işığı yakın'};
+  s.onclick=()=>yak(g.classList.contains('kapali'));
+  if(!az){g.classList.add('kapali');s.setAttribute('aria-pressed','false');s.lastElementChild.textContent='Işığı yakın';const o=new IntersectionObserver(e=>{if(e[0].isIntersecting){o.disconnect();setTimeout(()=>{if(g.classList.contains('kapali'))yak(true)},700)}},{threshold:.5});o.observe(b)}
+  continue}
+ isle(b,T==='don'?3000:3800,async()=>{if(!lb.hidden)return;const n=(i+1)%S.length;if(await degis(b,P[S[n]]+'.jpg',T,T==='don'?1300:1500)){i=n;b.dataset.g=S[n];isaret()}},.45);
+}
+/* üstteki dört kart sırayla kat kat yukarı kayar */
+{const K=[...d.querySelectorAll('.pu nav a')].map(e=>({k:e.querySelector('i'),g:e.dataset.g.split(' '),i:0}));let s=0;isle(d.querySelector('.pu nav'),1900,()=>{const k=K[s++%K.length];k.i=(k.i+1)%k.g.length;degis(k.k,k.g[k.i]+'_k.jpg','yukari',900)},.3)}
 for(const a of d.querySelectorAll('.js-mk'))a.addEventListener('click',e=>{if(!e.ctrlKey&&!e.metaKey&&!e.shiftKey)history.replaceState(null,'','#maket')});
 }
 </script>
