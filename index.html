@@ -29,7 +29,7 @@
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Ev yaptırmak için hangi projeler gerekir?", "acceptedAnswer": {"@type": "Answer", "text": "Belediyeden yapı ruhsatı almak için mimari proje, statik proje, elektrik projesi ve mekanik tesisat projesi gerekir. Çoğu parselde zemin etüdü de istenir. Mimari projeyi biz çizer, diğer projelerin hazırlanmasını ve belediyeye eksiksiz teslimini biz koordine ederiz."}}, {"@type": "Question", "name": "Yapı ruhsatı ne kadar sürede çıkar?", "acceptedAnswer": {"@type": "Answer", "text": "Süre belediyenin iş yoğunluğuna, parselin imar durumuna ve evrakların eksiksiz olmasına göre değişir. Projeyi ilk seferde yönetmeliğe uygun hazırlamak, düzeltme için geri dönüşleri azaltır ve süreci en çok kısaltan şeydir. Dosyanızı belediyede baştan sona biz takip ederiz."}}, {"@type": "Question", "name": "Tadilat için ruhsat gerekir mi?", "acceptedAnswer": {"@type": "Answer", "text": "Boya, zemin ve duvar kaplaması, mutfak ya da banyo yenileme gibi taşıyıcı sisteme dokunmayan iç tadilatlar genellikle ruhsat gerektirmez. Taşıyıcı duvar, kolon veya kirişe dokunan, cepheyi ya da kullanım alanını değiştiren işler için belediyeden izin alınması gerekir. Hangisine girdiğinizi işe başlamadan birlikte netleştiririz."}}, {"@type": "Question", "name": "İlk görüşme ve fiyatlandırma için neler gereklidir?", "acceptedAnswer": {"@type": "Answer", "text": "Tapunuz ya da parsel bilgileriniz, belediyeden alacağınız imar durumu belgesi, arsanın veya evin fotoğrafları yeterli. Hiçbiri yoksa sadece fikrinizle gelin; neye ihtiyacınız olduğunu birlikte çıkarırız."}}, {"@type": "Question", "name": "3D model ve render ne işe yarar?", "acceptedAnswer": {"@type": "Answer", "text": "Eviniz yapılmadan önce onu 3D modelde gezer, fotoğraf gerçekliğindeki görsellerle sonucu görürsünüz. Bir pencereyi büyütmek ya da bir duvarı kaydırmak çizim aşamasında kolaydır; şantiyede ise hem pahalı hem zordur."}}]}
 </script>
 <style>
-:root{color-scheme:light;--bg:#f8f6f2;--ink:#16182a;--mut:#5f6274;--navy:#141a3d;--indigo:#2a2170;--blue:#1567d3;--cyan:#0b93dd;--grad:linear-gradient(90deg,#2a2170,#1567d3 55%,#0b93dd);--line:#e2ded6;--wa:#1faa59;--ez:cubic-bezier(.76,0,.24,1)}
+:root{color-scheme:light;--bg:#f8f6f2;--ink:#16182a;--mut:#5f6274;--navy:#141a3d;--indigo:#2a2170;--blue:#1567d3;--cyan:#0b93dd;--grad:linear-gradient(90deg,#2a2170,#1567d3 55%,#0b93dd);--line:#e2ded6;--wa:#17874a;--ez:cubic-bezier(.76,0,.24,1)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:80px;scrollbar-gutter:stable}
 html.lock{overflow:hidden}
@@ -172,14 +172,21 @@ html:not(.js) #ac{display:none}
 
 /* hakkımızda */
 .about{background:#efe9e0}
+.about .kicker,.vid .kicker{color:#115bbd}
 .about .in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(30px,5vw,70px);align-items:center}
-.portrait{border-radius:20px;aspect-ratio:4/5;background:var(--navy);display:grid;place-items:center;text-align:center;color:#c3c8e4;font-size:14px;padding:20px}
-.portrait img{width:88px;margin:0 auto 14px}
-.qa{display:grid;gap:12px;margin:22px 0 10px}
-.qa div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px}
-.qa b{display:block;font:700 18px Archivo,sans-serif;margin-bottom:4px}
-.qa p{margin:0;font-size:16px;color:var(--mut)}
-@media(max-width:860px){.about .in{grid-template-columns:minmax(0,1fr)}.portrait{aspect-ratio:4/3}}
+.ofis{position:relative;margin:0;border-radius:20px;overflow:hidden;aspect-ratio:4/5;background:var(--navy)}
+.ofis img{width:100%;height:100%;object-fit:cover}
+.ofis figcaption{position:absolute;inset:auto 0 0 0;padding:60px 22px 18px;color:#fff;font-size:15px;font-weight:500;background:linear-gradient(transparent,rgba(8,10,30,.75))}
+.yol.yol{display:grid;grid-template-columns:minmax(0,1fr);gap:0;list-style:none;margin:28px 0 0;padding:0;counter-reset:a}
+.yol li{position:relative;counter-increment:a;padding:0 0 26px 66px;opacity:0;transform:translateY(20px);transition:opacity .7s,transform .7s var(--ez)}
+html:not(.js) .yol li,.yol.on li{opacity:1;transform:none}
+.yol li:nth-child(2){transition-delay:.18s}.yol li:nth-child(3){transition-delay:.36s}.yol li:nth-child(4){transition-delay:.54s;padding-bottom:0}
+.yol li::before{content:counter(a);position:absolute;left:0;top:0;z-index:1;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--navy);color:#fff;font:700 18px Archivo,sans-serif}
+.yol li:not(:last-child)::after{content:"";position:absolute;left:21px;top:44px;bottom:0;width:2px;background:linear-gradient(#1567d3,#0b93dd);transform:scaleY(0);transform-origin:50% 0;transition:transform .7s .5s var(--ez)}
+.yol.on li:not(:last-child)::after{transform:none}
+.yol b{display:block;font:700 19px/1.3 Archivo,sans-serif;margin-bottom:3px}
+.yol span{display:block;font-size:16px;line-height:1.55;color:var(--mut);max-width:54ch;text-align:left}
+@media(max-width:860px){.about .in{grid-template-columns:minmax(0,1fr)}.ofis{aspect-ratio:1/1}}
 
 /* hikâye galerisi */
 .story-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px}
@@ -249,31 +256,14 @@ html:not(.js) #ac{display:none}
 .vid h2,.vid .lead{text-wrap:balance}
 .sahne{position:relative;display:grid;place-items:center;padding:34px 0}
 .sahne video{position:relative;width:auto;height:min(68vh,500px);aspect-ratio:9/16;object-fit:contain;border-radius:18px;background:#000;box-shadow:0 0 0 7px #fff,0 26px 50px rgba(40,30,20,.24)}
-.plan{position:absolute;left:50%;top:50%;width:min(760px,132%,calc((100svh - 90px)*1.226));max-width:none;transform:translate(-50%,-50%);color:var(--navy);pointer-events:none}
-.plan .t{fill:var(--navy)}
-.plan .b{fill:none;stroke:#8f8a86;stroke-width:1.5}
-.plan .o{fill:none;stroke:var(--blue);stroke-width:1.2}
-.plan .y{font:600 14px Inter,sans-serif;fill:var(--navy)}
 .vid blockquote{margin:24px 0;padding-left:20px;border-left:3px solid var(--blue);font:700 clamp(20px,2.2vw,26px)/1.35 Archivo,sans-serif}
-.js .ciz .b,.js .ciz .o{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.6s var(--ez)}
-.js .ciz .t{opacity:0;transition:opacity .7s .9s}
-.js .ciz .y{opacity:0;transition:opacity .6s 1.5s}
-.js .ciz.on .b,.js .ciz.on .o{stroke-dashoffset:0}
-.js .ciz.on .t,.js .ciz.on .y{opacity:1}
-@media(max-width:860px){.vid .in{grid-template-columns:minmax(0,1fr)}.sahne video{height:min(62svh,440px)}.plan{width:600px}.plan .y,.plan .yo{display:none}}
+@media(max-width:860px){.vid .in{grid-template-columns:minmax(0,1fr)}.sahne video{height:min(62svh,440px)}}
 
 /* iletişim */
-.contact{position:relative;overflow:hidden;isolation:isolate}
-.arazi{position:absolute;inset:0;z-index:-1;color:#e4ded3}
-.arazi svg{position:absolute;left:0;top:0;width:100%;height:100%}
-.arazi .iz{fill:none;stroke:var(--cyan);stroke-width:2;opacity:.75;stroke-linecap:round;vector-effect:non-scaling-stroke;stroke-dasharray:.07 .93;animation:yuru 16s linear infinite}
-@keyframes yuru{to{stroke-dashoffset:-1}}
-.arazi div{position:absolute;inset:0;background:linear-gradient(160deg,#1b2357,#10173a);color:#3b4681;clip-path:inset(0 calc(100% - max(30vw,50vw - 330px)) 0 0)}
-.js .contact:not(.gor) .arazi div{clip-path:inset(0 100% 0 0)}
-.arazi div{transition:clip-path 1.1s var(--ez)}
-.photo{box-shadow:0 26px 60px rgba(16,23,58,.28)}
-.cc .ar{flex:none}
-@media(max-width:860px){.arazi div,.js .contact:not(.gor) .arazi div{clip-path:inset(0 0 calc(100% - 78vw) 0)}}
+.contact{background:#1a4a9e;color:#fff}
+.contact .kicker{color:#a5dbff}.contact .kicker::before{background:#a5dbff}
+.contact .lead{color:#d6e4fb}
+.contact .cc,.contact .map{border-color:transparent;color:var(--ink)}
 .contact .in{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(30px,5vw,70px);align-items:start}
 .photo{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:3/4}
 .photo img{width:100%;height:118%;object-fit:cover;will-change:transform}
@@ -285,7 +275,7 @@ html:not(.js) #ac{display:none}
 .cc .ic svg{width:24px;height:24px}
 .cc small{display:block;font-size:13px;color:var(--mut)}
 .cc b{font:700 18px Archivo,sans-serif}
-.cc .ar{margin-left:auto;width:22px;height:22px;color:var(--mut);transition:transform .35s var(--ez),color .35s}
+.cc .ar{flex:none;margin-left:auto;width:22px;height:22px;color:var(--mut);transition:transform .35s var(--ez),color .35s}
 .cc:hover .ar{transform:translate(4px,-4px);color:var(--blue)}
 .map{position:relative;border-radius:20px;overflow:hidden;border:1px solid var(--line);aspect-ratio:16/9;background:linear-gradient(135deg,#e9eef7,#f3efe8)}
 .map iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
@@ -301,9 +291,15 @@ html:not(.js) #ac{display:none}
 .cta p{color:#c3c8e4;margin-inline:auto}
 .cta .row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:28px}
 .cta .ghost{color:#fff}
-footer{background:#0d1230;color:#9aa0c2;font-size:14px;padding:34px max(5vw,18px) 100px}
-footer .in{display:flex;flex-wrap:wrap;gap:18px 28px;justify-content:space-between;align-items:center}
-footer img{height:22px;width:auto;opacity:.85}
+footer{background:#0d1230;color:#aab0d0;font-size:15px;padding:56px max(5vw,18px) 40px}
+footer .in{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.8fr) minmax(0,1.2fr);gap:34px clamp(30px,6vw,90px)}
+footer img{height:24px;width:auto}
+footer p{margin:18px 0 0;max-width:34ch}
+footer b{display:block;color:#fff;font:700 16px Archivo,sans-serif;margin-bottom:8px}
+footer a{display:block;width:fit-content;text-decoration:none;padding:5px 0;transition:color .25s}
+footer a:hover{color:#fff}
+footer small{grid-column:1/-1;border-top:1px solid #262e5c;padding-top:20px;font-size:14px}
+@media(max-width:760px){footer{padding-bottom:96px}footer .in{grid-template-columns:minmax(0,1fr)}footer a{padding:9px 0}}
 
 .fab{position:fixed;right:18px;bottom:18px;z-index:35;width:62px;height:62px;border-radius:50%;background:var(--wa);color:#fff;display:grid;place-items:center;box-shadow:0 10px 26px rgba(0,0,0,.28);transition:transform .3s var(--ez)}
 .fab:hover{transform:scale(1.08)}
@@ -311,43 +307,21 @@ footer img{height:22px;width:auto;opacity:.85}
 @keyframes pulse{to{transform:scale(1.6);opacity:0}}
 .fab svg{width:32px;height:32px}
 
-/* sık sorulan sorular: açık sorunun cevabı soldaki paftada çizilir */
-.sss{background:#efe9e0}
-.sss .in{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(30px,5vw,76px);align-items:start}
-.sss .sol{display:grid;gap:26px}
-.sss .lead{margin:0}
-.pafta{position:relative;border-radius:18px;overflow:hidden;color:#fff;background:linear-gradient(160deg,#1b2357,#10173a);aspect-ratio:42/31}
-.pafta::before{content:"";position:absolute;inset:0;background:linear-gradient(#ffffff0d 1px,transparent 1px) 0 0/100% 28px,linear-gradient(90deg,#ffffff0d 1px,transparent 1px) 0 0/28px 100%}
-.pafta svg{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .3s}
-.pafta svg.on{opacity:1}
-.pafta path,.pafta rect,.pafta circle{fill:none;stroke:#dfe8ff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.pafta .m{stroke:#4cc0ff}
-.pafta .s{stroke:#8f9bd0;stroke-width:1.2}
-.pafta .d{fill:#2a7de1;stroke:none}
-.pafta .k{fill:#18204f}
-.pafta text{font:600 14px Inter,sans-serif;fill:#fff}
-.pafta text.u{font-weight:500;fill:#b9c4ea}
-.pafta path,.pafta rect,.pafta circle{stroke-dasharray:1;stroke-dashoffset:1}
-.pafta .d,.pafta text{opacity:0}
-.pafta .on path,.pafta .on rect,.pafta .on circle{stroke-dashoffset:0;transition:stroke-dashoffset 1.1s calc(var(--g,0)*.16s) var(--ez)}
-.pafta .on .d,.pafta .on text{opacity:1;transition:opacity .5s calc(.45s + var(--g,0)*.16s)}
-.sss-l{border-top:1px solid #d5ccbf}
-.sss details{border-bottom:1px solid #d5ccbf}
-.sss summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:18px;padding:22px 0;font:700 clamp(17px,1.7vw,20px)/1.35 Archivo,Inter,sans-serif;color:var(--ink);transition:color .3s}
+/* sık sorulan sorular */
+.sss .in{max-width:860px;margin:0 auto}
+.sss-l{margin-top:34px;border-top:1px solid var(--line)}
+.sss details{border-bottom:1px solid var(--line)}
+.sss summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:18px;padding:22px 4px;font:700 clamp(17px,1.7vw,20px)/1.35 Archivo,Inter,sans-serif;color:var(--ink)}
 .sss summary::-webkit-details-marker{display:none}
-.sss summary::after{content:"";flex:none;width:34px;height:34px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231567d3' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M12 6v12M6 12h12'/%3E%3C/svg%3E") center/17px no-repeat;transition:transform .35s var(--ez)}
+.sss summary::after{content:"";flex:none;width:30px;height:30px;border-radius:50%;background:#ecebf5 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231567d3' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M12 6v12M6 12h12'/%3E%3C/svg%3E") center/16px no-repeat;transition:transform .35s var(--ez)}
 .sss details[open] summary::after{transform:rotate(45deg)}
-.sss details[open] summary,.sss summary:hover{color:var(--blue)}
+.sss summary:hover{color:var(--blue)}
 .sss summary:focus-visible{outline:2px solid var(--blue);outline-offset:4px;border-radius:6px}
-.sss details p{margin:0 50px 24px 0;color:var(--mut);max-width:70ch}
-.sss details .pafta{margin:2px 0 18px}
-@supports(interpolate-size:allow-keywords){.sss{interpolate-size:allow-keywords}.sss details::details-content{height:0;overflow:clip;transition:height .45s var(--ez),content-visibility .45s allow-discrete}.sss details[open]::details-content{height:auto}}
-@media(min-width:900px){.sss .sol{position:sticky;top:96px}}
-@media(max-width:899px){.sss .in{grid-template-columns:minmax(0,1fr)}.sss details p{margin-right:0}}
+.sss details p{margin:0 4px 24px;color:var(--mut);max-width:70ch}
 /* kaydırınca beliren öğeler (JS yoksa görünür kalır) */
-.js .rv{opacity:0;transform:translateY(40px);transition:opacity .9s,transform .9s var(--ez)}
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .6s,transform .65s var(--ez)}
 .js .rv.on{opacity:1;transform:none}
-.js .rv.d1{transition-delay:.1s}.js .rv.d2{transition-delay:.2s}.js .rv.d3{transition-delay:.3s}
+.js .rv.d1{transition-delay:.06s}.js .rv.d2{transition-delay:.12s}.js .rv.d3{transition-delay:.18s}
 
 
 /* masaüstü: menüden tıklanan her bölüm tek ekrana tam sığar */
@@ -368,11 +342,10 @@ html{scroll-padding-top:0}
 .sahne video{height:min(calc(100svh - 280px),500px,36vw)}
 .vid blockquote{margin:clamp(10px,2.5svh,24px) 0}
 .contact .in{align-items:center}
-.about .portrait{aspect-ratio:auto;height:min(calc(100svh - 130px),640px)}
-.about .qa{gap:10px;margin:clamp(12px,2.6svh,22px) 0 8px}
-.about .qa div{padding:clamp(10px,1.8svh,18px) 20px}
-.about .qa b{font-size:clamp(16px,2.6svh,18px)}
-.about .qa p{font-size:clamp(14px,2.3svh,16px)}
+.about .ofis{aspect-ratio:auto;height:min(calc(100svh - 130px),640px)}
+.yol.yol{margin-top:clamp(14px,3svh,30px)}
+.yol li{padding-bottom:clamp(10px,2.6svh,26px)}
+.yol span{font-size:clamp(14px,2.3svh,16px)}
 .contact .photo{aspect-ratio:auto;height:calc(100svh - 130px);max-height:760px}
 .contact .photo img{height:118%}
 .contact .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:clamp(12px,2.6svh,26px) 0 clamp(10px,2svh,20px)}
@@ -383,7 +356,7 @@ html{scroll-padding-top:0}
 }
 /* telefon: video oynarken her karede yeniden çizilen bulanıklık efektleri kapalı (donmayı önler) */
 @media(max-width:899px){#ac button,.top.on,.card figcaption small,.card.proj .adet{-webkit-backdrop-filter:none;backdrop-filter:none}#ac button{background:rgba(255,255,255,.85)}.top.on{background:rgba(248,246,242,.98)}#ac video{transition:none}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .rv,.fade,.line>span,.path>div{opacity:1!important;transform:none!important}.arazi .iz{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .rv,.fade,.line>span,.path>div{opacity:1!important;transform:none!important}}
 </style>
 <script>document.documentElement.classList.add('js');if(location.hash==='#maket')document.documentElement.classList.add('acyok')</script>
 </head>
@@ -428,7 +401,7 @@ html{scroll-padding-top:0}
    <p class="lead rv d2">İlk eskizden son fırça darbesine kadar. Ayrı ayrı büro, usta ve belediye kapısı dolaşmanıza gerek kalmaz.</p>
   </div>
   <div class="hz">
-   <div class="hz-b" id="hzb" role="img" aria-label="Halalca Villa Projesi, kurşun kalem eskizden bitmiş görsele altı aşamada">
+   <div class="hz-b" id="hzb" role="img" aria-label="Nalçakan Rezidans, kurşun kalem eskizden bitmiş görsele altı aşamada">
     <img style="--i:0" src="img/asama_1.webp" alt="" loading="lazy"><img style="--i:1" src="img/asama_2.webp" alt="" loading="lazy"><img style="--i:2" src="img/asama_3.webp" alt="" loading="lazy"><img style="--i:3" src="img/asama_4.webp" alt="" loading="lazy"><img style="--i:4" src="img/asama_5.webp" alt="" loading="lazy"><img style="--i:5" src="img/asama_6.webp" alt="" loading="lazy">
    </div>
    <div class="hz-l" id="svc"></div>
@@ -437,19 +410,20 @@ html{scroll-padding-top:0}
 </section>
 
 
+<!-- Erkin Bey'in fotoğrafı ve 3 cevabı gelince buraya eklenecek; eski soru kutuları: index_yedek_26Ara_cizimli_surum.html -->
 <section class="band about fit" id="hakkimizda">
  <div class="in">
-  <div class="portrait rv"><div><img src="img/logo_mark.png" alt="">Erkin Bey'in fotoğrafı buraya gelecek.</div></div>
+  <figure class="ofis rv"><img src="img/ofis_ic_kirpik.jpg" width="820" height="1010" alt="Erkin Bozdağ Mimarlık ofisinin içi: cam kapı, büyük pencereler ve raylı aydınlatma" loading="lazy"><figcaption>Ofisimizin içi, Karesi / Balıkesir</figcaption></figure>
   <div>
    <div class="kicker rv">Hakkımızda</div>
    <h2 class="rv d1">Biz kimiz?</h2>
-   <p class="lead rv d2">Ofisimizi ve çalışma biçimimizi Erkin Bey kendi sözleriyle anlatıyor.</p>
-   <div class="qa">
-    <div class="rv d1"><b>Erkin Bozdağ kimdir?</b><p>Erkin Bey'in cevabı buraya gelecek.</p></div>
-    <div class="rv d2"><b>Bu ofisi neden kurdunuz?</b><p>Erkin Bey'in cevabı buraya gelecek.</p></div>
-    <div class="rv d3"><b>Bir projeye nasıl başlıyorsunuz?</b><p>Erkin Bey'in cevabı buraya gelecek.</p></div>
-   </div>
-   <p class="note" style="margin:0">Fotoğraf ve cevaplar yakında eklenecek.</p>
+   <p class="lead rv d2">Balıkesir Karesi'de bir mimarlık ofisiyiz. Evinizin ilk çizgisinden anahtarına kadar karşınızda hep aynı kişiyi bulursunuz.</p>
+   <ol class="yol path">
+    <li><b>Dinleriz</b><span>Tapunuzla, arsanızın fotoğrafıyla ya da sadece fikrinizle gelin. İhtiyacınızı birlikte çıkarırız.</span></li>
+    <li><b>Çizeriz</b><span>Taslağı ve 3D modeli önceden görürsünüz. Değişiklikleri henüz çizim aşamasındayken yaparız.</span></li>
+    <li><b>Ruhsat sürecini yürütürüz</b><span>Dosyayı eksiksiz hazırlar, belediyede baştan sona biz takip ederiz.</span></li>
+    <li><b>Uygularız</b><span>Tadilattan anahtar teslim inşaata kadar işin uygulaması da bizde.</span></li>
+   </ol>
   </div>
  </div>
 </section>
@@ -494,14 +468,12 @@ html{scroll-padding-top:0}
    <a class="btn wa js-wa rv d3" data-goatcounter-click="whatsapp" href="https://wa.me/905078494577"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-wa"/></svg>Projemi konuşalım</a>
   </div>
   <div class="sahne">
-   <svg class="plan ciz" viewBox="0 0 760 620" aria-hidden="true"><rect class="t" x="60" y="50" width="120" height="14"/><rect class="t" x="60" y="50" width="14" height="150"/><rect class="t" x="60" y="300" width="14" height="120"/><rect class="t" x="60" y="540" width="130" height="14"/><rect class="t" x="60" y="480" width="14" height="74"/><rect class="t" x="570" y="50" width="130" height="14"/><rect class="t" x="686" y="50" width="14" height="110"/><rect class="t" x="686" y="270" width="14" height="130"/><rect class="t" x="686" y="500" width="14" height="54"/><rect class="t" x="560" y="540" width="140" height="14"/><rect class="t" x="240" y="50" width="60" height="14"/><rect class="t" x="440" y="50" width="60" height="14"/><rect class="t" x="250" y="540" width="70" height="14"/><rect class="t" x="430" y="540" width="70" height="14"/><rect class="t" x="60" y="214" width="14" height="14"/><rect class="t" x="196" y="236" width="14" height="130"/><rect class="t" x="560" y="226" width="14" height="110"/><path class="b" pathLength="1" d="M180 53H240M180 61H240M300 53H440M300 61H440M500 53H570M500 61H570M190 543H250M190 551H250M320 543H430M500 543H560M500 551H560"/><path class="b" pathLength="1" d="M63 228V300M71 228V300M63 420V480M71 420V480M689 160V270M697 160V270M689 400V500M697 400V500"/><path class="b" pathLength="1" d="M74 366H130M74 374H130M170 366H196M170 374H196M203 64V170M211 64V170M203 366V540M211 366V540M560 336V540M568 336V540M574 226H620M574 234H620M660 226H686M660 234H686M563 64V160M571 64V160"/><path class="b" pathLength="1" d="M130 374V414A40 40 0 0 0 170 374M620 234V274A40 40 0 0 0 660 234M203 170H159A44 60 0 0 0 203 230M571 160H613A44 60 0 0 1 571 222"/><path class="b" pathLength="1" d="M586 370H686M586 386H686M586 402H686M586 418H686M586 434H686M586 450H686M586 370V466H686M636 460V376M630 384L636 374L642 384"/><path class="b" pathLength="1" d="M92 84H172V160H92ZM92 106H172M100 90H128V102H100ZM136 90H164V102H136ZM92 440H142V520H92ZM100 448H134V500H100ZM600 84H670V128H600ZM612 94H658V128"/><path class="o" pathLength="1" d="M60 22H700M60 14V30M196 14V30M560 14V30M700 14V30M54 28L66 16M190 28L202 16M554 28L566 16M694 28L706 16M728 50V554M720 50H736M720 554H736M722 56L734 44M722 560L734 548"/><g class="yo"><path class="o" pathLength="1" d="M203 306H84"/><path class="o" pathLength="1" d="M564 516H674"/></g><circle class="t" cx="203" cy="306" r="5"/><circle class="t" cx="564" cy="516" r="5"/><text class="y" x="84" y="298">Taşıyıcı duvar</text><text class="y" x="590" y="508">Bölme duvar</text></svg>
    <video class="rv d1" src="tanitim.mp4" poster="img/video_kapak.jpg" controls playsinline preload="none"></video>
   </div>
  </div>
 </section>
 
 <section class="band contact fit" id="iletisim">
- <div class="arazi" aria-hidden="true"><svg viewBox="34 34 1532 832" preserveAspectRatio="xMidYMid slice"><g id="egri" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M250 866Q252 812 254 784Q256 756 266 729Q277 702 300 686Q324 670 352 668Q380 666 408 669Q436 673 464 680Q492 688 514 704Q537 721 544 746Q551 772 545 800Q540 828 538 852"/><path d="M197 869Q199 816 197 788Q196 760 197 732Q198 704 209 677Q220 650 244 633Q268 617 296 616Q324 615 352 620Q380 625 408 631Q436 637 464 643Q492 649 520 659Q548 670 569 691Q590 713 595 740Q600 768 595 796Q590 824 587 849"/><path d="M140 869Q140 816 134 788Q128 760 118 732Q109 704 105 676Q101 648 117 622Q133 597 160 580Q188 564 216 559Q244 554 272 558Q300 563 328 573Q356 583 384 592Q412 602 440 609Q468 616 496 622Q524 628 552 640Q580 652 601 674Q622 696 629 724Q637 752 634 780Q632 808 628 835"/><path d="M40 517Q96 510 124 504Q152 499 180 494Q208 490 236 495Q264 500 292 514Q320 528 348 543Q376 559 404 570Q432 581 460 588Q488 596 516 603Q544 610 572 622Q600 634 622 655Q645 677 655 704Q665 732 665 760Q666 788 663 816"/><path d="M52 452Q108 446 136 440Q164 434 192 431Q220 429 248 439Q276 450 303 471Q330 492 357 512Q384 532 412 545Q440 559 468 567Q496 576 524 583Q552 590 580 601Q608 612 633 632Q658 653 672 680Q687 708 690 736Q694 764 692 792Q691 820 691 846"/><path d="M48 399Q104 391 132 384Q160 377 188 372Q216 367 243 374Q271 381 294 403Q318 425 340 451Q363 478 389 500Q416 522 444 535Q472 548 500 555Q528 563 556 571Q584 579 612 592Q640 606 663 629Q687 652 699 680Q712 708 715 736Q718 764 717 792Q717 820 717 846"/><path d="M1295 879Q1325 833 1347 812Q1370 791 1395 790Q1420 789 1434 810Q1449 832 1456 855"/><path d="M40 349Q96 340 124 331Q152 322 180 311Q208 300 235 298Q263 297 285 313Q308 330 324 357Q340 384 355 412Q371 440 393 465Q416 491 444 507Q472 524 500 533Q528 543 556 551Q584 559 612 571Q640 583 666 603Q692 623 709 649Q726 676 733 704Q740 732 740 760Q741 788 740 816"/><path d="M1270 856Q1298 801 1319 777Q1340 754 1366 736Q1392 718 1420 706Q1448 694 1475 690Q1502 686 1514 700Q1526 714 1519 741Q1513 768 1507 796Q1501 824 1501 849"/><path d="M37 296Q92 283 120 268Q148 253 173 232Q198 211 223 192Q248 173 274 173Q301 173 319 194Q337 216 345 244Q354 272 359 300Q365 328 372 356Q379 384 392 412Q406 440 429 463Q452 487 480 501Q508 516 536 525Q564 534 592 543Q620 552 648 566Q676 581 700 603Q724 625 738 652Q753 680 758 708Q763 736 763 764Q764 792 764 820"/><path d="M1237 852Q1261 796 1280 770Q1300 745 1324 723Q1348 701 1376 682Q1404 663 1432 646Q1460 629 1488 613Q1516 598 1542 587"/><path d="M382 56Q400 112 406 140Q413 168 413 196Q414 224 411 252Q409 280 407 308Q406 336 411 364Q416 392 431 419Q446 446 471 466Q496 487 524 498Q552 510 580 519Q608 528 636 539Q664 550 691 567Q718 585 738 609Q759 633 769 660Q780 688 783 716Q786 744 785 772Q785 800 784 828"/><path d="M1206 844Q1229 788 1248 760Q1268 733 1292 709Q1317 685 1343 665Q1369 646 1396 627Q1424 609 1452 590Q1480 572 1508 558Q1536 544 1558 533"/><path d="M460 56Q481 112 485 140Q489 168 482 196Q476 224 466 252Q456 280 450 308Q445 336 448 364Q451 392 467 418Q483 445 509 463Q536 481 564 491Q592 502 620 512Q648 522 676 535Q704 548 730 567Q757 587 775 613Q794 640 800 668Q807 696 808 724Q810 752 809 780Q808 808 809 835"/><path d="M1154 881Q1175 836 1186 808Q1197 780 1215 752Q1233 724 1258 698Q1283 673 1309 652Q1336 632 1364 613Q1392 594 1420 575Q1448 556 1476 538Q1504 521 1531 509"/><path d="M596 53Q589 108 576 136Q564 164 548 192Q533 220 517 248Q502 276 492 304Q483 332 484 360Q485 388 502 413Q519 438 545 454Q572 471 600 482Q628 493 656 503Q684 514 712 527Q740 540 766 559Q793 579 809 605Q826 632 831 660Q836 688 836 716Q836 744 836 772Q836 800 836 828"/><path d="M1119 881Q1139 836 1149 808Q1160 780 1175 752Q1190 724 1212 697Q1234 671 1261 649Q1288 628 1316 610Q1344 592 1372 573Q1400 554 1428 534Q1456 514 1484 497Q1512 481 1539 471"/><path d="M960 48Q977 104 994 132Q1011 160 1026 188Q1042 216 1047 244Q1052 272 1041 297Q1030 323 1007 325Q984 327 968 303Q953 280 945 252Q938 224 928 196Q919 168 899 143Q879 119 851 103Q824 87 796 78Q768 69 740 63Q712 57 684 51Q656 46 634 34"/><path d="M1013 56Q1036 112 1051 140Q1066 168 1077 196Q1088 224 1091 252Q1095 280 1090 308Q1086 336 1072 364Q1059 392 1035 412Q1012 432 986 428Q961 424 946 400Q931 376 923 348Q916 320 910 292Q904 264 894 236Q884 208 863 182Q843 157 815 142Q788 128 760 125Q732 122 704 129Q676 136 651 153Q626 170 605 194Q584 218 565 245Q547 272 535 300Q523 328 523 356Q524 384 541 407Q558 431 585 446Q612 462 640 473Q668 484 696 494Q724 504 752 514Q780 524 807 539Q834 555 851 579Q868 604 870 632Q873 660 870 688Q868 716 866 744Q864 772 864 800Q864 828 867 852"/><path d="M1096 852Q1114 796 1125 768Q1136 740 1151 712Q1166 684 1189 659Q1212 635 1240 618Q1268 601 1296 585Q1324 570 1352 552Q1380 534 1408 513Q1436 493 1464 475Q1492 457 1520 446"/><path d="M724 165Q668 189 642 212Q616 236 596 264Q577 292 568 320Q560 348 569 375Q579 402 603 421Q628 440 656 451Q684 463 712 470Q740 477 768 480Q796 483 822 473Q848 464 862 440Q877 416 879 388Q882 360 879 332Q877 304 870 276Q863 248 845 222Q828 196 802 181Z"/><path d="M1049 56Q1072 112 1086 140Q1100 168 1111 196Q1122 224 1125 252Q1129 280 1126 308Q1124 336 1117 364Q1110 392 1101 420Q1093 448 1085 476Q1077 504 1063 529Q1049 555 1024 573Q1000 591 975 611Q951 631 935 657Q920 684 912 712Q905 740 902 768Q900 796 900 824"/><path d="M1048 856Q1065 800 1074 772Q1083 744 1089 716Q1096 688 1105 660Q1114 633 1135 614Q1156 595 1184 586Q1212 577 1240 568Q1268 560 1296 547Q1324 535 1352 516Q1380 498 1408 477Q1436 457 1464 439Q1492 421 1520 411"/><path d="M736 202Q681 223 657 246Q633 269 619 296Q605 324 608 351Q612 379 634 399Q656 420 684 429Q712 439 740 439Q768 440 792 426Q817 412 829 386Q842 360 842 332Q843 304 833 276Q824 249 802 229Z"/><path d="M1082 56Q1105 112 1119 140Q1133 168 1143 196Q1154 224 1158 252Q1162 280 1160 308Q1158 336 1154 364Q1150 392 1149 420Q1148 448 1159 473Q1171 498 1195 510Q1220 522 1248 519Q1276 517 1304 504Q1332 492 1360 472Q1388 453 1416 432Q1444 411 1472 395Q1500 380 1528 372"/><path d="M736 248Q684 273 669 298Q654 324 662 349Q670 374 695 386Q720 398 746 391Q772 384 786 360Q801 336 797 309Q793 282 772 265Z"/><path d="M1115 56Q1140 112 1154 140Q1168 168 1178 196Q1188 224 1191 252Q1195 280 1195 308Q1195 336 1194 364Q1194 392 1202 418Q1211 444 1233 457Q1256 470 1284 464Q1312 458 1340 440Q1368 423 1396 401Q1424 380 1452 364Q1480 349 1508 341Q1536 334 1558 326"/><path d="M1155 56Q1183 112 1198 140Q1213 168 1222 196Q1232 224 1235 252Q1239 280 1241 308Q1243 336 1253 360Q1264 384 1288 388Q1312 393 1340 377Q1368 361 1396 343Q1424 325 1452 314Q1480 304 1508 299Q1536 295 1558 288"/><path d="M1463 54Q1408 97 1381 114Q1355 131 1341 153Q1328 176 1336 200Q1344 225 1368 234Q1392 244 1420 244Q1448 244 1476 245Q1504 247 1531 248"/></g><path class="iz" pathLength="1" d="M1013 56Q1036 112 1051 140Q1066 168 1077 196Q1088 224 1091 252Q1095 280 1090 308Q1086 336 1072 364Q1059 392 1035 412Q1012 432 986 428Q961 424 946 400Q931 376 923 348Q916 320 910 292Q904 264 894 236Q884 208 863 182Q843 157 815 142Q788 128 760 125Q732 122 704 129Q676 136 651 153Q626 170 605 194Q584 218 565 245Q547 272 535 300Q523 328 523 356Q524 384 541 407Q558 431 585 446Q612 462 640 473Q668 484 696 494Q724 504 752 514Q780 524 807 539Q834 555 851 579Q868 604 870 632Q873 660 870 688Q868 716 866 744Q864 772 864 800Q864 828 867 852"/></svg><div><svg viewBox="34 34 1532 832" preserveAspectRatio="xMidYMid slice"><use href="#egri"/><path class="iz" pathLength="1" d="M1013 56Q1036 112 1051 140Q1066 168 1077 196Q1088 224 1091 252Q1095 280 1090 308Q1086 336 1072 364Q1059 392 1035 412Q1012 432 986 428Q961 424 946 400Q931 376 923 348Q916 320 910 292Q904 264 894 236Q884 208 863 182Q843 157 815 142Q788 128 760 125Q732 122 704 129Q676 136 651 153Q626 170 605 194Q584 218 565 245Q547 272 535 300Q523 328 523 356Q524 384 541 407Q558 431 585 446Q612 462 640 473Q668 484 696 494Q724 504 752 514Q780 524 807 539Q834 555 851 579Q868 604 870 632Q873 660 870 688Q868 716 866 744Q864 772 864 800Q864 828 867 852"/></svg></div></div>
  <div class="in">
   <div class="photo rv"><img id="par" src="img/iletisim_tabela.jpg" alt="Erkin Bozdağ Mimarlık ofisinin ışıklı tabelası, vitrini ve giriş merdivenleri" loading="lazy"></div>
   <div>
@@ -521,18 +493,15 @@ html{scroll-padding-top:0}
 
 <section class="band sss" id="sss">
  <div class="in">
-  <div class="sol" id="sssSol">
-   <div><div class="kicker rv">Sık sorulan sorular</div>
-   <h2 class="rv d1">Aklınızdaki sorular</h2>
-   <p class="lead rv d2">Ruhsattan tadilata, en çok sorulanları kısaca cevapladık. Burada olmayanı WhatsApp'tan sorabilirsiniz.</p></div>
-   <div class="pafta" id="pafta" aria-hidden="true"><svg viewBox="0 0 420 310"><path style="--g:0" class="k " pathLength="1" d="M56 228L148 182L240 228L148 274Z"/><path style="--g:1" class="s" pathLength="1" d="M92 228 L128 246 L166 227 M128 246 L148 256"/><path style="--g:1" class="s" pathLength="1" d="M240 228H272"/><text style="--g:1" class="" x="280" y="233" text-anchor="start">Mekanik tesisat</text><path style="--g:2" class="k " pathLength="1" d="M56 180L148 134L240 180L148 226Z"/><path style="--g:3" class="s" pathLength="1" d="M100 180 L148 156 L196 180 M148 156 V170"/><path style="--g:3" class="s" pathLength="1" d="M240 180H272"/><text style="--g:3" class="" x="280" y="185" text-anchor="start">Elektrik</text><path style="--g:4" class="k " pathLength="1" d="M56 132L148 86L240 132L148 178Z"/><path style="--g:5" class="s" pathLength="1" d="M100 132 L148 108 L196 132 L148 156 Z M124 120 L172 144 M172 120 L124 144"/><path style="--g:5" class="s" pathLength="1" d="M240 132H272"/><text style="--g:5" class="" x="280" y="137" text-anchor="start">Statik</text><path style="--g:6" class="k m" pathLength="1" d="M56 84L148 38L240 84L148 130Z"/><path style="--g:7" class="m" pathLength="1" d="M96 84 L148 58 L200 84 L148 110 Z M122 71 L160 90 L174 71 M160 90 L148 110"/><path style="--g:7" class="s" pathLength="1" d="M240 84H272"/><text style="--g:7" class="" x="280" y="89" text-anchor="start">Mimari</text></svg><svg viewBox="0 0 420 310"><path style="--g:0" class="k" pathLength="1" d="M70 38H206L240 72V272H70Z"/><path style="--g:0" class="" pathLength="1" d="M206 38V72H240"/><rect style="--g:1" class="s" pathLength="1" x="92" y="99" width="20" height="20" rx="4"/><text style="--g:1" class="" x="124" y="115" text-anchor="start">İmar durumu</text><path style="--g:2" class="m" pathLength="1" d="M96 109l5 5 9 -11"/><rect style="--g:3" class="s" pathLength="1" x="92" y="145" width="20" height="20" rx="4"/><text style="--g:3" class="" x="124" y="161" text-anchor="start">Projeler</text><path style="--g:4" class="m" pathLength="1" d="M96 155l5 5 9 -11"/><rect style="--g:5" class="s" pathLength="1" x="92" y="191" width="20" height="20" rx="4"/><text style="--g:5" class="" x="124" y="207" text-anchor="start">Evraklar</text><path style="--g:6" class="m" pathLength="1" d="M96 201l5 5 9 -11"/><circle style="--g:7" class="k m" pathLength="1" cx="292" cy="206" r="58"/><circle style="--g:7" class="m" pathLength="1" cx="292" cy="206" r="48"/><path style="--g:7" class="" pathLength="1" d="M272 192l14 14 28 -30"/><text style="--g:8" class="" x="292" y="240" text-anchor="middle">Ruhsat</text></svg><svg viewBox="0 0 420 310"><path style="--g:0" class="" pathLength="1" d="M36 254H384"/><rect style="--g:1" class="d" pathLength="1" x="64" y="70" width="24" height="184" rx="0"/><rect style="--g:1" class="d" pathLength="1" x="332" y="70" width="24" height="184" rx="0"/><rect style="--g:1" class="d" pathLength="1" x="50" y="46" width="320" height="26" rx="0"/><rect style="--g:1" class="" pathLength="1" x="64" y="72" width="24" height="182" rx="0"/><rect style="--g:1" class="" pathLength="1" x="332" y="72" width="24" height="182" rx="0"/><rect style="--g:1" class="" pathLength="1" x="50" y="46" width="320" height="26" rx="0"/><path style="--g:3" class="s" pathLength="1" d="M88 100H332M88 128H332M88 156H332M88 184H332M88 212H332M88 234H332M128 72V100M180 72V100M232 72V100M284 72V100M108 100V128M156 100V128M264 100V128M308 100V128M128 128V156M288 128V156M108 156V184M308 156V184M128 184V212M288 184V212M108 212V234M308 212V234"/><rect style="--g:4" class="k m" pathLength="1" x="128" y="112" width="164" height="78" rx="6"/><text style="--g:5" class="" x="210" y="146" text-anchor="middle">Boya, kaplama</text><text style="--g:5" class="u" x="210" y="168" text-anchor="middle">genelde izin istemez</text><text style="--g:6" class="" x="210" y="282" text-anchor="middle">Kolon ve kirişe dokunan iş izin ister</text></svg><svg viewBox="0 0 420 310"><rect style="--g:0" class="k" pathLength="1" x="40" y="76" width="150" height="186" rx="8"/><text style="--g:1" class="" x="58" y="106" text-anchor="start">Tapu</text><path style="--g:1" class="s" pathLength="1" d="M58 124H172M58 142H150M58 160H164M58 178H132"/><path style="--g:1" class="m" pathLength="1" d="M138 214a16 16 0 1 0 .1 0M130 240l-6 14 14 -5 14 5 -6 -14"/><rect style="--g:2" class="k m" pathLength="1" x="132" y="50" width="150" height="186" rx="8"/><text style="--g:3" class="" x="150" y="80" text-anchor="start">İmar durumu</text><path style="--g:3" class="m" pathLength="1" d="M152 110L204 98L258 108L262 150L246 214L170 218L150 168Z"/><path style="--g:3" class="s" pathLength="1" d="M204 98L198 156M150 168L198 156L262 150M198 156L206 216"/><rect style="--g:4" class="d" x="206" y="158" width="38" height="44" rx="2"/><rect style="--g:5" class="k" pathLength="1" x="232" y="92" width="150" height="170" rx="8"/><text style="--g:6" class="" x="250" y="122" text-anchor="start">Fotoğraf</text><rect style="--g:6" class="s" pathLength="1" x="250" y="138" width="114" height="104" rx="4"/><path style="--g:6" class="" pathLength="1" d="M250 226L284 188L308 212L330 192L364 226"/><circle style="--g:6" class="m" pathLength="1" cx="336" cy="164" r="10"/></svg><svg viewBox="0 0 420 310"><path style="--g:0" class="" pathLength="1" d="M40 250H384"/><path style="--g:1" class="s" pathLength="1" d="M80 250V128L145 74L210 128V250M80 128H210M80 190H210M145 74V250M112 250V101M178 250V101M80 158H210M80 220H210M80 128L145 190M210 128L145 190M80 190L145 250M210 190L145 250"/><path class="d" style="--g:3;fill:#f4efe6" d="M210 128L275 74L340 128V250H210Z"/><path class="d" style="--g:3;fill:#4d5a9c" d="M200 134L275 70L350 134L340 142L275 86L210 142Z"/><rect class="d" style="--g:3;fill:#ffce7a" x="228" y="146" width="40" height="36"/><rect class="d" style="--g:3;fill:#ffce7a" x="284" y="146" width="40" height="36"/><rect class="d" style="--g:3;fill:#8a5a34" x="228" y="202" width="34" height="48"/><rect class="d" style="--g:3;fill:#ffce7a" x="280" y="204" width="46" height="28"/><path style="--g:4" class="m" pathLength="1" d="M210 44V266M204 50L210 42L216 50"/><text style="--g:5" class="" x="145" y="282" text-anchor="middle">3D model</text><text style="--g:5" class="" x="275" y="282" text-anchor="middle">Render</text></svg></div>
-  </div>
+  <div class="kicker rv">Sık sorulan sorular</div>
+  <h2 class="rv d1">Aklınızdaki sorular</h2>
+  <p class="lead rv d2">Ruhsattan tadilata, en çok sorulanları kısaca cevapladık. Burada olmayanı WhatsApp'tan sorabilirsiniz.</p>
   <div class="sss-l">
-   <details class="rv" name="sss" open><summary>Ev yaptırmak için hangi projeler gerekir?</summary><p>Belediyeden yapı ruhsatı almak için mimari proje, statik proje, elektrik projesi ve mekanik tesisat projesi gerekir. Çoğu parselde zemin etüdü de istenir. Mimari projeyi biz çizer, diğer projelerin hazırlanmasını ve belediyeye eksiksiz teslimini biz koordine ederiz.</p></details>
-   <details class="rv" name="sss"><summary>Yapı ruhsatı ne kadar sürede çıkar?</summary><p>Süre belediyenin iş yoğunluğuna, parselin imar durumuna ve evrakların eksiksiz olmasına göre değişir. Projeyi ilk seferde yönetmeliğe uygun hazırlamak, düzeltme için geri dönüşleri azaltır ve süreci en çok kısaltan şeydir. Dosyanızı belediyede baştan sona biz takip ederiz.</p></details>
-   <details class="rv" name="sss"><summary>Tadilat için ruhsat gerekir mi?</summary><p>Boya, zemin ve duvar kaplaması, mutfak ya da banyo yenileme gibi taşıyıcı sisteme dokunmayan iç tadilatlar genellikle ruhsat gerektirmez. Taşıyıcı duvar, kolon veya kirişe dokunan, cepheyi ya da kullanım alanını değiştiren işler için belediyeden izin alınması gerekir. Hangisine girdiğinizi işe başlamadan birlikte netleştiririz.</p></details>
-   <details class="rv" name="sss"><summary>İlk görüşme ve fiyatlandırma için neler gereklidir?</summary><p>Tapunuz ya da parsel bilgileriniz, belediyeden alacağınız imar durumu belgesi, arsanın veya evin fotoğrafları yeterli. Hiçbiri yoksa sadece fikrinizle gelin; neye ihtiyacınız olduğunu birlikte çıkarırız.</p></details>
-   <details class="rv" name="sss"><summary>3D model ve render ne işe yarar?</summary><p>Eviniz yapılmadan önce onu 3D modelde gezer, fotoğraf gerçekliğindeki görsellerle sonucu görürsünüz. Bir pencereyi büyütmek ya da bir duvarı kaydırmak çizim aşamasında kolaydır; şantiyede ise hem pahalı hem zordur.</p></details>
+   <details class="rv"><summary>Ev yaptırmak için hangi projeler gerekir?</summary><p>Belediyeden yapı ruhsatı almak için mimari proje, statik proje, elektrik projesi ve mekanik tesisat projesi gerekir. Çoğu parselde zemin etüdü de istenir. Mimari projeyi biz çizer, diğer projelerin hazırlanmasını ve belediyeye eksiksiz teslimini biz koordine ederiz.</p></details>
+   <details class="rv"><summary>Yapı ruhsatı ne kadar sürede çıkar?</summary><p>Süre belediyenin iş yoğunluğuna, parselin imar durumuna ve evrakların eksiksiz olmasına göre değişir. Projeyi ilk seferde yönetmeliğe uygun hazırlamak, düzeltme için geri dönüşleri azaltır ve süreci en çok kısaltan şeydir. Dosyanızı belediyede baştan sona biz takip ederiz.</p></details>
+   <details class="rv"><summary>Tadilat için ruhsat gerekir mi?</summary><p>Boya, zemin ve duvar kaplaması, mutfak ya da banyo yenileme gibi taşıyıcı sisteme dokunmayan iç tadilatlar genellikle ruhsat gerektirmez. Taşıyıcı duvar, kolon veya kirişe dokunan, cepheyi ya da kullanım alanını değiştiren işler için belediyeden izin alınması gerekir. Hangisine girdiğinizi işe başlamadan birlikte netleştiririz.</p></details>
+   <details class="rv"><summary>İlk görüşme ve fiyatlandırma için neler gereklidir?</summary><p>Tapunuz ya da parsel bilgileriniz, belediyeden alacağınız imar durumu belgesi, arsanın veya evin fotoğrafları yeterli. Hiçbiri yoksa sadece fikrinizle gelin; neye ihtiyacınız olduğunu birlikte çıkarırız.</p></details>
+   <details class="rv"><summary>3D model ve render ne işe yarar?</summary><p>Eviniz yapılmadan önce onu 3D modelde gezer, fotoğraf gerçekliğindeki görsellerle sonucu görürsünüz. Bir pencereyi büyütmek ya da bir duvarı kaydırmak çizim aşamasında kolaydır; şantiyede ise hem pahalı hem zordur.</p></details>
   </div>
  </div>
 </section>
@@ -549,7 +518,12 @@ html{scroll-padding-top:0}
 </section>
 </main>
 
-<footer><div class="in"><img src="img/logo_yazi_beyaz.png" alt="Erkin Bozdağ Mimarlık"><span>© 2026 Erkin Bozdağ Mimarlık · Balıkesir</span></div></footer>
+<footer><div class="in">
+ <div class="f1"><img src="img/logo_yazi_beyaz.png" alt="Erkin Bozdağ Mimarlık"><p>Çizimden ruhsata, şantiyeden iç mimariye kadar tek ofis, tek muhatap.</p></div>
+ <nav aria-label="Alt menü"><b>Sayfada</b><a href="#hizmetler">Hizmetler</a><a href="#hakkimizda">Hakkımızda</a><a href="#isler">Projelerimiz</a><a href="#maket">Maket</a><a href="#sss">Sık sorulan sorular</a></nav>
+ <div class="f3"><b>Bize ulaşın</b><a data-goatcounter-click="telefon" href="tel:+905078494577">0507 849 45 77</a><a class="js-wa" data-goatcounter-click="whatsapp" href="https://wa.me/905078494577">WhatsApp</a><a data-goatcounter-click="instagram" href="https://www.instagram.com/mimarerkinbozdag/">@mimarerkinbozdag</a><a data-goatcounter-click="harita" href="https://www.google.com/maps/search/?api=1&amp;query=39.6570293,27.8635744">Kuva-i Milliye Mah. Cihat Bilgehan Cd. No:16/A, Karesi / Balıkesir</a></div>
+ <small>© 2026 Erkin Bozdağ Mimarlık</small>
+</div></footer>
 
 <a class="fab js-wa" data-goatcounter-click="whatsapp" href="https://wa.me/905078494577" aria-label="WhatsApp'tan yaz"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-wa"/></svg></a>
 
@@ -579,7 +553,8 @@ document.getElementById('svc').innerHTML=svcs.map(([t,d,i],k)=>`<article class="
  b.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||dar.matches)return;const r=b.getBoundingClientRect();sec(Math.min(5,Math.max(0,Math.floor((e.clientX-r.left)/r.width*6))))});
  b.parentElement.addEventListener('pointerleave',()=>{if(!dar.matches)sec(-1)});
  /* telefon: görsel üstte sabit kalır, okunan hizmete göre aşama değişir */
- const oku=new IntersectionObserver(es=>{if(!dar.matches)return;for(const e of es)if(e.isIntersecting)sec(ar.indexOf(e.target))},{rootMargin:'-58% 0px -38% 0px'});ar.forEach(x=>oku.observe(x));
+ const oku=()=>{if(!dar.matches)return;const r=b.parentElement.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;let k=-1;ar.forEach((x,n)=>{if(x.getBoundingClientRect().top<innerHeight*.62)k=n});sec(k===0&&scrollY<b.parentElement.offsetTop-90?-1:k)};
+ addEventListener('scroll',oku,{passive:true});
 }
 
 const mq=svcs.map(s=>s[0]).concat(["Anahtar teslim inşaat","Tüm uygulama süreci"]);
@@ -653,21 +628,9 @@ const spy=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)li
 const framed=(()=>{try{return window.top!==window.self}catch(e){return true}})();
 if(!framed&&/^https?:/.test(location.protocol)){document.getElementById('map').innerHTML='<iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Erkin Bozdağ Mimarlık konumu" src="https://maps.google.com/maps?q=39.6570293,27.8635744&z=17&output=embed"></iframe>'}
 
-/* SSS paftası: açılan sorunun çizimi; telefonda çizim açık sorunun içine taşınır */
-{
- const pf=document.getElementById('pafta'),sol=document.getElementById('sssSol'),sv=[...pf.children],dt=[...document.querySelectorAll('.sss details')],dar=matchMedia('(max-width:899px)');
- let ak=0,hazir=false;
- const koy=()=>{if(dar.matches){const p=dt[ak].querySelector('p');if(p.previousElementSibling!==pf)p.before(pf)}else if(pf.parentElement!==sol)sol.append(pf)};
- const ciz=k=>{ak=k;koy();if(!hazir)return;sv.forEach(x=>x.classList.remove('on'));void pf.offsetWidth;sv[k].classList.add('on')};
- dt.forEach((d,k)=>d.addEventListener('toggle',()=>{if(d.open&&k!==ak)ciz(k)}));
- dar.addEventListener('change',koy);koy();
- const g=new IntersectionObserver(e=>{if(e[0].isIntersecting){hazir=true;ciz(ak);g.disconnect()}},{threshold:.3});g.observe(pf);
- const il=document.getElementById('iletisim'),h=new IntersectionObserver(e=>{if(e[0].isIntersecting){il.classList.add('gor');h.disconnect()}},{threshold:.15});h.observe(il);
-}
-
 /* kaydırınca beliren öğeler */
 const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}},{threshold:.15,rootMargin:'0px 0px -6% 0px'});
-document.querySelectorAll('.rv,.path,.ciz').forEach(el=>io.observe(el));
+document.querySelectorAll('.rv,.path').forEach(el=>io.observe(el));
 
 /* üst bar, ilerleme çubuğu, paralaks */
 const top=document.getElementById('top'),prog=document.getElementById('prog'),par=document.getElementById('par');
