@@ -65,7 +65,6 @@ async function uygula() {
   if (eski && eski.ek === yeni.ek && eski.kat === yeni.kat && eski.daire === yeni.daire && eski.oda === yeni.oda) return;
   hal = yeni; const ad = katmanAdi(yeni), once = eski && katmanAdi(eski), d = yeni.daire;
   if (d) { const n = yeni.oda ? odaBul(d, yeni.oda).ad : ''; if (gezilen.daire !== d.no) { gezilen = []; gezilen.daire = d.no; } if (n && !gezilen.includes(n)) gezilen.push(n); }
-  else renkKapat();
   if (ad === 'plan') planKoy(yeni.kat); if (ad === 'zemin') { const i = $('#kZemin img'); if (!i.src) i.src = P.zemin.plan; }
   cizPanel(); baslik(); $('#bekle').hidden = true;
   if (d && eski && eski.daire === d && ucAcik) { yeni.oda ? uc.odaya(yeni.oda) : uc.kusa(); ipucuYaz(); return; }
@@ -87,7 +86,7 @@ function ucHazirla() {
   return ucIs ||= (async () => {
     const m = await import('./3b/daire3b.js');
     uc = await m.motorKur({ tuval, kok: './3b/', olay: { odaSec: id => git(`daire-${hal.daire.no}-${id}`), dokun: () => ipucu.classList.add('git'), kip: ipucuYaz, kare: ucKare } });
-    uc.saat(isik, true); renkKur(m.RENKLER);
+    uc.saat(isik, true);
     tuval.addEventListener('webglcontextlost', e => { e.preventDefault(); ucBozuldu(); });
     return uc;
   })().catch(e => { ucBozuldu(e); throw e; });
@@ -108,12 +107,13 @@ async function daireAc(d, no, yumusak, yol) {
   uc.goster(); etk.dataset.k = ''; oda.offsetWidth; oda.classList.add('on'); ipucuYaz();
 }
 function odaKapat() { if (!ucAcik) return; ucAcik = false; oda.classList.remove('on'); etk.innerHTML = ''; etk.dataset.k = ''; setTimeout(() => { if (!ucAcik) { oda.hidden = true; uc && uc.gizle(); } }, sakin ? 0 : 420); }
-function ipucuYaz() { if (!ucAcik) return; ipucu.textContent = hal.oda ? 'Yere dokunun, yürüyün' : 'Bir odaya dokunun, içine girin'; const n = sira; ipucu.classList.add('git'); setTimeout(() => { if (n === sira && ucAcik) ipucu.classList.remove('git'); }, 2100); setTimeout(() => { if (n === sira) ipucu.classList.add('git'); }, 7500); }
+function ipucuYaz() { if (!ucAcik) return; ipucu.textContent = hal.oda ? 'Yere dokunun, yürüyün. Kapılara dokunun, açılıp kapansın' : 'Bir odaya dokunun, içine girin'; const n = sira; ipucu.classList.add('git'); setTimeout(() => { if (n === sira && ucAcik) ipucu.classList.remove('git'); }, 2100); setTimeout(() => { if (n === sira) ipucu.classList.add('git'); }, 7500); }
 function boyut() { const a = alan(); oda.style.width = a.w + 'px'; oda.style.height = a.h + 'px'; if (uc && ucAcik) uc.boyut(Math.round(a.w), Math.round(a.h)); }
 // Her karede: oda / kapı etiketleri, haritadaki yön, yürüyünce değişen oda
 function ucKare({ ic, kip, gecis, yuruyor }) {
   if (!ucAcik || !hal.daire) return; const v = uc.daire(), d = hal.daire, i = uc.odaNo();
   if (kip === 'ic' && !gecis && !yuruyor && v.oda[i].id !== hal.oda) { hal = { ...hal, oda: v.oda[i].id }; const n = odaBul(d, hal.oda).ad; if (!gezilen.includes(n)) gezilen.push(n); history.replaceState(null, '', `#daire-${d.no}-${hal.oda}`); cizPanel(); baslik(); }
+  const kb = $('#kapiB'), ky = uc.kapiYakin(); kb.hidden = !ky; if (ky) { const y = ky.acik ? 'Kapıyı kapatın' : 'Kapıyı açın'; if (kb.textContent !== y) kb.textContent = y; }
   const k = kip === 'kus' ? 'kus' : 'ic' + i;
   if (etk.dataset.k !== k) { etk.dataset.k = k;
     etk._n = kip === 'kus' ? v.oda.map(o => ({ id: o.id, ad: o.ad, p: [...o.orta, .7], m: o.m2 })).sort((a, b) => b.m - a.m) : v.gec.filter(g => (g[2] === i || g[3] === i) && g[2] >= 0 && g[3] >= 0 && g[3] < v.oda.length).map(g => { const o = v.oda[g[2] === i ? g[3] : g[2]]; return { id: o.id, ad: o.ad, p: [g[0], g[1], 1.45], m: 9 }; });
@@ -128,13 +128,7 @@ function ucKare({ ic, kip, gecis, yuruyor }) {
   });
   const y = $('#yon'); if (y) { const x = v.ox + uc.planX(ic.x) * 100; y.setAttribute('transform', `translate(${d.X(x)},${d.Y(v.oy - ic.y * 100)}) rotate(${-ic.yaw / RAD})`); }
 }
-function renkKur(R) {
-  const k = $('#renkler');
-  k.innerHTML = Object.entries(R).map(([ad, [m, s]]) => `<div role="group" aria-label="${ad}"><span>${ad}</span>${s.map(([n, r, g], i) => `<button type="button" data-m="${m}" data-i="${i}" aria-label="${n}" title="${n}" aria-pressed="${!i}"><i style="background:${g || r}"></i></button>`).join('')}</div>`).join('');
-  k.onclick = e => { const b = e.target.closest('button'); if (!b || !uc) return; uc.renk(b.dataset.m, Object.values(R).find(x => x[0] === b.dataset.m)[1][b.dataset.i][1]); b.parentNode.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); };
-}
-const renkKapat = () => { $('#renkler').hidden = true; $('#renkAc').setAttribute('aria-expanded', false); };
-$('#renkAc').onclick = () => { const k = $('#renkler'); k.hidden = !k.hidden; $('#renkAc').setAttribute('aria-expanded', !k.hidden); if (!k.hidden) ipucu.classList.add('git'); };
+$('#kapiB').onclick = e => { const k = uc && uc.kapiYakin(); if (k) uc.kapi(k.i); e.currentTarget.blur(); };
 
 /* --- Yazılar */
 function baslik() {

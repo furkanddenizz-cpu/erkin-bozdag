@@ -42,18 +42,11 @@ header svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4
 #oda.on{opacity:1}
 #tuval{width:100%;height:100%;display:block;cursor:grab;touch-action:none;outline-offset:-4px}
 #tuval:active{cursor:grabbing}
-#renkAc{position:absolute;right:14px;bottom:32px;height:44px;padding:0 18px;border-radius:22px;background:#232326d9;color:#fff;font-weight:500}
-#renkAc[aria-expanded=true]{background:var(--gun);color:var(--antrasit)}
-#renkler{position:absolute;right:14px;bottom:84px;background:#232326e6;color:#fff;border-radius:18px;padding:8px 10px 8px 16px;display:grid}
-#renkler div{display:flex;align-items:center}
-#renkler span{width:62px}
-#renkler button{width:44px;height:44px;padding:6px}
-#renkler i{display:block;width:100%;height:100%;border-radius:50%;box-shadow:inset 0 0 0 1px #fff6}
-#renkler [aria-pressed=true] i{box-shadow:0 0 0 2px #232326,0 0 0 4px #fff}
+#kapiB{position:absolute;right:14px;bottom:32px;height:44px;padding:0 18px;border-radius:22px;background:#232326d9;color:#fff;font-weight:500}
 #bekle{position:absolute;left:calc((100% - var(--panel))/2);top:76px;transform:translateX(-50%);background:#232326d9;color:#fff;padding:9px 16px;border-radius:20px;font-size:15px;white-space:nowrap;z-index:3}
 #ipucu{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);background:#232326d9;color:#fff;padding:9px 16px;border-radius:20px;font-size:15px;white-space:nowrap;pointer-events:none;transition:opacity .4s}
 #ipucu.git{opacity:0}
-#ipucu{bottom:36px;left:14px;transform:none}
+#ipucu{bottom:36px;left:14px;transform:none;max-width:calc(100% - 190px);white-space:normal}
 
 #panel{position:fixed;left:0;right:0;bottom:0;background:var(--siva);border-radius:22px 22px 0 0;padding:18px 16px max(12px,env(safe-area-inset-bottom,0px));z-index:4;display:flex;flex-direction:column;gap:12px;max-height:72%;overflow-y:auto}
 #panel h1{font-size:26px}
