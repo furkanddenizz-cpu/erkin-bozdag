@@ -192,8 +192,7 @@ html:not(.js) .yol li,.yol.on li{opacity:1;transform:none}
 .p4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:clamp(18px,3.4svh,34px)}
 .p4 .card{aspect-ratio:4/5;width:auto;max-width:none}
 .p4 .card img{position:absolute;inset:0;transition:transform 1.1s var(--ez),opacity .7s}
-.p4 .card .iki{opacity:0}
-@media(hover:hover){.p4 .card:hover .iki{opacity:1}.js .p4 .card.rv.on:hover{transform:translateY(-6px)}}
+@media(hover:hover){.js .p4 .card.rv.on:hover{transform:translateY(-6px)}}
 @media(max-width:899px){.p4{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
 @media(max-width:600px){.p4 .card{border-radius:14px;aspect-ratio:3/4}.p4 .card.proj figcaption{padding:44px 12px 12px}.p4 .card.proj figcaption small{display:none}.p4 .card.proj figcaption b{font-size:17px}.p4 .card.proj figcaption em{font-size:13px;margin-top:6px}.p4 .card.proj .adet{top:10px;right:10px;padding:4px 9px;font-size:13px}}
 
@@ -363,11 +362,12 @@ html{scroll-padding-top:0}
 .yp.yp{display:none}
 @media(min-width:900px){
 .yp.yp{display:revert}.kicker.yp.yp{display:inline-flex}.yt.yt{display:none}
-/* hizmetler: küçük ve ortada */
-#hizmetler .in{max-width:1080px;text-align:center}
-#hizmetler h2{font-size:clamp(26px,min(2.8vw,5.4svh),38px)}
-#hizmetler .lead{font-size:clamp(15px,2.2svh,17px);max-width:60ch;margin-inline:auto;text-wrap:balance}
-#hizmetler .svc{text-align:left;gap:14px;margin-top:clamp(18px,3.6svh,34px)}
+/* açılış ile kayan şerit birlikte tek ekrana oturur */
+.marq{height:clamp(64px,9.5svh,84px);padding:0;display:flex;align-items:center}.marq .t{flex:none}
+.hero{min-height:calc(100svh - clamp(64px,9.5svh,84px))}.hero .in{padding-top:clamp(76px,13svh,120px);padding-bottom:clamp(28px,8svh,88px)}
+/* hizmetler: başlık Projelerimiz ile aynı yerde ve boyda, solda */
+#hizmetler>.in{max-width:1220px}
+#hizmetler .svc{gap:14px;margin-top:clamp(18px,3.6svh,34px)}
 #hizmetler .svc article{min-height:0;padding:clamp(16px,2.6svh,22px) 20px;gap:4px 15px;border-radius:16px}
 #hizmetler .svc .ic{width:44px;height:44px;border-radius:12px}#hizmetler .svc .ic svg{width:23px;height:23px}
 #hizmetler .svc h3{font-size:17px}
@@ -438,7 +438,7 @@ footer{background:#efe9e0;color:var(--mut)}footer b{color:var(--ink)}footer a:ho
 <section class="hero" id="giris">
  <div class="bg" role="img" aria-label="Mimari plan kâğıdının üstünde kolonların yükselip modern, ahşap detaylı üç katlı bir eve dönüştüğü animasyon (temsili)"><video id="herov" data-src="img/hero_plan_ev_2k.mp4" poster="img/hero_plan_ev_son2.jpg" muted playsinline preload="none" aria-hidden="true"></video></div>
  <div class="in">
-  <div class="kicker fade" style="color:#9fd6f7;transition-delay:.05s">Balıkesir · Mimarlık ofisi</div>
+  <div class="kicker fade" style="color:#9fd6f7;transition-delay:.05s">Balıkesir · Mimarlık Ofisi</div>
   <h1><span class="line"><span>Çizimden ruhsata, şantiyeden</span></span><span class="line"><span style="transition-delay:.12s">iç mimariye kadar</span></span><span class="line"><span style="transition-delay:.24s">tek ofis, tek muhatap.</span></span></h1>
   <p class="sub fade" style="transition-delay:.45s">Önce bir çayımızı için, hayalinizdeki evi konuşalım.</p>
   <div class="row fade" style="transition-delay:.6s">
@@ -470,15 +470,16 @@ footer{background:#efe9e0;color:var(--mut)}footer b{color:var(--ink)}footer a:ho
   <p class="lead rv d2">Kâğıtta başlayan her çizginin bugün içinde bir hayat var.</p>
   </div><div class="p4-ok yp" id="p4ok"><button type="button" aria-label="Önceki proje" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" aria-label="Sonraki proje"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
   <div class="p4" id="p4"></div>
-  <script id="projeler-veri" type="application/json">[{"no": "1", "ad": "Nalçakan Rezidans", "etiket": "Konut ve dükkân", "aciklama": "Köşe parselde, camlı köşeleri yuvarlatılmış bir bina. Üst katlarda daireler, cadde boyunca dükkânlar var.", "kisa": "nalcakan-rezidans", "bilgi": {"Konum": "", "Alan": "", "Kat": "Zemin ve 4 kat", "Daire": "28 daire, 3 dükkân", "Yıl": "", "Durum": "", "Yaptığımız iş": ""}, "gorseller": ["img/projeler/1/1", "img/projeler/1/2", "img/projeler/1/3"]}, {"no": "2", "ad": "3 Katlı Apartman", "etiket": "Konut", "aciklama": "Eğimli arsaya oturan, taş kaplı kaide üstünde üç kat. Koyu saçak ve ahşap görünümlü orta kat cepheyi sakin tutuyor.", "kisa": "3-katli-apartman", "bilgi": {"Konum": "", "Alan": "", "Kat": "3 kat", "Daire": "", "Yıl": "", "Durum": "", "Yaptığımız iş": ""}, "gorseller": ["img/projeler/2/img_3103", "img/projeler/2/img_3102", "img/projeler/2/img_3104", "img/projeler/2/img_3105", "img/projeler/2/img_3106"]}, {"no": "3", "ad": "Halalca Villa", "etiket": "Villa", "aciklama": "Yan yana üç beşik çatı altında iki katlı bir ev. Üst katta geniş, üstü kapalı bir teras; bahçede havuz var.", "kisa": "halalca-villa", "bilgi": {"Konum": "", "Alan": "", "Kat": "2 kat", "Daire": "", "Yıl": "", "Durum": "", "Yaptığımız iş": ""}, "gorseller": ["img/projeler/3/1_1", "img/projeler/3/2_1", "img/projeler/3/3_1"]}, {"no": "4", "ad": "Mutfak Çalışmaları", "etiket": "İç mimari", "aciklama": "Dolap, tezgâh ve ışığın birlikte düşünüldüğü iki mutfak tasarımı.", "kisa": "mutfak-calismalari", "bilgi": {"Konum": "", "Alan": "", "Yıl": "", "Durum": "", "Yaptığımız iş": ""}, "gorseller": ["img/projeler/4/modern_zarafetli_mutfak_ve_yemek_alani", "img/projeler/4/luks_modern_l-seklinde_mutfak"]}]</script>
+  <script id="projeler-veri" type="application/json">[{"no": "1", "ad": "Nalçakan Rezidans", "etiket": "Konut ve dükkân", "aciklama": "Köşe parselde, camlı köşeleri yuvarlatılmış bir bina. Üst katlarda daireler, cadde boyunca dükkânlar var.", "kisa": "nalcakan-rezidans", "bilgi": {"Konum": "", "Alan": "", "Kat": "Zemin ve 4 kat", "Daire": "28 daire, 3 dükkân", "Yıl": "", "Durum": "", "Yaptığımız iş": ""}, "gorseller": ["img/projeler/1/1", "img/projeler/1/2", "img/projeler/1/3"]}, {"no": "2", "ad": "3 Katlı Apartman", "etiket": "Konut", "aciklama": "Eğimli arsaya oturan, taş kaplı kaide üstünde üç kat. Koyu saçak ve ahşap görünümlü orta kat cepheyi sakin tutuyor.", "kisa": "3-katli-apartman", "bilgi": {"Konum": "", "Alan": "", "Kat": "3 kat", "Daire": "", "Yıl": "", "Durum": "", "Yaptığımız iş": ""}, "gorseller": ["img/projeler/2/img_3103", "img/projeler/2/img_3104", "img/projeler/2/img_3105", "img/projeler/2/img_3106", "img/projeler/2/img_3102"]}, {"no": "3", "ad": "Halalca Villa", "etiket": "Villa", "aciklama": "Yan yana üç beşik çatı altında iki katlı bir ev. Üst katta geniş, üstü kapalı bir teras; bahçede havuz var.", "kisa": "halalca-villa", "bilgi": {"Konum": "", "Alan": "", "Kat": "2 kat", "Daire": "", "Yıl": "", "Durum": "", "Yaptığımız iş": ""}, "gorseller": ["img/projeler/3/1_1", "img/projeler/3/2_1", "img/projeler/3/3_1"]}, {"no": "4", "ad": "Mutfak Çalışmaları", "etiket": "İç mimari", "aciklama": "Dolap, tezgâh ve ışığın birlikte düşünüldüğü iki mutfak tasarımı.", "kisa": "mutfak-calismalari", "bilgi": {"Konum": "", "Alan": "", "Yıl": "", "Durum": "", "Yaptığımız iş": ""}, "gorseller": ["img/projeler/4/modern_zarafetli_mutfak_ve_yemek_alani", "img/projeler/4/luks_modern_l-seklinde_mutfak"]}]</script>
  </div>
 </section>
 
 <section class="band maket fit" id="maket">
  <div class="in">
   <div>
-   <h2 class="rv">Dijital maket</h2>
-   <p class="lead rv d2">Nalçakan Rezidans projemizde bir kat seçin, dairenin içine girin, odalarda yürüyün. Kapıları da açıp kapatabilirsiniz.</p>
+   <div class="kicker rv yp">Dijital Maket</div>
+   <h2 class="rv d1"><span class="yt">Dijital maket</span><span class="yp">Kapıdan içeri buyurun</span></h2>
+   <p class="lead rv d2">Nalçakan Rezidans projemizde bir kat seçin, dairenin içine girin, odalarda yürüyün. Hayal ettiğiniz dünyayı birlikte gezelim.</p>
    <a class="btn mk-ac js-mk rv d3" data-goatcounter-click="maket" href="maket/index.html">Maketi gezin</a>
    <p class="note rv d3">Odalar ve alanlar taslak kat planından alındı. Malzemeler ve manzara temsilîdir.</p>
   </div>
@@ -609,7 +610,7 @@ const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const PRJ=(()=>{try{return JSON.parse(document.getElementById('projeler-veri').textContent)||[]}catch(e){return[]}})();
 const icGal='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="14" height="14" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12"/></svg>';
 const track=document.getElementById('p4');
-track.innerHTML=PRJ.map((p,i)=>`<figure class="card proj rv d${i}" data-p="${i}" tabindex="0" role="button" aria-label="${esc(p.ad)}: ${p.gorseller.length} görseli aç"><img src="${esc(p.gorseller[0])}.jpg" alt="${esc(p.ad)}" loading="lazy" draggable="false">${p.gorseller[1]?`<img class="iki" src="${esc(p.gorseller[1])}.jpg" alt="" loading="lazy" draggable="false">`:''}<span class="adet">${icGal}${p.gorseller.length}</span><figcaption><small>${esc(p.etiket)}</small><b>${esc(p.ad)}</b><em>Görselleri aç</em></figcaption></figure>`).join('');
+track.innerHTML=PRJ.map((p,i)=>`<figure class="card proj rv d${i}" data-p="${i}" tabindex="0" role="button" aria-label="${esc(p.ad)}: ${p.gorseller.length} görseli aç"><img src="${esc(p.gorseller[0])}.jpg" alt="${esc(p.ad)}" loading="lazy" draggable="false"><span class="adet">${icGal}${p.gorseller.length}</span><figcaption><small>${esc(p.etiket)}</small><b>${esc(p.ad)}</b><em>Görselleri aç</em></figcaption></figure>`).join('');
 /* bilgisayar: ikişer görünür, her hareket bir proje kaydırır (ok, sürükleme, yatay kaydırma) */
 {
  const [g,i]=document.querySelectorAll('#p4ok button'),adim=()=>track.children[1].offsetLeft-track.children[0].offsetLeft;
