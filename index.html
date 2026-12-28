@@ -420,10 +420,12 @@ footer{background:#efe9e0;color:var(--mut)}footer b{color:var(--ink)}footer a:ho
 /* geniş kart: anahtar teslim */
 @media(min-width:601px){#hizmetler .svc article:last-child{grid-column:1/-1}}
 .mk-bina span i{font-style:normal}
-.alt{display:none}
+.alt,.p4-n{display:none}
 /* 28 Ara, YALNIZ TELEFON düzeni: az kaydırma, büyük düğme, altta sabit Ara / WhatsApp */
 @media(max-width:899px){
-.band{padding-block:54px}
+/* menüden gidilen bölüm, üst çubuk (66px) ile alt düğmelerin (71px) arasına tam oturur; sığan bölüm ortalanır */
+html{scroll-padding-top:66px}
+.band{padding-block:34px;min-height:calc(100svh - 137px);display:flex;flex-direction:column;justify-content:center}.band>.in{width:100%}
 .lead{font-size:17px;line-height:1.55}
 #hizmetler,.vid{background:#efe9e0}#hizmetler .kicker{color:#115bbd}
 #isler{background:var(--navy);color:#fff}#isler .kicker{color:#7cc6f2}#isler .lead{color:#c3c8e4}
@@ -440,7 +442,16 @@ footer{background:#efe9e0;color:var(--mut)}footer b{color:var(--ink)}footer a:ho
 .svc.svc .ic,.svc.svc article:hover .ic{grid-row:span 2;width:44px;height:44px;border-radius:12px;margin:2px 0 0;background:#eef3fc;color:var(--blue);transform:none}
 .svc.svc .ic svg{width:23px;height:23px}
 .svc.svc h3{margin:0;font-size:17px;line-height:1.3}.svc.svc p,.svc.svc article:hover p{font-size:15px;line-height:1.45;color:var(--mut)}
-#isler,.about{padding-bottom:22px}.vid{padding-bottom:12px}.vid .lead,.maket .lead,.maket .note{text-wrap:wrap}
+/* projeler: ekranda tek proje, sağa kaydırınca sıradaki */
+#isler{padding-block:26px 18px}
+.p4{display:flex;gap:14px;margin-top:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}.p4::-webkit-scrollbar{display:none}
+.p4 .card{flex:0 0 100%;aspect-ratio:auto;height:clamp(260px,calc(100svh - 424px),560px);border-radius:18px;scroll-snap-stop:always;outline-offset:-5px}
+.js .p4 .card.rv{opacity:1;transform:none}
+.p4 .card.proj figcaption{padding:70px 18px 18px}.p4 .card.proj figcaption small{display:inline-block}.p4 .card.proj figcaption b{font-size:23px}.p4 .card.proj figcaption em{font-size:15px;margin-top:8px}.p4 .card.proj .adet{top:14px;right:14px;padding:6px 12px;font-size:14px}
+.p4-n{display:flex;align-items:center;justify-content:space-between;margin-top:12px}
+.p4-n button{width:48px;height:48px;border-radius:50%;border:1.5px solid rgba(255,255,255,.45);background:none;color:#fff;display:grid;place-items:center;transition:opacity .25s}.p4-n button:disabled{opacity:.25}.p4-n svg{width:22px;height:22px}
+.p4-n span{display:flex;gap:9px}.p4-n i{width:9px;height:9px;border-radius:9px;background:rgba(255,255,255,.35);transition:width .3s,background .3s}.p4-n i.on{width:26px;background:#fff}
+.vid .lead,.maket .lead,.maket .note{text-wrap:wrap}
 @media(max-height:700px){.hero .bg{aspect-ratio:16/9}}
 .mk-ac{display:none}.maket .in{gap:24px}.maket .note{margin-top:0}
 .about .in,.contact .in{gap:28px}.ofis{order:2;aspect-ratio:4/3}.contact .photo{order:2;aspect-ratio:3/2}
@@ -514,6 +525,7 @@ footer.footer,footer{background:#efe9e0;color:var(--mut);padding:36px max(5vw,18
   <p class="lead rv d2">Kâğıtta başlayan her çizginin bugün içinde bir hayat var.</p>
   </div><div class="p4-ok yp" id="p4ok"><button type="button" aria-label="Önceki proje" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" aria-label="Sonraki proje"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
   <div class="p4" id="p4"></div>
+  <div class="p4-n" id="p4n"><button type="button" aria-label="Önceki proje"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span aria-hidden="true"></span><button type="button" aria-label="Sonraki proje"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
   <script id="projeler-veri" type="application/json">[{"no": "1", "ad": "Nalçakan Rezidans", "etiket": "Konut ve dükkân", "aciklama": "Köşe parselde, camlı köşeleri yuvarlatılmış bir bina. Üst katlarda daireler, cadde boyunca dükkânlar var.", "kisa": "nalcakan-rezidans", "bilgi": {"Konum": "", "Alan": "", "Kat": "Zemin ve 4 kat", "Daire": "28 daire, 3 dükkân", "Yıl": "", "Durum": "", "Yaptığımız iş": ""}, "gorseller": ["img/projeler/1/1", "img/projeler/1/2", "img/projeler/1/3"]}, {"no": "2", "ad": "3 Katlı Apartman", "etiket": "Konut", "aciklama": "Eğimli arsaya oturan, taş kaplı kaide üstünde üç kat. Koyu saçak ve ahşap görünümlü orta kat cepheyi sakin tutuyor.", "kisa": "3-katli-apartman", "bilgi": {"Konum": "", "Alan": "", "Kat": "3 kat", "Daire": "", "Yıl": "", "Durum": "", "Yaptığımız iş": ""}, "gorseller": ["img/projeler/2/img_3103", "img/projeler/2/img_3104", "img/projeler/2/img_3105", "img/projeler/2/img_3106", "img/projeler/2/img_3102"]}, {"no": "3", "ad": "Halalca Villa", "etiket": "Villa", "aciklama": "Yan yana üç beşik çatı altında iki katlı bir ev. Üst katta geniş, üstü kapalı bir teras; bahçede havuz var.", "kisa": "halalca-villa", "bilgi": {"Konum": "", "Alan": "", "Kat": "2 kat", "Daire": "", "Yıl": "", "Durum": "", "Yaptığımız iş": ""}, "gorseller": ["img/projeler/3/1_1", "img/projeler/3/2_1", "img/projeler/3/3_1"]}, {"no": "4", "ad": "Mutfak Çalışmaları", "etiket": "İç mimari", "aciklama": "Dolap, tezgâh ve ışığın birlikte düşünüldüğü iki mutfak tasarımı.", "kisa": "mutfak-calismalari", "bilgi": {"Konum": "", "Alan": "", "Yıl": "", "Durum": "", "Yaptığımız iş": ""}, "gorseller": ["img/projeler/4/modern_zarafetli_mutfak_ve_yemek_alani", "img/projeler/4/luks_modern_l-seklinde_mutfak"]}]</script>
  </div>
 </section>
@@ -660,7 +672,9 @@ track.innerHTML=PRJ.map((p,i)=>`<figure class="card proj rv d${i}" data-p="${i}"
 {
  const [g,i]=document.querySelectorAll('#p4ok button'),adim=()=>track.children[1].offsetLeft-track.children[0].offsetLeft;
  const kay=y=>track.scrollTo({left:(Math.round(track.scrollLeft/adim())+y)*adim(),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
- const bak=()=>{g.disabled=track.scrollLeft<4;i.disabled=track.scrollLeft>track.scrollWidth-track.clientWidth-4};
+ /* telefon: tek proje görünür, altta nokta ve oklar */
+ const [tg,ti]=document.querySelectorAll('#p4n button'),nk=document.querySelector('#p4n span');nk.innerHTML=PRJ.map(()=>'<i></i>').join('');tg.onclick=()=>kay(-1);ti.onclick=()=>kay(1);
+ const bak=()=>{const k=Math.round(track.scrollLeft/adim());[...nk.children].forEach((n,j)=>n.classList.toggle('on',j===k));tg.disabled=k<1;ti.disabled=k>=PRJ.length-1;g.disabled=track.scrollLeft<4;i.disabled=track.scrollLeft>track.scrollWidth-track.clientWidth-4};
  g.onclick=()=>kay(-1);i.onclick=()=>kay(1);track.addEventListener('scroll',bak,{passive:true});addEventListener('resize',bak);bak();
  let x0=null,s0=0,cekti=false;
  track.addEventListener('pointerdown',e=>{cekti=false;if(e.pointerType==='mouse'&&e.button===0&&innerWidth>=900){x0=e.clientX;s0=track.scrollLeft}});
