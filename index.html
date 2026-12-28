@@ -461,7 +461,7 @@ footer.footer,footer{background:#efe9e0;color:var(--mut);padding:36px max(5vw,18
 @media(max-width:899px){#ac button,.top.on,.card figcaption small,.card.proj .adet{-webkit-backdrop-filter:none;backdrop-filter:none}#ac button{background:rgba(255,255,255,.85)}.top.on{background:rgba(248,246,242,.98)}#ac video{transition:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .rv,.fade,.line>span,.path>div{opacity:1!important;transform:none!important}}
 </style>
-<script>{const c=document.documentElement.classList;c.add('js');let g=0;try{g=+localStorage.getItem('ebAcilis')||0}catch(e){}if(location.hash.length>1||(Date.now()-g<2592e6&&!/acilis/.test(location.search)))c.add('acyok')}</script>
+<script>document.documentElement.classList.add('js');if(location.hash.length>1)document.documentElement.classList.add('acyok')</script>
 </head>
 <body>
 
@@ -751,7 +751,7 @@ const onScroll=()=>{
 addEventListener('scroll',onScroll,{passive:true});onScroll();
 
 const go=()=>document.body.classList.add('go');
-/* açılış: ilk girişte tam ekran oynar, sonra ana görsele küçülür; 30 gün içinde tekrar gelen beklemez (baştaki betik acyok ekler, ?acilis ile zorla oynar) */
+/* açılış: HER girişte tam ekran oynar (Furkan'ın kararı, 28 Ara), sonra ana görsele küçülür */
 const hv=document.getElementById('herov'),ac=document.getElementById('ac'),H=document.documentElement;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,tel=innerWidth<900;
 if(hv&&!tel&&hv.dataset.src){hv.src=hv.dataset.src;hv.preload='metadata'}
@@ -773,7 +773,6 @@ if(ac&&!reduce&&!H.classList.contains('acyok')){
  v.src=tel?v.dataset.tel:v.dataset.pc;if(tel)v.defaultPlaybackRate=v.playbackRate=1.5;
  const fin=()=>{
   if(done)return;done=true;
-  try{localStorage.setItem('ebAcilis',Date.now())}catch(e){}
   scrollTo(0,0);H.classList.remove('lock');
   /* telefonda küçülme hareketi yerine sade bir solma: sayfa düzeni kare kare yeniden hesaplanmaz */
   if(tel){
