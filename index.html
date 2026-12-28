@@ -390,6 +390,9 @@ html{scroll-padding-top:0}
 
 /* film: krem zemin, Reels çerçevesi */
 .vid{background:#efe9e0}
+/* yazı sütunu geniş: başlık tek, açıklama iki satır */
+.vid .in{grid-template-columns:minmax(0,1fr) auto;gap:clamp(24px,3.5vw,50px)}.vid .sahne{margin-right:clamp(0px,3.5vw,50px)}.vid h2{font-size:clamp(26px,min(2.95vw,6.2svh),41px)}.vid .lead{max-width:none}
+.sss .lead,.contact .lead{max-width:none;text-wrap:wrap}
 .sahne{padding:0}
 .flm{overflow:hidden;border-radius:26px;background:#000;box-shadow:0 0 0 8px #0b0d18,0 8px 26px rgba(20,26,61,.26);cursor:pointer}
 .flm video,.sahne video{height:min(calc(100svh - 230px),520px,40vw);border-radius:0;box-shadow:none;display:block}
@@ -456,7 +459,7 @@ footer{background:#efe9e0;color:var(--mut)}footer b{color:var(--ink)}footer a:ho
  <div class="in">
   <div class="kicker rv yp">Hizmetlerimiz</div>
   <h2 class="rv"><span class="yt">Hizmetler</span><span class="yp">Eskizle başlar, anahtarla biter</span></h2>
-  <p class="lead rv d1 yp">Taslağı çizer, ruhsat dosyanızı takip eder, evinizi daha temel atılmadan 3D gezdiririz. Tadilat da bizde.</p>
+  <p class="lead rv d1 yp">Taslağı çizer, ruhsat dosyanızı takip eder, evinizi daha temel atılmadan 3D gezdiririz.</p>
   <p class="lead rv d1 yt">İlk eskizden son fırça darbesine kadar. Ayrı ayrı büro, usta ve belediye kapısı dolaşmanıza gerek kalmaz.</p>
   <div class="svc" id="svc"></div>
  </div>
@@ -510,7 +513,7 @@ footer{background:#efe9e0;color:var(--mut)}footer b{color:var(--ink)}footer a:ho
   <div>
    <div class="kicker rv">Tanıtım filmi</div>
    <h2 class="rv d1">Balyoza uzanmadan önce bize uğrayın</h2>
-   <p class="lead rv d2">Duvarı yıkmadan önce taşıyıcı mı değil mi bilmek, hem paranızı hem de evinizi korur. Kısa tanıtım filmimizde bunu güldürerek anlattık.</p>
+   <p class="lead rv d2">Duvarı yıkmadan önce taşıyıcı mı değil mi bilmek, hem paranızı hem&nbsp;de&nbsp;evinizi korur. Kısa tanıtım filmimizde bunu güldürerek anlattık.</p>
    <blockquote class="rv d2">"Çayınız da kahveniz de bizden."</blockquote>
    <a class="btn wa js-wa rv d3" data-goatcounter-click="whatsapp" href="https://wa.me/905078494577"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-wa"/></svg>Projemi konuşalım</a>
   </div>
@@ -524,7 +527,7 @@ footer{background:#efe9e0;color:var(--mut)}footer b{color:var(--ink)}footer a:ho
  <div class="in">
   <div class="kicker rv">Sık sorulan sorular</div>
   <h2 class="rv d1">Aklınızdaki sorular</h2>
-  <p class="lead rv d2">Ruhsattan tadilata, en çok sorulanları kısaca cevapladık. Burada olmayanı WhatsApp'tan sorabilirsiniz.</p>
+  <p class="lead rv d2">Ruhsattan tadilata, en çok sorulanları kısaca cevapladık. <br class="yp">Burada olmayanı WhatsApp'tan sorabilirsiniz.</p>
   <div class="sss-l">
    <details class="rv"><summary>Ev yaptırmak için hangi projeler gerekir?</summary><p>Belediyeden yapı ruhsatı almak için mimari proje, statik proje, elektrik projesi ve mekanik tesisat projesi gerekir. Çoğu parselde zemin etüdü de istenir. Mimari projeyi biz çizer, diğer projelerin hazırlanmasını ve belediyeye eksiksiz teslimini biz koordine ederiz.</p></details>
    <details class="rv"><summary>Yapı ruhsatı ne kadar sürede çıkar?</summary><p>Süre belediyenin iş yoğunluğuna, parselin imar durumuna ve evrakların eksiksiz olmasına göre değişir. Projeyi ilk seferde yönetmeliğe uygun hazırlamak, düzeltme için geri dönüşleri azaltır ve süreci en çok kısaltan şeydir. Dosyanızı belediyede baştan sona biz takip ederiz.</p></details>
@@ -541,7 +544,7 @@ footer{background:#efe9e0;color:var(--mut)}footer b{color:var(--ink)}footer a:ho
   <div>
    <div class="kicker rv">Bize ulaşın</div>
    <h2 class="rv d1">İletişim</h2>
-   <p class="lead rv d2">Tapunuzu, arsanızın fotoğrafını ya da sadece fikrinizi getirin. Ofisimizin kapısı açık, çayımız hazır.</p>
+   <p class="lead rv d2">Tapunuzu, arsanızın fotoğrafını ya da sadece fikrinizi getirin. <br class="yp">Ofisimizin kapısı açık, çayımız hazır.</p>
    <p class="saat" id="saat" hidden></p>
    <div class="cards">
     <a class="cc w js-wa rv d1" data-goatcounter-click="whatsapp" href="https://wa.me/905078494577"><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-wa"/></svg></span><span><small>WhatsApp</small><b>Hemen mesaj yazın</b></span><svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
