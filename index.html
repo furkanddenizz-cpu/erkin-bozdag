@@ -420,8 +420,20 @@ footer{background:#efe9e0;color:var(--mut)}footer b{color:var(--ink)}footer a:ho
 /* geniş kart: anahtar teslim */
 @media(min-width:601px){#hizmetler .svc article:last-child{grid-column:1/-1}}
 .mk-bina span i{font-style:normal}
-.alt,.p4-n{display:none}
-/* 28 Ara, YALNIZ TELEFON düzeni: az kaydırma, büyük düğme, altta sabit Ara / WhatsApp */
+/* 29 Ara: Google puanı (rakamı yayından önce tekrar bak) */
+.gy{display:inline-flex;align-items:center;gap:10px;margin:10px 0 0;padding:0 14px;min-height:46px;border-radius:12px;background:#fff;border:1px solid #ddd5c8;color:var(--navy);text-decoration:none;font:500 15px/1.3 Inter,sans-serif}.gy b{font:700 20px/1 Archivo,sans-serif}.gy i{color:#c98a06;font-style:normal;letter-spacing:1px}
+/* 29 Ara: sade zeminlerde yavaş kayan pencere ışığı, her bölümde başka pencere */
+#hizmetler,#hakkimizda,#video,#sss{position:relative;isolation:isolate}
+.isik{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.isik i{--c:linear-gradient(rgba(255,248,234,.72),rgba(255,248,234,.72));position:absolute;top:-6%;left:-8%;width:min(80%,620px);height:84%;filter:blur(9px);background:var(--c) 0 0/47% 31%,var(--c) 100% 0/47% 31%,var(--c) 0 50%/47% 31%,var(--c) 100% 50%/47% 31%,var(--c) 0 100%/47% 31%,var(--c) 100% 100%/47% 31%;background-repeat:no-repeat;transform:skew(-16deg,7deg);animation:isik 28s ease-in-out infinite alternate;animation-play-state:paused;will-change:transform}
+.isik.oyna i{animation-play-state:running}
+@keyframes isik{from{transform:translateX(-6%) skew(-16deg,7deg)}to{transform:translateX(32%) skew(-21deg,9deg)}}
+#hizmetler .isik i{height:66%;background:var(--c) 0 0/30% 100%,var(--c) 50% 0/30% 100%,var(--c) 100% 0/30% 100%;background-repeat:no-repeat}
+#hakkimizda .isik i{left:auto;right:-8%;animation-name:isik2;background:var(--c) 0 0/47% 24%,var(--c) 100% 0/47% 24%,var(--c) 0 100%/47% 71%,var(--c) 100% 100%/47% 71%;background-repeat:no-repeat}
+#video .isik i{height:58%;top:4%;background:var(--c) 0 0/100% 46%,var(--c) 0 100%/100% 46%;background-repeat:no-repeat;animation-duration:36s}
+@keyframes isik2{from{transform:translateX(6%) skew(16deg,-7deg)}to{transform:translateX(-32%) skew(21deg,-9deg)}}
+.alt,.lm,.p4-n{display:none}
+/* 28 Ara, YALNIZ TELEFON düzeni: az kaydırma, büyük düğme, altta 5'li çubuk (29 Ara) */
 @media(max-width:899px){
 /* menüden gidilen bölüm, üst çubuk (66px) ile alt düğmelerin (71px) arasına tam oturur; sığan bölüm ortalanır */
 html{scroll-padding-top:66px}
@@ -429,7 +441,7 @@ html{scroll-padding-top:66px}
 .lead{font-size:17px;line-height:1.55}
 #hizmetler,.vid{background:#efe9e0}#hizmetler .kicker{color:#115bbd}
 #isler{background:var(--navy);color:#fff}#isler .kicker{color:#7cc6f2}#isler .lead{color:#c3c8e4}
-.top>.btn,.fab{display:none}.menu{width:48px;height:48px}.menu i{left:14px;right:14px}.menu i:first-child{top:19px}.menu i:last-child{top:26px}
+.top>.btn,.fab,.top .menu{display:none}
 .brand .w{height:23px}
 .hero h1{font-size:clamp(24px,7.5vw,46px);white-space:nowrap;max-width:none}
 .hero .in{padding-bottom:36px}
@@ -459,10 +471,21 @@ html{scroll-padding-top:66px}
 .sss-l{margin-top:20px}.sss summary{padding:19px 0;min-height:60px}
 .contact .cards{margin:18px 0 12px}
 footer.footer,footer{background:#efe9e0;color:var(--mut);padding:36px max(5vw,18px) 104px}footer b{color:var(--ink)}footer small{border-color:#d8cfc1}footer nav{display:none}footer p{margin-top:12px}footer .in{gap:20px}footer a{padding:10px 0}
-.alt{position:fixed;left:0;right:0;bottom:0;z-index:35;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:10px;padding:9px max(4vw,14px) max(9px,env(safe-area-inset-bottom));background:#fff;box-shadow:0 -1px 0 var(--line),0 -8px 24px rgba(20,26,61,.1);transition:transform .3s,visibility .3s}
-.alt.gizli{transform:translateY(110%);visibility:hidden}
-.alt a{display:flex;align-items:center;justify-content:center;gap:9px;min-height:52px;border-radius:14px;font-weight:600;font-size:17px;text-decoration:none;background:#e9edf8;color:var(--navy)}
-.alt a.w{background:var(--wa);color:#fff}.alt svg{width:22px;height:22px;flex:none}
+.alt{position:fixed;inset:auto 0 0;z-index:40;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:end;padding:6px 6px max(6px,env(safe-area-inset-bottom));background:#fbf8f3;box-shadow:0 -1px 0 #ddd5c8,0 -8px 24px rgba(20,26,61,.1)}
+.alt>*{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:54px;border:0;background:none;color:#4b5069;font:600 12.5px/1 Inter,sans-serif;text-decoration:none;border-radius:12px}
+.alt svg{width:24px;height:24px}
+.alt .on{color:var(--navy)}.alt .on::before{content:"";position:absolute;top:-6px;left:26%;right:26%;height:3px;border-radius:0 0 3px 3px;background:var(--blue)}
+.alt .w{color:#12693a;justify-content:flex-end;padding-bottom:7px}.alt .w i{position:absolute;top:-24px;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--wa);color:#fff;border:4px solid #fbf8f3;box-shadow:0 6px 16px rgba(20,60,40,.28)}.alt .w svg{width:28px;height:28px}
+.lm{display:block;position:fixed;inset:0;z-index:39;border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;background:rgba(20,26,61,.45);opacity:0;visibility:hidden;transition:opacity .22s,visibility .22s}
+.lm>div{position:absolute;inset:auto 0 0;padding:20px 18px calc(92px + env(safe-area-inset-bottom));background:#fbf8f3;border-radius:22px 22px 0 0;transform:translateY(40px);transition:transform .25s}
+.lm.ac{opacity:1;visibility:visible}.lm.ac>div{transform:none}
+.lm a{display:flex;align-items:center;justify-content:space-between;min-height:52px;padding:0 4px;border-bottom:1px solid #e6dfd3;color:var(--navy);font:600 17px/1.2 Inter,sans-serif;text-decoration:none}.lm a:last-child{border:0}.lm a.on{color:var(--blue)}.lm a::after{content:"";width:8px;height:8px;border:solid #9a9db0;border-width:2px 2px 0 0;transform:rotate(45deg)}
+
+/* hizmetler: başlık görünür, dokununca açıklaması açılır */
+.svc.svc article{padding-block:0;grid-template-columns:auto minmax(0,1fr) 20px;align-items:center;cursor:pointer}
+.svc.svc .ic,.svc.svc article:hover .ic{grid-row:1;width:38px;height:38px;margin:10px 0}#hizmetler{justify-content:flex-start}.svc.svc h3{padding-block:14px}
+.svc.svc article::after{content:"+";grid-area:1/3;display:block;position:static;font:500 22px/1 Inter;color:var(--blue);background:none;width:auto;height:auto;opacity:1;transform:none}.svc.svc article.a::after{content:"–"}
+.svc.svc p{display:none;grid-area:2/2/3/4;padding-bottom:14px}.svc.svc article.a p{display:block}
 /* galeri: görseller tam genişlikte alt alta, parmakla aşağı kaydırılır */
 .lb .lb-o,.lb-th,.lb-top span{display:none}.lb-top{align-items:flex-start;padding-bottom:16px}.lb-top>div{flex:1}.lb-x{width:48px;height:48px}
 .lb-r{display:block;overflow:hidden auto;scroll-snap-type:none;padding-bottom:24px}
@@ -508,7 +531,7 @@ footer.footer,footer{background:#efe9e0;color:var(--mut);padding:36px max(5vw,18
 <div class="marq" aria-hidden="true"><div class="t" id="marq"></div></div>
 
 
-<section class="band fit" id="hizmetler">
+<section class="band fit" id="hizmetler"><div class="isik" aria-hidden="true"><i></i></div>
  <div class="in">
   <div class="kicker rv">Hizmetlerimiz</div>
   <h2 class="rv">Eskizle başlar, anahtarla biter</h2>
@@ -544,13 +567,14 @@ footer.footer,footer{background:#efe9e0;color:var(--mut);padding:36px max(5vw,18
 </section>
 
 <!-- Erkin Bey'in fotoğrafı ve 3 cevabı gelince buraya eklenecek; eski soru kutuları: index_yedek_26Ara_cizimli_surum.html -->
-<section class="band about fit" id="hakkimizda">
+<section class="band about fit" id="hakkimizda"><div class="isik" aria-hidden="true"><i></i></div>
  <div class="in">
   <figure class="ofis rv"><img src="img/ofis_ic_kirpik.jpg" width="820" height="1010" alt="Erkin Bozdağ Mimarlık ofisinin içi: cam kapı, büyük pencereler ve raylı aydınlatma" loading="lazy"><figcaption>Ofisimizin içi, Karesi / Balıkesir</figcaption></figure>
   <div>
    <div class="kicker rv">Hakkımızda</div>
    <h2 class="rv d1">Biz kimiz?</h2>
    <p class="lead rv d2">Balıkesir Karesi'de bir mimarlık ofisiyiz. Evinizin ilk çizgisinden anahtarına kadar karşınızda hep aynı kişiyi bulursunuz.</p>
+   <a class="gy rv d2" data-goatcounter-click="google-yorum" href="https://www.google.com/maps/search/?api=1&amp;query=Erkin+Bozda%C4%9F+Mimarl%C4%B1k+Bal%C4%B1kesir" target="_blank" rel="noopener"><b>5,0</b><i aria-hidden="true">★</i><span>Google'da 33 yorum ›</span></a>
    <ol class="yol path">
     <li><b>Dinleriz</b><span>Tapunuzla, arsanızın fotoğrafıyla ya da sadece fikrinizle gelin. İhtiyacınızı birlikte çıkarırız.</span></li>
     <li><b>Çizeriz</b><span>Taslağı ve 3D modeli önceden görürsünüz. Değişiklikleri henüz çizim aşamasındayken yaparız.</span></li>
@@ -561,7 +585,7 @@ footer.footer,footer{background:#efe9e0;color:var(--mut);padding:36px max(5vw,18
  </div>
 </section>
 
-<section class="band vid fit" id="video">
+<section class="band vid fit" id="video"><div class="isik" aria-hidden="true"><i></i></div>
  <div class="in">
   <div>
    <div class="kicker rv">Tanıtım filmi</div>
@@ -576,7 +600,7 @@ footer.footer,footer{background:#efe9e0;color:var(--mut);padding:36px max(5vw,18
  </div>
 </section>
 
-<section class="band sss" id="sss">
+<section class="band sss" id="sss"><div class="isik" aria-hidden="true"><i></i></div>
  <div class="in">
   <div class="kicker rv">Sık sorulan sorular</div>
   <h2 class="rv d1">Aklınızdaki sorular</h2>
@@ -620,7 +644,14 @@ footer.footer,footer{background:#efe9e0;color:var(--mut);padding:36px max(5vw,18
 
 <a class="fab js-wa" data-goatcounter-click="whatsapp" href="https://wa.me/905078494577" aria-label="WhatsApp'tan yaz"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-wa"/></svg></a>
 
-<div class="alt" id="alt"><a data-goatcounter-click="telefon" href="tel:+905078494577"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Ara</a><a class="w js-wa" data-goatcounter-click="whatsapp" href="https://wa.me/905078494577"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp'tan yaz</a></div>
+<nav class="alt" id="alt" aria-label="Hızlı erişim">
+<a href="#isler" data-b="isler"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 21V9l8-5 8 5v12z"/><path d="M9.5 21v-6h5v6"/></svg>Projeler</a>
+<a href="#maket" data-b="maket"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 2.5l8.5 4.8v9.4L12 21.5l-8.5-4.8V7.3z"/><path d="M12 21.5V12M20.5 7.3 12 12 3.5 7.3"/></svg>Maket</a>
+<a class="w js-wa" data-goatcounter-click="whatsapp" href="https://wa.me/905078494577"><i><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><use href="#i-wa"/></svg></i>WhatsApp</a>
+<a data-goatcounter-click="telefon" href="tel:+905078494577"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Ara</a>
+<button type="button" aria-expanded="false" aria-controls="lm"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menü</span></button>
+</nav>
+<div class="lm" id="lm"><div role="group" aria-label="Diğer bölümler"><a href="#giris">Ana sayfa</a><a href="#hizmetler">Hizmetler</a><a href="#hakkimizda">Hakkımızda</a><a href="#video">Tanıtım filmi</a><a href="#sss">Sık sorulan sorular</a><a href="#iletisim">İletişim ve adres</a></div></div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-wa" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2s.2-1.1.1-1.2l-.5-.3z"/></symbol></svg>
 
@@ -738,11 +769,23 @@ addEventListener('keydown',e=>{if(e.key==='Escape')closeM()});
 const spy=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)links.forEach(a=>a.classList.toggle('act',a.getAttribute('href')==='#'+e.target.id))},{rootMargin:'-45% 0px -50% 0px'});
 ['giris','hizmetler','isler','maket','hakkimizda','video','sss','iletisim'].forEach(id=>{const s=document.getElementById(id);if(s)spy.observe(s)});
 
-/* telefon: alt çubuk, aynı düğmeler zaten ekrandayken (açılış ve iletişim) gizlenir */
+/* telefon: 5'li alt çubuk ve alttan açılan menü */
 {
- const alt=document.getElementById('alt'),gor=new Set();
- const g=new IntersectionObserver(es=>{for(const e of es)e.isIntersecting?gor.add(e.target):gor.delete(e.target);alt.classList.toggle('gizli',gor.size>0)},{threshold:.6});
- for(const e of document.querySelectorAll('.hero .row,.contact .cards'))g.observe(e);
+ const alt=document.getElementById('alt'),lm=document.getElementById('lm'),mn=alt.querySelector('button');
+ const ac=o=>{lm.classList.toggle('ac',o);mn.setAttribute('aria-expanded',String(o))};
+ mn.addEventListener('click',()=>ac(!lm.classList.contains('ac')));
+ lm.addEventListener('click',e=>{if(e.target===lm||e.target.closest('a'))ac(false)});
+ alt.addEventListener('click',e=>{if(e.target.closest('a'))ac(false)});
+ addEventListener('keydown',e=>{if(e.key==='Escape'&&lm.classList.contains('ac')){ac(false);mn.focus()}});
+ const sp=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){const id=e.target.id;let v=false;for(const a of alt.querySelectorAll('[data-b]')){const o=a.dataset.b===id;a.classList.toggle('on',o);o?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current');v=v||o}mn.classList.toggle('on',!v);for(const a of lm.querySelectorAll('a'))a.classList.toggle('on',a.hash==='#'+id)}},{rootMargin:'-45% 0px -50% 0px'});
+ document.querySelectorAll('main section[id]').forEach(x=>sp.observe(x));
+ /* hizmetler: yalnız telefonda dokununca açılır */
+ const tel=matchMedia('(max-width:899px)'),hz=[...document.querySelectorAll('#svc article')];
+ const kur=()=>hz.forEach(a=>{if(tel.matches){a.tabIndex=0;a.setAttribute('role','button');a.setAttribute('aria-expanded',String(a.classList.contains('a')))}else{a.removeAttribute('tabindex');a.removeAttribute('role');a.removeAttribute('aria-expanded')}});
+ const cev=a=>{if(tel.matches)a.setAttribute('aria-expanded',String(a.classList.toggle('a')))};
+ hz.forEach(a=>{a.addEventListener('click',()=>cev(a));a.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();cev(a)}})});kur();tel.addEventListener('change',kur);
+ /* pencere ışığı yalnız ekrandayken hareket eder */
+ const is=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('oyna',e.isIntersecting)));document.querySelectorAll('.isik').forEach(x=>is.observe(x));
 }
 
 /* harita: kendi alan adında yayındayken Google haritasını göm */
