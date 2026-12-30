@@ -21,7 +21,7 @@
 <link rel="apple-touch-icon" href="img/logo_mark.png">
 <link rel="icon" href="img/logo_mark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preload" as="image" href="img/hero_plan_ev_ilk.jpg" media="(max-width:899px)" fetchpriority="high">
+<link rel="preload" as="image" href="img/hero_plan_ev_ilk3.jpg" media="(max-width:899px)" fetchpriority="high">
 <!-- telefonda yazı tipi, açılış ekranını bekletmesin -->
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" media="(min-width:900px)">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.onload=null;this.media='(max-width:899px)'">
@@ -63,7 +63,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--cyan);outline-offse
 /* açılış: tam ekran video, sonra ana görseldeki yerine oturur */
 #ac{position:fixed;top:0;left:0;width:100vw;height:100vh;height:100dvh;z-index:100;overflow:hidden;background:#a9abab;animation:acbg 6.7s linear forwards}
 @keyframes acbg{to{background:#c3b9a9}}
-@media(max-width:899px){#ac{animation-duration:4.5s;animation-play-state:paused}#ac.oynuyor{animation-play-state:running}}
+@media(max-width:899px){#ac{animation-duration:5.8s;animation-play-state:paused}#ac video{animation:acgel .6s ease-out both}@keyframes acgel{from{opacity:0}}.acilis main>section:not(.hero):not(.gel),.acilis body>footer{display:none}#ac.oynuyor{animation-play-state:running}}
 #ac video,#ac .anim{width:100%;height:100%;object-fit:cover;display:block}
 @media(max-width:899px){#ac video,#ac .anim{position:absolute;top:50%;left:50%;width:auto;height:58%;aspect-ratio:16/9;max-width:none;transform:translate(-50%,-50%);object-fit:cover;transition:height .9s var(--ez)}#ac.fly video,#ac.fly .anim{height:75%}#ac .anim.kare{aspect-ratio:1;height:auto;width:min(100%,58vh);-webkit-mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent)}#ac.fly .anim.kare{width:auto;height:75%}}
 #ac.fly{transition:top .9s var(--ez),left .9s var(--ez),width .9s var(--ez),height .9s var(--ez)}
@@ -503,12 +503,12 @@ footer{padding:36px max(5vw,18px) 104px}footer nav{display:none}footer p{margin-
 <body>
 
 <div id="ac" aria-hidden="true">
- <video data-tel="img/hero_plan_ev_tel2.mp4" data-ilk="img/hero_plan_ev_ilk.jpg" data-pc="img/hero_plan_ev_2k.mp4" muted playsinline preload="auto" disablepictureinpicture></video>
+ <video data-tel="img/hero_plan_ev_tel3.mp4" data-ilk="img/hero_plan_ev_ilk3.jpg" data-pc="img/hero_plan_ev_2k.mp4" muted playsinline preload="auto" disablepictureinpicture></video>
  <div class="acb"><img src="img/logo_mark.png" alt=""><img src="img/logo_yazi_koyu.png" alt=""></div>
  <button type="button">Geç ›</button>
 </div>
 <script>/* telefon: ilk kare hemen görünür, video sayfanın kalanını beklemeden inmeye başlar */
-if(innerWidth<900&&!document.documentElement.classList.contains('acyok')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const v=document.querySelector('#ac video');v.poster=v.dataset.ilk;v.src=v.dataset.tel;/* ana görsel (237 KB) videodan sonra insin, hattı bölmesin */document.documentElement.classList.add('once-video')}</script>
+if(innerWidth<900&&!document.documentElement.classList.contains('acyok')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const v=document.querySelector('#ac video');v.poster=v.dataset.ilk;v.src=v.dataset.tel;/* ana görsel (237 KB) videodan sonra insin, hattı bölmesin */document.documentElement.classList.add('once-video','acilis')/* acilis: alttaki bölümler açılış bitince çizilir, video donmasın */}</script>
 <div id="prog"></div>
 
 <header class="top" id="top">
@@ -816,6 +816,9 @@ const go=()=>document.body.classList.add('go');
 const hv=document.getElementById('herov'),ac=document.getElementById('ac'),H=document.documentElement;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,tel=innerWidth<900;
 /* ana görsel: bilgisayarda hemen, telefonda açılış videosu inince */
+const bolumler=()=>{/* bölümleri tek tek aç: telefon hepsini aynı anda çizmesin */
+ if(!H.classList.contains('acilis'))return;/* menüye hemen dokunulursa hepsi birden açılır */addEventListener('click',()=>H.classList.remove('acilis'),{once:true,capture:true});const b=[...document.querySelectorAll('main>section:not(.hero)')];
+ const s=()=>{const x=b.shift();if(x){x.classList.add('gel');requestAnimationFrame(()=>setTimeout(s,30))}else H.classList.remove('acilis')};s()};
 const anaGorsel=()=>{H.classList.remove('once-video');if(hv&&!hv.poster)hv.poster=hv.dataset.poster};
 if(!H.classList.contains('once-video'))anaGorsel();
 if(hv&&!tel&&hv.dataset.src){hv.src=hv.dataset.src;hv.preload='metadata'}
@@ -834,7 +837,7 @@ if(maketten){
 if(ac&&!reduce&&!H.classList.contains('acyok')){
  H.classList.add('lock');const v=ac.querySelector('video');let done=false,swapped=false;
  /* ekran boyutuna göre: telefona hafif 720p, bilgisayara 1440p (yapay zekâyla büyütülmüş) */
- if(!tel)v.src=v.dataset.pc;else if(!v.getAttribute('src'))v.src=v.dataset.tel;if(tel)v.defaultPlaybackRate=v.playbackRate=1.5;
+ if(!tel)v.src=v.dataset.pc;else if(!v.getAttribute('src'))v.src=v.dataset.tel;/* hız: olağan (30 Ara, 1,5 kat hızlandırma kaldırıldı) */
  const fin=()=>{
   if(done)return;done=true;anaGorsel();
   scrollTo(0,0);H.classList.remove('lock');
@@ -842,7 +845,7 @@ if(ac&&!reduce&&!H.classList.contains('acyok')){
   if(tel){
    /* telefon: video, sayfadaki ana görselin tam yerine ve boyuna kayar (sadece transform: telefonu yormaz), gri zemin erir, sonra perde kalkar */
    const el=ac.querySelector('video,.anim'),r=document.querySelector('.hero .bg').getBoundingClientRect();
-   if(!el||el.classList.contains('kare')){ac.classList.add('gone');setTimeout(go,150);setTimeout(()=>ac.remove(),500);return}
+   if(!el||el.classList.contains('kare')){ac.classList.add('gone');setTimeout(go,150);setTimeout(()=>{ac.remove();bolumler()},500);return}
    const vr=el.getBoundingClientRect(),sc=r.width/vr.width,dx=r.left+r.width/2-(vr.left+vr.width/2),dy=r.top+r.height/2-(vr.top+vr.height/2);
    const zemin=getComputedStyle(ac).backgroundColor;ac.style.animation='none';ac.style.background=zemin;
    ac.querySelectorAll('.acb,button').forEach(x=>{x.style.transition='opacity .2s';x.style.opacity=0});
@@ -852,7 +855,7 @@ if(ac&&!reduce&&!H.classList.contains('acyok')){
    ac.style.transition='background-color .8s ease';ac.style.backgroundColor='rgba(195,185,169,0)';
    setTimeout(go,250);
    setTimeout(()=>{ac.style.transition='opacity .3s';ac.style.opacity=0},850);
-   setTimeout(()=>{ac.remove();/* Geç'e basıldıysa videonun kalanı boşuna inmesin */v.removeAttribute('src');v.load()},1200);
+   setTimeout(()=>{ac.remove();bolumler();/* Geç'e basıldıysa videonun kalanı boşuna inmesin */v.removeAttribute('src');v.load()},1200);
    return}
   if(hv&&innerWidth>=900&&v.isConnected&&v.currentTime>0&&!v.ended){try{hv.currentTime=v.currentTime;hv.play().catch(()=>{})}catch(e){}}
   const r=document.querySelector('.hero .bg').getBoundingClientRect();
@@ -888,7 +891,7 @@ if(ac&&!reduce&&!H.classList.contains('acyok')){
     const inen=v.buffered.end(v.buffered.length-1),t=performance.now();
     if(inen>=v.duration-.15)return st();
     if(!ilk)ilk={t,inen};
-    else if(t-ilk.t>250&&inen>=1.5&&inen>ilk.inen){const hiz=(inen-ilk.inen)/(t-ilk.t)*1000;if((v.duration-inen)/hiz*1.3<v.duration/1.5)return st()}
+    else if(t-ilk.t>250&&inen>=1&&inen>ilk.inen){const hiz=(inen-ilk.inen)/(t-ilk.t)*1000;if((v.duration-inen)/hiz*1.3<v.duration)return st()}
    }
    const g=performance.now()-t0;if(g>4000||(akar&&g>1200)||(g>2000&&!v.readyState))return st();
    setTimeout(yeter,100)};
