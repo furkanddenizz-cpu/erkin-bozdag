@@ -255,6 +255,10 @@ html:not(.js) .yol li,.yol.on li{opacity:1;transform:none}
 .vid blockquote{margin:24px 0;padding-left:20px;border-left:3px solid var(--blue);font:700 clamp(20px,2.2vw,26px)/1.35 Archivo,sans-serif}
 @media(max-width:860px){.vid .in{grid-template-columns:minmax(0,1fr)}.sahne video{height:min(62svh,440px)}}
 
+/* film beklerken: "Yükleniyor" */
+.flm-y{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:10px;min-height:42px;padding:0 18px 0 14px;border-radius:99px;background:rgba(11,13,24,.78);color:#fff;font:600 14.5px Inter,sans-serif;white-space:nowrap;pointer-events:none}.flm-y:empty{display:none}
+.flm-y::before{content:"";width:18px;height:18px;border-radius:50%;border:2.5px solid rgba(255,255,255,.35);border-top-color:#fff;animation:flmd .8s linear infinite}@keyframes flmd{to{transform:rotate(1turn)}}
+@media(prefers-reduced-motion:reduce){.flm-y::before{animation:none}}
 .flm{position:relative;border-radius:18px}.flm button{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);display:flex;align-items:center;gap:8px;min-height:50px;padding:0 22px 0 16px;border:0;border-radius:99px;background:#fff;color:var(--navy);font:600 16px Inter,sans-serif;white-space:nowrap;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.25);transition:transform .3s var(--ez)}.flm button:hover{transform:translateX(-50%) scale(1.05)}.flm button svg{width:22px;height:22px;color:var(--blue)}
 
 /* iletişim */
@@ -599,7 +603,7 @@ if(innerWidth<900&&!document.documentElement.classList.contains('acyok')&&!match
    <a class="btn wa js-wa rv d3" data-goatcounter-click="whatsapp" href="https://wa.me/905078494577"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-wa"/></svg>Projemi konuşalım</a>
   </div>
   <div class="sahne">
-   <div class="flm rv d1" id="flm"><video data-on="img/tanitim_on.mp4" data-src="tanitim.mp4" poster="img/video_kapak.jpg" muted loop playsinline preload="none"></video><button type="button" id="flmB"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Sesli izleyin</button><div class="rl yp"><div class="rl-u"><span>Reels</span><button type="button" id="rlSes" aria-label="Sesi kapat veya aç" hidden></button></div><div class="rl-s" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 20.5S3 15 3 8.8A4.8 4.8 0 0 1 12 6.6a4.8 4.8 0 0 1 9 2.2c0 6.2-9 11.7-9 11.7z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M20.7 16.6A9.5 9.5 0 1 0 17 20.2l4 .9z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M21.5 3 2.5 9.2l7.8 3.9L14 21zM21.5 3 10.3 13.1"/></svg></div><div class="rl-a"><a href="https://www.instagram.com/mimarerkinbozdag/" data-goatcounter-click="instagram"><img src="img/logo_mark.png" alt="">mimarerkinbozdag</a><p>Balyoza uzanmadan önce bize uğrayın.</p></div><div class="rl-c" id="rlC"><i></i></div></div></div>
+   <div class="flm rv d1" id="flm"><video data-on="img/tanitim_on.mp4" data-src="tanitim.mp4" poster="img/video_kapak.jpg" muted loop playsinline preload="none"></video><button type="button" id="flmB"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Sesli izleyin</button><span class="flm-y" id="flmY" role="status"></span><div class="rl yp"><div class="rl-u"><span>Reels</span><button type="button" id="rlSes" aria-label="Sesi kapat veya aç" hidden></button></div><div class="rl-s" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 20.5S3 15 3 8.8A4.8 4.8 0 0 1 12 6.6a4.8 4.8 0 0 1 9 2.2c0 6.2-9 11.7-9 11.7z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M20.7 16.6A9.5 9.5 0 1 0 17 20.2l4 .9z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M21.5 3 2.5 9.2l7.8 3.9L14 21zM21.5 3 10.3 13.1"/></svg></div><div class="rl-a"><a href="https://www.instagram.com/mimarerkinbozdag/" data-goatcounter-click="instagram"><img src="img/logo_mark.png" alt="">mimarerkinbozdag</a><p>Balyoza uzanmadan önce bize uğrayın.</p></div><div class="rl-c" id="rlC"><i></i></div></div></div>
   </div>
  </div>
 </section>
@@ -642,9 +646,9 @@ if(innerWidth<900&&!document.documentElement.classList.contains('acyok')&&!match
 
 <footer><div class="in">
  <div class="f1"><img src="img/logo_yazi_beyaz.png" alt="Erkin Bozdağ Mimarlık"><p>Çizimden ruhsata, şantiyeden iç mimariye kadar tek ofis, tek muhatap.</p></div>
- <nav aria-label="Alt menü"><b>Sayfada</b><a href="#hizmetler">Hizmetler</a><a href="#isler">Projelerimiz</a><a href="#maket">Maket</a><a href="#hakkimizda">Hakkımızda</a><a href="#sss">Sık sorulan sorular</a></nav>
+ <nav aria-label="Alt menü"><b>Sayfada</b><a href="#hizmetler">Hizmetler</a><a href="#isler">Projelerimiz</a><a href="#maket">Maket</a><a href="#hakkimizda">Hakkımızda</a><a href="#video">Tanıtım filmi</a><a href="#iletisim">İletişim</a><a href="#sss">Sık sorulan sorular</a></nav>
  <div class="f3"><b>Bize ulaşın</b><a data-goatcounter-click="telefon" href="tel:+905078494577">0507 849 45 77</a><a class="js-wa" data-goatcounter-click="whatsapp" href="https://wa.me/905078494577">WhatsApp</a><a data-goatcounter-click="instagram" href="https://www.instagram.com/mimarerkinbozdag/">@mimarerkinbozdag</a><a data-goatcounter-click="harita" href="https://www.google.com/maps/search/?api=1&amp;query=Erkin+Bozda%C4%9F+Mimarl%C4%B1k%2C+Cihat+Bilgihan+Cd.+No16%2FA%2C+Karesi%2FBal%C4%B1kesir">Kuva-i Milliye Mah. Cihat Bilgehan Cd. No:16/A, Karesi / Balıkesir</a><span class="saat-f" id="saatF" hidden></span></div>
- <small>© 2026 Erkin Bozdağ Mimarlık</small>
+ <small>© <span id="yil">2026</span> Erkin Bozdağ Mimarlık</small>
 </div></footer>
 
 <a class="fab js-wa" data-goatcounter-click="whatsapp" href="https://wa.me/905078494577" aria-label="WhatsApp'tan yaz"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-wa"/></svg></a>
@@ -745,6 +749,8 @@ if(PRJ.length){
  track.addEventListener('keydown',e=>{const c=e.target.closest&&e.target.closest('.proj');if(c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();open(+c.dataset.p,c)}});
 }
 
+/* alt kısımdaki yıl kendiliğinden güncellenir */
+document.getElementById('yil').textContent=Math.max(2026,new Date().getFullYear());
 const az=matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* tanıtım filmi: sessiz önizleme, dokununca baştan ve sesli */
 {
@@ -752,7 +758,9 @@ const az=matchMedia('(prefers-reduced-motion: reduce)').matches;
  if(!az)new IntersectionObserver(e=>{if(sesli)return;if(e[e.length-1].isIntersecting){if(!v.getAttribute('src'))v.src=v.dataset.on;v.play().catch(()=>{})}else v.pause()},{threshold:.4}).observe(v);
  const kutu=document.getElementById('flm'),ses=document.getElementById('rlSes'),cub=document.getElementById('rlC'),pc=()=>innerWidth>=900;
  const sesCiz=()=>{ses.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.500 9.500z"/>'+(v.muted?'<path d="M16 9.500l5 5M21 9.500l-5 5"/>':'<path d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11"/>')+'</svg>'};
- b.onclick=e=>{e.stopPropagation();sesli=true;b.remove();v.muted=false;v.loop=false;v.controls=!pc();v.src=v.dataset.src;v.play().catch(()=>{});if(pc()){ses.hidden=false;sesCiz();v.tabIndex=0;v.setAttribute('aria-label','Tanıtım filmi. Durdurmak veya oynatmak için boşluk tuşuna basın.')}v.focus({preventScroll:true})};
+ const by=document.getElementById('flmY'),bekle=o=>{by.textContent=o?'Yükleniyor':''};
+ v.addEventListener('waiting',()=>{if(sesli)bekle(true)});for(const o of['playing','pause','ended','error'])v.addEventListener(o,()=>bekle(false));
+ b.onclick=e=>{e.stopPropagation();sesli=true;b.remove();v.muted=false;v.loop=false;v.controls=!pc();v.src=v.dataset.src;bekle(true);v.play().catch(()=>bekle(false));if(pc()){ses.hidden=false;sesCiz();v.tabIndex=0;v.setAttribute('aria-label','Tanıtım filmi. Durdurmak veya oynatmak için boşluk tuşuna basın.')}v.focus({preventScroll:true})};
  const degis=()=>v.paused?v.play().catch(()=>{}):v.pause();
  kutu.addEventListener('click',e=>{if(!pc()||e.target.closest('a,button,.rl-c'))return;if(!sesli)b.click();else degis()});
  v.addEventListener('keydown',e=>{if(sesli&&!v.controls&&(e.key===' '||e.key==='Enter')){e.preventDefault();degis()}});
