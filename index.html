@@ -24,9 +24,9 @@
 <link rel="preload" as="image" href="img/hero_plan_ev_ilk3.jpg" media="(max-width:899px)" fetchpriority="high">
 <link rel="preload" as="image" href="img/hero_plan_ev_ilkpc.jpg" media="(min-width:900px)" fetchpriority="high">
 <!-- telefonda yazı tipi, açılış ekranını bekletmesin -->
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" media="(min-width:900px)">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" media="print" id="yazi">
-<noscript><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300;1,6..72,300&display=swap" rel="stylesheet" media="(min-width:900px)">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300;1,6..72,300&display=swap" rel="stylesheet" media="print" id="yazi">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300;1,6..72,300&display=swap" rel="stylesheet"></noscript>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "ProfessionalService", "@id": "https://furkanddenizz-cpu.github.io/erkin-bozdag/#ofis", "name": "Erkin Bozdağ Mimarlık", "url": "https://furkanddenizz-cpu.github.io/erkin-bozdag/", "logo": "https://furkanddenizz-cpu.github.io/erkin-bozdag/img/logo_mark.png", "image": "https://furkanddenizz-cpu.github.io/erkin-bozdag/img/iletisim_tabela.jpg", "description": "Balıkesir'de taslak çalışmaları, proje ruhsatlandırma, mimari danışmanlık, tadilat ve dekorasyon, 3D model tasarımı ve render.", "telephone": "+90 507 849 45 77", "address": {"@type": "PostalAddress", "streetAddress": "Kuva-i Milliye Mah. Cihat Bilgehan Cd. No:16/A", "addressLocality": "Karesi", "addressRegion": "Balıkesir", "postalCode": "10010", "addressCountry": "TR"}, "areaServed": {"@type": "City", "name": "Balıkesir"}, "knowsAbout": ["Mimari proje", "Yapı ruhsatı", "Tadilat", "İç mimari", "3D modelleme", "Render"], "sameAs": ["https://www.instagram.com/mimarerkinbozdag/"], "geo": {"@type": "GeoCoordinates", "latitude": 39.6571275, "longitude": 27.865691}}
 </script>
@@ -281,9 +281,6 @@ html:not(.js) .yol li,.yol.on li{opacity:1;transform:none}
 .cc b{display:block;font:700 16px/1.4 Archivo,sans-serif}
 .cc .ar{flex:none;margin-left:auto;width:22px;height:22px;color:var(--mut);transition:transform .35s var(--ez),color .35s}
 .cc:hover .ar{transform:translate(4px,-4px);color:var(--blue)}
-.saat{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 7px;margin:14px 0 0;font-size:15.5px;color:#dce8ef;max-width:none}.saat::before{content:"";width:10px;height:10px;border-radius:50%;background:#f0a35e;margin-right:3px}.saat.acik::before{background:#4fd28a}.saat b{color:#fff}.saat i{font-style:normal;color:#9fb0c8}
-.saat[hidden],.saat-f[hidden]{display:none}
-.saat-f:not([hidden]){display:block;margin-top:10px;line-height:1.7}
 .map{position:relative;border-radius:20px;overflow:hidden;border:1px solid var(--line);aspect-ratio:16/9;background:linear-gradient(135deg,#e9eef7,#f3efe8)}
 .map iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .map .ph{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;color:var(--mut);font-size:15px}
@@ -369,7 +366,6 @@ html{scroll-padding-top:0}
 .contact .cc b{font-size:15px}.contact .cc small{font-size:12.5px}
 @media(max-width:1180px){.contact .cc .ar{display:none}}
 .contact .map{aspect-ratio:auto;height:clamp(150px,25svh,210px)}
-.contact:has(.saat:not([hidden])) .map{height:clamp(120px,20svh,190px)}
 }
 /* 27 Ara, YALNIZ BİLGİSAYAR düzeni (telefon ayrıca ele alınacak): .yp = yalnız bilgisayar, .yt = yalnız telefon */
 .yp.yp{display:none}
@@ -441,7 +437,7 @@ html{scroll-padding-top:0}
 #hakkimizda .isik i{left:auto;right:-8%;animation-name:isik2;background:var(--c) 0 0/47% 24%,var(--c) 100% 0/47% 24%,var(--c) 0 100%/47% 71%,var(--c) 100% 100%/47% 71%;background-repeat:no-repeat}
 #video .isik i{height:58%;top:4%;background:var(--c) 0 0/100% 46%,var(--c) 0 100%/100% 46%;background-repeat:no-repeat;animation-duration:36s}
 @keyframes isik2{from{transform:translateX(6%) skew(16deg,-7deg)}to{transform:translateX(-32%) skew(21deg,-9deg)}}
-.alt,.lm,.p4-n{display:none}
+.alt,.p4-n{display:none}
 /* 28 Ara, YALNIZ TELEFON düzeni: az kaydırma, büyük düğme, altta 5'li çubuk (29 Ara) */
 @media(max-width:899px){
 /* menüden gidilen bölüm, üst çubuk (66px) ile alt düğmelerin (71px) arasına tam oturur; sığan bölüm ortalanır */
@@ -450,7 +446,7 @@ html{scroll-padding-top:66px}
 .lead{font-size:17px;line-height:1.55}
 #hizmetler,.vid{background:#efe9e0}#hizmetler .kicker{color:#115bbd}
 #isler{background:var(--navy);color:#fff}#isler .kicker{color:#7cc6f2}#isler .lead{color:#c3c8e4}
-.top>.btn,.fab,.top .menu{display:none}
+.top>.btn,.fab{display:none}
 .brand .w{height:23px}
 .hero h1{font-size:clamp(24px,7.5vw,46px);white-space:nowrap;max-width:none}
 .hero .in{padding-bottom:36px}
@@ -485,10 +481,6 @@ footer{padding:36px max(5vw,18px) 104px}footer nav{display:none}footer p{margin-
 .alt svg{width:24px;height:24px}
 .alt .on{color:var(--navy)}.alt .on::before{content:"";position:absolute;top:-6px;left:26%;right:26%;height:3px;border-radius:0 0 3px 3px;background:var(--blue)}
 .alt .w{color:#12693a;justify-content:flex-end;padding-bottom:7px}.alt .w i{position:absolute;top:-24px;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--wa);color:#fff;border:4px solid #fbf8f3;box-shadow:0 6px 16px rgba(20,60,40,.28)}.alt .w svg{width:28px;height:28px}
-.lm{display:block;position:fixed;inset:0;z-index:39;border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;background:rgba(20,26,61,.45);opacity:0;visibility:hidden;transition:opacity .22s,visibility .22s}
-.lm>div{position:absolute;inset:auto 0 0;padding:20px 18px calc(92px + env(safe-area-inset-bottom));background:#fbf8f3;border-radius:22px 22px 0 0;transform:translateY(40px);transition:transform .25s}
-.lm.ac{opacity:1;visibility:visible}.lm.ac>div{transform:none}
-.lm a{display:flex;align-items:center;justify-content:space-between;min-height:52px;padding:0 4px;border-bottom:1px solid #e6dfd3;color:var(--navy);font:600 17px/1.2 Inter,sans-serif;text-decoration:none}.lm a:last-child{border:0}.lm a.on{color:var(--blue)}.lm a::after{content:"";width:8px;height:8px;border:solid #9a9db0;border-width:2px 2px 0 0;transform:rotate(45deg)}
 
 /* hizmetler: başlık görünür, dokununca açıklaması açılır */
 .svc.svc article{padding-block:0;grid-template-columns:auto minmax(0,1fr) 20px;align-items:center;cursor:pointer}
@@ -503,6 +495,148 @@ footer{padding:36px max(5vw,18px) 104px}footer nav{display:none}footer p{margin-
 /* telefon: video oynarken her karede yeniden çizilen bulanıklık efektleri kapalı (donmayı önler) */
 @media(max-width:899px){#ac button,.top.on,.card figcaption small,.card.proj .adet{-webkit-backdrop-filter:none;backdrop-filter:none}#ac button{background:rgba(255,255,255,.85)}.top.on{background:rgba(248,246,242,.98)}#ac video{transition:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .rv,.fade,.line>span,.path>div{opacity:1!important;transform:none!important}}
+
+/* 1 Oca 2027, YALNIZ BİLGİSAYAR: tam ekran açılış, ince başlıklar, tam genişlikte proje */
+@media(min-width:900px){
+h1,h2,.fit h2,.vid h2,.contact h2{font-family:Newsreader,Georgia,serif;font-weight:300;letter-spacing:-.022em;line-height:1.04;font-optical-sizing:auto}
+.contact h2{font-size:clamp(34px,min(3.8vw,7svh),52px)}
+.fit:not(.contact):not(.vid) h2,.sss h2{font-size:clamp(36px,min(4.5vw,8.4svh),64px)}
+.vid h2{font-size:clamp(32px,min(3.5vw,7.4svh),52px)}
+/* açılış: ev ekranın sağına kayar, solda kalan yer görselin kendi zeminiyle dolar */
+.hero{--kay:17%;background:#a9a59b}
+.hero .bg,#ac{background-color:#b9b2a5;background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAA8CAIAAADUhmxnAAAAqklEQVR4nJWTQQpCMQxEJyVuRBBX3n/vHVx6GVeCIPj/jBfICNNlH9PXNGk97jdMqxc0A1XNADBA4zb+JcolZEHNoEximUuhKYVyggZwn4FoHNzNURu/4a2gFSZkWrvgO7gckHMgTUjp+EhhHftmHM/XewafuR1o44avQzFgPKJy/4P22ekcZPa6y4E2DUSfj4cZXC+nGZSxtMr8qEqn3ddRxt7FGeSOHPwArMhL33zN21YAAAAASUVORK5CYII=)!important;background-size:100% 100%;background-position:0 0;background-repeat:no-repeat}
+.hero .bg{inset:0}
+.hero .bg video,#ac.fly video,#ac.fly .anim{transform:translateX(17%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 15%);mask-image:linear-gradient(90deg,transparent,#000 15%)}
+#ac video,#ac .anim{transition:transform .9s var(--ez)}
+.hero::after,#ac::after{background:linear-gradient(90deg,rgba(13,17,40,.8) 0%,rgba(13,17,40,.62) 28%,rgba(13,17,40,.12) 56%,transparent 72%),linear-gradient(180deg,rgba(13,17,40,.6),transparent 24%),linear-gradient(0deg,rgba(13,17,40,.4),transparent 34%)}
+.hero h1{font-size:clamp(50px,min(6.9vw,15svh),118px);line-height:.98;margin-bottom:.3em}
+.hero .line{padding-block:.2em .16em;margin-block:-.2em -.16em}.hero .line>span{transform:translateY(140%)}.go .hero .line>span{transform:none}
+.hero .sub{font-size:clamp(17px,1.35vw,20px);line-height:1.55;max-width:40ch;margin-bottom:0}
+.hero .row{align-items:center;gap:14px 28px}
+.hero .ghost{border:0;border-radius:0;min-height:44px;padding:0;overflow:visible;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:7px}
+.hero .ghost::after{display:none}
+.hero .kicker{margin-bottom:clamp(20px,3.4svh,32px)}
+/* sağ alttaki yuvarlak WhatsApp, açılış ekranında gizli: orada zaten iki WhatsApp düğmesi var */
+.fab{transition:opacity .3s,transform .3s var(--ez)}
+body:has(#top:not(.on)) .fab{opacity:0;pointer-events:none;visibility:hidden}
+/* Instagram adı kutusuna sığsın */
+.contact .cc .ar{display:none}.contact .cc[href*=instagram] b{white-space:nowrap}
+}
+@media(min-width:900px) and (max-width:1240px){.contact .in{gap:30px}.contact .cc{padding:11px 12px;gap:10px}.contact .cc b{font-size:13.5px;letter-spacing:-.015em}.contact .cc .ic{width:32px;height:32px}}
+
+/* ===== 1 Oca 2027, 2. bölüm, YALNIZ BİLGİSAYAR ===== */
+@media(min-width:900px){
+/* kayan şerit: başlıklarla aynı ince yazı */
+.marq .t{animation-duration:46s}
+.marq span{font:300 clamp(24px,2.3vw,34px)/1 Newsreader,Georgia,serif;letter-spacing:-.01em;padding:0 22px;gap:44px}
+.marq span:nth-child(even){font-style:italic}
+.marq span::after{width:34px;height:1px;border-radius:0;background:rgba(159,214,247,.6)}
+/* açılış başlığı: tek satır, İletişim başlığıyla aynı düz ve ince yazı */
+.hero h1{font-weight:300;font-size:clamp(33px,min(3.45vw,9svh),66px);line-height:1.1;white-space:nowrap;margin-bottom:.34em}
+.hero .sub{max-width:36ch}
+}
+
+/* ===== 1 Oca 2027, YALNIZ TELEFON: bilgisayarla aynı yazı tipi, her bölüm tek ekran ===== */
+@media(max-width:899px){
+h1,h2,.hero h1{font-family:Newsreader,Georgia,serif;font-weight:300;letter-spacing:-.02em;line-height:1.06;font-optical-sizing:auto}
+h2{font-size:clamp(31px,9vw,46px);margin-bottom:.3em}
+.hero h1{font-size:clamp(28px,8.9vw,54px);line-height:1.15;margin-bottom:.3em}
+.hero .line{padding-block:.12em .14em;margin-block:-.12em -.14em}
+.hero .sub{font-size:17px;line-height:1.5;margin:0;max-width:34ch}
+.marq .t{animation-duration:46s}.marq span{font:300 22px/1.2 Newsreader,Georgia,serif;gap:30px;padding:0 15px}.marq span:nth-child(even){font-style:italic}.marq span::after{width:26px;height:1px;border-radius:0;background:rgba(159,214,247,.6)}
+/* sağ üstte menü */
+.top{padding-right:14px}.top .menu{display:block;width:46px;height:46px}.menu i{left:14px;right:14px}.menu i:first-child{top:18px}.menu i:last-child{top:25px}
+.top.open nav{max-height:calc(100svh - 160px);overflow-y:auto}.top.open nav a{padding:12px 16px}
+.top.open nav a[href^=tel]{margin-top:6px;border-top:1px solid var(--line);border-radius:0;color:var(--blue);font-weight:600}
+.alt>*{font-size:clamp(10.5px,3.1vw,12.5px);white-space:nowrap}
+/* tek ekrana sığan bölümler */
+.about,.vid,.contact{padding-block:14px 26px}
+.about .in>div,.vid .in>div:first-child,.contact .in>div:last-child{display:contents}
+.about .kicker,.contact .kicker,.vid .kicker{margin:0;align-self:end}
+.about h2,.contact h2,.vid h2{margin:0}
+.about .lead,.contact .lead,.vid .lead{font-size:15px;line-height:1.45;margin:0;max-width:none}
+/* hakkımızda */
+.about .in{display:grid;grid-template-columns:minmax(0,1fr) 40%;grid-template-rows:auto auto auto auto;gap:6px 16px}
+.about .kicker{grid-area:1/1}.about h2{grid-area:2/1;align-self:start}
+.about .ofis{grid-area:1/2/3/3;order:0;aspect-ratio:auto;height:clamp(84px,15svh,170px);border-radius:14px}.about .ofis img{height:100%;object-fit:cover;object-position:50% 72%}.about .ofis figcaption{display:none}
+.about .lead{grid-area:3/1/4/3;margin-top:6px}
+.about .yol.yol{grid-area:4/1/5/3;margin-top:clamp(8px,1.8svh,18px)}
+.about .yol li{padding:0 0 clamp(6px,1.5svh,18px) 48px}.about .yol li::before{width:34px;height:34px;font-size:15px}.about .yol li:not(:last-child)::after{left:16px;top:34px}.about .yol b{font-size:17px;margin-bottom:1px}.about .yol li:last-child{padding-bottom:0}
+.about .yol span{font-size:14.5px;line-height:1.4}
+/* tanıtım filmi: video solda, yazı sağda */
+.vid .in{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto 1fr auto auto 1fr auto;gap:8px 16px}
+.vid .kicker{grid-area:1/1/2/3}.vid h2{grid-area:2/1/3/3;margin-bottom:6px}
+.vid .sahne{grid-area:3/1/7/2;padding:0;margin:0;justify-self:start}
+.vid .sahne video{height:min(calc(100svh - 345px),84vw,400px);min-height:236px;width:auto;aspect-ratio:9/16;object-fit:cover}
+.vid .lead{grid-area:4/2}.vid blockquote{grid-area:5/2;align-self:start;margin:8px 0 0;font-size:17px;line-height:1.3;padding-left:12px}
+.vid .btn{display:flex;justify-content:center;grid-area:7/1/8/3;min-height:50px;margin-top:8px}
+.vid #flmB{white-space:nowrap;font-size:14px;padding:0 14px 0 10px;min-height:44px}
+/* iletişim */
+.contact .in{flex:1;display:grid;grid-template-columns:36% minmax(0,1fr);grid-template-rows:auto auto auto auto auto auto minmax(92px,1fr);gap:0 16px}
+.contact .photo{grid-area:1/1/4/2;order:0;aspect-ratio:auto;height:auto;min-height:100px;border-radius:14px;overflow:hidden;position:relative}
+.contact .photo img,.contact .photo #par{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 40%;transform:none!important}
+.contact .kicker{grid-area:1/2}.contact h2{grid-area:2/2;margin:2px 0 6px}
+.contact .gy{grid-area:3/2;margin:0;justify-self:start;min-height:44px;padding:0 9px;gap:5px;font-size:clamp(11px,3.2vw,14px);white-space:nowrap}.contact .gy b{font-size:17px}
+.contact .lead{grid-area:4/1/5/3;margin-top:10px}
+.contact .cards{grid-area:6/1/7/3;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0 8px}
+.contact .cc{padding:6px 10px;gap:9px;min-height:50px;border-radius:12px}.contact .cc .ar{display:none}
+.contact .cc .ic{width:32px;height:32px;border-radius:9px}.contact .cc .ic svg{width:18px;height:18px}
+.contact .cc small{font-size:12px;line-height:1.3}.contact .cc b{font-size:clamp(12.5px,3.45vw,15px);line-height:1.3}
+.contact .cc:nth-child(n+3){grid-column:1/-1}
+.contact .map{grid-area:7/1/8/3;aspect-ratio:auto;height:auto;min-height:92px;border-radius:14px}
+}
+/* maket, hizmetler ve sorular da tek ekran */
+@media(max-width:899px){
+#maket{padding-block:16px 28px}.maket .in{gap:14px}.maket .lead{font-size:15px;line-height:1.45;margin-bottom:8px}.maket .note{font-size:12px;line-height:1.35;margin:0}
+.maket .mk-bina{aspect-ratio:auto;height:clamp(170px,calc(100svh - 420px),480px)}.maket .mk-bina img{width:100%;height:100%;object-fit:cover}
+#hizmetler{padding-block:18px 28px}#hizmetler .lead{font-size:15px;line-height:1.45;margin:0}.svc.svc{margin-top:14px}
+#sss{padding-block:18px 28px}.sss .lead{font-size:15px;line-height:1.45;margin:0}.sss-l{margin-top:8px}.sss summary{padding:12px 0;min-height:52px}
+}
+/* kısa ekranlı telefonlar */
+@media(max-width:899px) and (max-height:700px){
+.svc.svc .ic,.svc.svc article:hover .ic{width:34px;height:34px;margin:7px 0}.svc.svc h3{padding-block:10px;font-size:16px}#hizmetler .lead,.maket .lead,.sss .lead{font-size:14px;line-height:1.38}.maket .mk-bina{height:clamp(150px,calc(100svh - 402px),300px)}
+.sss summary{font-size:15.5px;padding:8px 0;min-height:46px}
+
+h2{font-size:clamp(27px,7.8vw,38px)}
+.about .lead,.contact .lead,.vid .lead{font-size:14px;line-height:1.38}.about .lead{margin-top:2px}
+.about .yol span{font-size:13.5px;line-height:1.33}.about .yol b{font-size:16px;line-height:1.2}
+.contact .lead{margin-top:7px}
+.contact .photo{min-height:88px}.contact h2{margin:0 0 4px}
+.contact .cards{gap:6px;margin:7px 0 6px}.contact .cc{min-height:44px;padding:3px 9px}
+.contact .map,.contact .in{min-height:0}.contact .map{min-height:76px}
+.hero .in{padding-top:18px!important;padding-bottom:30px}.hero .kicker{margin-bottom:6px}.hero .row{margin-top:14px}.hero .sub{font-size:16px;line-height:1.4}.hero .btn{min-height:48px}
+}
+
+/* FOTO-BUYUK, 1 Oca: telefonda Hakkımızda ve İletişim fotoğrafları büyük */
+@media(max-width:899px){
+.about .in{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto auto auto}
+.about .ofis{grid-area:1/2/4/3;width:auto;height:clamp(190px,31svh,330px);aspect-ratio:820/1010;align-self:center}.about .ofis img{width:100%;object-position:50% 50%}
+.about .lead{grid-area:3/1;align-self:start}
+.contact .in{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:minmax(170px,1fr) auto auto auto auto auto 84px;gap:0 14px}
+.contact .photo{grid-area:1/1/2/3;min-height:170px;max-height:62vw;margin-bottom:10px}
+.contact .photo img,.contact .photo #par{object-position:50% 45%}
+.contact .kicker{grid-area:2/1}.contact h2{grid-area:3/1;margin:2px 0 0}.contact .gy{grid-area:2/2/4/3;align-self:end}
+.contact .lead{margin-top:8px}.contact .map{min-height:0;height:84px}
+}
+@media(min-width:520px) and (max-width:899px){
+.contact .in{grid-template-columns:minmax(0,54%) minmax(0,1fr);grid-template-rows:auto auto auto 1fr auto auto minmax(92px,1fr);gap:0 18px}
+.contact .photo{grid-area:1/1/5/2;min-height:0;max-height:none;height:auto;aspect-ratio:1492/1100;margin:0;align-self:start}
+.contact .kicker{grid-area:1/2}.contact h2{grid-area:2/2}.contact .gy{grid-area:3/2;margin-top:8px;align-self:start}.contact .lead{grid-area:4/2;margin-top:10px}
+.contact .map{height:auto;min-height:92px}
+}
+/* dar telefon: harita, Instagram ve adresin yanında */
+@media(max-width:519px){
+.contact .in{grid-template-columns:minmax(0,6fr) minmax(0,1fr) minmax(0,5fr);grid-template-rows:minmax(170px,1fr) repeat(7,auto);gap:0 8px}
+.contact .photo{grid-area:1/1/2/4}.contact .kicker{grid-area:2/1/3/4}.contact h2{grid-area:3/1/4/3}.contact .gy{grid-area:2/2/4/4;justify-self:end}
+.contact .lead{grid-area:4/1/5/4;font-size:15px;line-height:1.45;margin-bottom:12px}
+.contact .cards{display:contents}
+.contact .cc{padding:6px 8px;gap:8px}.contact .cc .ic{width:28px;height:28px;flex:none}.contact .cc b{font-size:clamp(11.5px,3.25vw,14px)}
+.contact .cc:nth-child(1){grid-area:6/1/7/2}.contact .cc:nth-child(2){grid-area:6/2/7/4}
+.contact .cc:nth-child(3){grid-area:7/1/8/3;margin-block:8px}.contact .cc:nth-child(4){grid-area:8/1/9/3}
+.contact .map{grid-area:7/3/9/4;align-self:stretch;height:auto;margin:8px 0 0;position:relative;overflow:hidden}.contact .map iframe{position:absolute;inset:0;width:100%;height:100%}
+.contact .photo,.contact .cc{align-self:stretch}.contact .photo{max-height:75vw}.contact .cc:nth-child(1) b{font-size:clamp(11.5px,3.05vw,14px);letter-spacing:-.01em}
+}
+@media(max-width:899px) and (max-height:700px){.about .lead{font-size:13.5px}.about .ofis{height:clamp(172px,28svh,200px)}}
 </style>
 <script>document.documentElement.classList.add('js');if(location.hash.length>1)document.documentElement.classList.add('acyok')</script>
 </head>
@@ -522,7 +656,7 @@ else if(innerWidth>=900&&!document.documentElement.classList.contains('acyok')&&
 
 <header class="top" id="top">
  <a class="brand" href="#giris" aria-label="Erkin Bozdağ Mimarlık ana sayfa"><img class="m" src="img/logo_mark.png" alt=""><img class="w wl" src="img/logo_yazi_beyaz.png" alt="Erkin Bozdağ Mimarlık"><img class="w wd" src="img/logo_yazi_koyu.png" alt=""></a>
- <nav id="nav"><a href="#giris">Ana Sayfa</a><a href="#hizmetler">Hizmetler</a><a href="#isler">Projelerimiz</a><a href="#maket">Maket</a><a href="#hakkimizda">Hakkımızda</a><a href="#iletisim">İletişim</a><a href="#sss">SSS</a></nav>
+ <nav id="nav"><a href="#giris">Ana Sayfa</a><a href="#hizmetler">Hizmetler</a><a href="#isler">Projeler</a><a href="#maket">Maket</a><a href="#hakkimizda">Hakkımızda</a><a class="yt" href="#video">Tanıtım filmi</a><a href="#iletisim">İletişim</a><a href="#sss">SSS</a><a class="yt" data-goatcounter-click="telefon" href="tel:+905078494577">Ara: 0507 849 45 77</a></nav>
  <a class="btn wa js-wa" data-goatcounter-click="whatsapp" href="https://wa.me/905078494577"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-wa"/></svg><span>WhatsApp'tan yaz</span></a>
  <button class="menu" type="button" aria-label="Menü" aria-expanded="false" aria-controls="nav"><i></i><i></i></button>
 </header>
@@ -532,8 +666,8 @@ else if(innerWidth>=900&&!document.documentElement.classList.contains('acyok')&&
  <div class="bg" role="img" aria-label="Mimari plan kâğıdının üstünde kolonların yükselip modern, ahşap detaylı üç katlı bir eve dönüştüğü animasyon (temsili)"><video id="herov" data-src="img/hero_plan_ev_pc.mp4" data-poster="img/hero_plan_ev_son2.jpg" muted playsinline preload="none" aria-hidden="true"></video></div>
  <div class="in">
   <div class="kicker fade" style="color:#9fd6f7;transition-delay:.05s">Balıkesir · Mimarlık Ofisi</div>
-  <h1><span class="line"><span style="transition-delay:0s">Çizimden ruhsata,</span></span> <span class="line yt"><span style="transition-delay:0.1s">şantiyeden iç mimariye</span></span> <span class="line yt"><span style="transition-delay:0.2s">kadar tek ofis,</span></span> <span class="line yp"><span style="transition-delay:0.1s">şantiyeden iç</span></span> <span class="line yp"><span style="transition-delay:0.2s">mimariye kadar</span></span> <span class="line yp"><span style="transition-delay:0.3s">tek ofis,</span></span> <span class="line"><span style="transition-delay:0.35s">tek muhatap.</span></span></h1>
-  <p class="sub fade" style="transition-delay:.45s">Önce bir çayımızı için, hayalinizdeki evi konuşalım.</p>
+  <h1><span class="line"><span style="transition-delay:0s">Önce çizgi, sonra eviniz.</span></span></h1>
+  <p class="sub fade" style="transition-delay:.3s">Çizimden ruhsata, şantiyeden iç mimariye kadar tek ofis, tek muhatap.</p>
   <div class="row fade" style="transition-delay:.6s">
    <a class="btn wa js-wa" data-goatcounter-click="whatsapp" href="https://wa.me/905078494577"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp'tan yaz</a>
    <a class="btn ghost" data-goatcounter-click="telefon" href="tel:+905078494577">0507 849 45 77</a>
@@ -566,6 +700,7 @@ else if(innerWidth>=900&&!document.documentElement.classList.contains('acyok')&&
   <script id="projeler-veri" type="application/json">[{"no": "1", "ad": "Nalçakan Rezidans", "etiket": "Konut ve dükkân", "aciklama": "Köşe parselde, camlı köşeleri yuvarlatılmış bir bina. Üst katlarda daireler, cadde boyunca dükkânlar var.", "kisa": "nalcakan-rezidans", "bilgi": {"Konum": "", "Alan": "", "Kat": "Zemin ve 4 kat", "Daire": "28 daire, 3 dükkân", "Yıl": "", "Durum": "", "Yaptığımız iş": ""}, "gorseller": ["img/projeler/1/1", "img/projeler/1/2", "img/projeler/1/3"]}, {"no": "2", "ad": "3 Katlı Apartman", "etiket": "Konut", "aciklama": "Eğimli arsaya oturan, taş kaplı kaide üstünde üç kat. Koyu saçak ve ahşap görünümlü orta kat cepheyi sakin tutuyor.", "kisa": "3-katli-apartman", "bilgi": {"Konum": "", "Alan": "", "Kat": "3 kat", "Daire": "", "Yıl": "", "Durum": "", "Yaptığımız iş": ""}, "gorseller": ["img/projeler/2/img_3103", "img/projeler/2/img_3104", "img/projeler/2/img_3105", "img/projeler/2/img_3106", "img/projeler/2/img_3102"]}, {"no": "3", "ad": "Halalca Villa", "etiket": "Villa", "aciklama": "Yan yana üç beşik çatı altında iki katlı bir ev. Üst katta geniş, üstü kapalı bir teras; bahçede havuz var.", "kisa": "halalca-villa", "bilgi": {"Konum": "", "Alan": "", "Kat": "2 kat", "Daire": "", "Yıl": "", "Durum": "", "Yaptığımız iş": ""}, "gorseller": ["img/projeler/3/1_1", "img/projeler/3/2_1", "img/projeler/3/3_1"]}, {"no": "4", "ad": "Mutfak Çalışmaları", "etiket": "İç mimari", "aciklama": "Dolap, tezgâh ve ışığın birlikte düşünüldüğü iki mutfak tasarımı.", "kisa": "mutfak-calismalari", "bilgi": {"Konum": "", "Alan": "", "Yıl": "", "Durum": "", "Yaptığımız iş": ""}, "gorseller": ["img/projeler/4/modern_zarafetli_mutfak_ve_yemek_alani", "img/projeler/4/luks_modern_l-seklinde_mutfak"]}]</script>
  </div>
 </section>
+
 
 <section class="band maket fit" id="maket">
  <div class="in">
@@ -603,7 +738,7 @@ else if(innerWidth>=900&&!document.documentElement.classList.contains('acyok')&&
   <div>
    <div class="kicker rv">Tanıtım filmi</div>
    <h2 class="rv d1">Balyoza uzanmadan önce bize uğrayın</h2>
-   <p class="lead rv d2">Duvarı yıkmadan önce taşıyıcı mı değil mi bilmek, hem paranızı hem&nbsp;de&nbsp;evinizi korur. Kısa tanıtım filmimizde bunu güldürerek anlattık.</p>
+   <p class="lead rv d2">Duvarı yıkmadan önce taşıyıcı mı değil mi bilmek, hem paranızı hem&nbsp;de evinizi korur. Kısa tanıtım filmimizde bunu güldürerek anlattık.</p>
    <blockquote class="rv d2">"Çayınız da kahveniz de bizden."</blockquote>
    <a class="btn wa js-wa rv d3" data-goatcounter-click="whatsapp" href="https://wa.me/905078494577"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-wa"/></svg>Projemi konuşalım</a>
   </div>
@@ -619,9 +754,8 @@ else if(innerWidth>=900&&!document.documentElement.classList.contains('acyok')&&
   <div>
    <div class="kicker rv">Bize ulaşın</div>
    <h2 class="rv d1">İletişim</h2>
-   <p class="lead rv d2">Tapunuzu, arsanızın fotoğrafını ya da sadece fikrinizi getirin. <br class="yp">Ofisimizin kapısı açık, çayımız hazır.</p>
+   <p class="lead rv d2">Tapunuzu, arsanızın fotoğrafını ya da sadece fikrinizi getirin.</p>
    <a class="gy rv d2" data-goatcounter-click="google-yorum" href="https://www.google.com/maps/search/?api=1&amp;query=Erkin+Bozda%C4%9F+Mimarl%C4%B1k+Bal%C4%B1kesir" target="_blank" rel="noopener"><b>5,0</b><i aria-hidden="true">★</i><span>Google'da 33 yorum ›</span></a>
-   <p class="saat" id="saat" hidden></p>
    <div class="cards">
     <a class="cc w js-wa rv d1" data-goatcounter-click="whatsapp" href="https://wa.me/905078494577"><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-wa"/></svg></span><span><small>WhatsApp</small><b>Hemen mesaj yazın</b></span><svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
     <a class="cc rv d2" data-goatcounter-click="telefon" href="tel:+905078494577"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><span><small>Telefon</small><b>0507 849 45 77</b></span><svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
@@ -652,20 +786,19 @@ else if(innerWidth>=900&&!document.documentElement.classList.contains('acyok')&&
 <footer><div class="in">
  <div class="f1"><img src="img/logo_yazi_beyaz.png" alt="Erkin Bozdağ Mimarlık"><p>Çizimden ruhsata, şantiyeden iç mimariye kadar tek ofis, tek muhatap.</p></div>
  <nav aria-label="Alt menü"><b>Sayfada</b><a href="#hizmetler">Hizmetler</a><a href="#isler">Projelerimiz</a><a href="#maket">Maket</a><a href="#hakkimizda">Hakkımızda</a><a href="#video">Tanıtım filmi</a><a href="#iletisim">İletişim</a><a href="#sss">Sık sorulan sorular</a></nav>
- <div class="f3"><b>Bize ulaşın</b><a data-goatcounter-click="telefon" href="tel:+905078494577">0507 849 45 77</a><a class="js-wa" data-goatcounter-click="whatsapp" href="https://wa.me/905078494577">WhatsApp</a><a data-goatcounter-click="instagram" href="https://www.instagram.com/mimarerkinbozdag/" target="_blank" rel="noopener">@mimarerkinbozdag</a><a data-goatcounter-click="harita" href="https://www.google.com/maps/search/?api=1&amp;query=Erkin+Bozda%C4%9F+Mimarl%C4%B1k%2C+Cihat+Bilgihan+Cd.+No16%2FA%2C+Karesi%2FBal%C4%B1kesir" target="_blank" rel="noopener">Kuva-i Milliye Mah. Cihat Bilgehan Cd. No:16/A, Karesi / Balıkesir</a><span class="saat-f" id="saatF" hidden></span></div>
+ <div class="f3"><b>Bize ulaşın</b><a data-goatcounter-click="telefon" href="tel:+905078494577">0507 849 45 77</a><a class="js-wa" data-goatcounter-click="whatsapp" href="https://wa.me/905078494577">WhatsApp</a><a data-goatcounter-click="instagram" href="https://www.instagram.com/mimarerkinbozdag/" target="_blank" rel="noopener">@mimarerkinbozdag</a><a data-goatcounter-click="harita" href="https://www.google.com/maps/search/?api=1&amp;query=Erkin+Bozda%C4%9F+Mimarl%C4%B1k%2C+Cihat+Bilgihan+Cd.+No16%2FA%2C+Karesi%2FBal%C4%B1kesir" target="_blank" rel="noopener">Kuva-i Milliye Mah. Cihat Bilgehan Cd. No:16/A, Karesi / Balıkesir</a></div>
  <small>© <span id="yil">2027</span> Erkin Bozdağ Mimarlık</small>
 </div></footer>
 
 <a class="fab js-wa" data-goatcounter-click="whatsapp" href="https://wa.me/905078494577" aria-label="WhatsApp'tan yaz"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-wa"/></svg></a>
 
 <nav class="alt" id="alt" aria-label="Hızlı erişim">
-<a href="#isler" data-b="isler"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 21V9l8-5 8 5v12z"/><path d="M9.5 21v-6h5v6"/></svg>Projeler</a>
-<a href="#maket" data-b="maket"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 2.5l8.5 4.8v9.4L12 21.5l-8.5-4.8V7.3z"/><path d="M12 21.5V12M20.5 7.3 12 12 3.5 7.3"/></svg>Maket</a>
+<a href="#giris" data-b="giris"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3.500 11 12 4l8.500 7"/><path d="M6 9.500V20h12V9.500"/><path d="M10 20v-5.500h4V20"/></svg>Ana Sayfa</a>
+<a href="#hakkimizda" data-b="hakkimizda"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4.500 20.500c.8-4 3.700-6 7.500-6s6.700 2 7.500 6"/></svg>Hakkımızda</a>
 <a class="w js-wa" data-goatcounter-click="whatsapp" href="https://wa.me/905078494577"><i><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><use href="#i-wa"/></svg></i>WhatsApp</a>
-<a data-goatcounter-click="telefon" href="tel:+905078494577"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Ara</a>
-<button type="button" aria-expanded="false" aria-controls="lm"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menü</span></button>
+<a href="#isler" data-b="isler"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 21V4h9v17"/><path d="M13 9h7v12"/><path d="M2.500 21h19"/><path d="M7.500 8h2M7.500 12h2M7.500 16h2M16 13h1.500M16 17h1.500"/></svg>Projeler</a>
+<a href="#maket" data-b="maket"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2.500l8.500 4.800v9.400L12 21.500l-8.500-4.800V7.300z"/><path d="M12 21.500V12M20.500 7.300 12 12 3.500 7.300"/></svg>Maket</a>
 </nav>
-<div class="lm" id="lm"><div role="group" aria-label="Diğer bölümler"><a href="#giris">Ana Sayfa</a><a href="#hizmetler">Hizmetler</a><a href="#hakkimizda">Hakkımızda</a><a href="#video">Tanıtım filmi</a><a href="#iletisim">İletişim ve adres</a><a href="#sss">Sık sorulan sorular</a></div></div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-wa" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2s.2-1.1.1-1.2l-.5-.3z"/></symbol></svg>
 
@@ -683,25 +816,6 @@ const svcs=[
  ["Render","Temel atılmadan evinizin fotoğrafına bakarsınız. Işığıyla, rengiyle, malzemesiyle.",'<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/>']
 ];
 document.getElementById('svc').innerHTML=svcs.map(([t,d,i],k)=>`<article class="rv d${k%3}"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${i}</svg></span><h3>${t}</h3><p>${d}</p></article>`).join('');
-/* açık / kapalı bilgisi. Saatler Erkin Bey'den gelince SAAT doldurulur; boşken canlı sitede hiçbir şey görünmez.
-   Sıra: Pazar, Pazartesi, ... Cumartesi. Kapalı gün: null. Örnek: [null,['09:00','18:00'], ... ,['09:00','13:00']] */
-const M_=['09:00','18:00'],SAAT=[null,M_,M_,M_,M_,M_,M_];/* 31 Ara: Furkan'ın verdiği geçici saatler, Erkin Bey onaylayacak */
-{
- const yerel=/^(localhost|127\.0\.0\.1)$/.test(location.hostname),h=['09:00','18:00'],G=SAAT||(yerel?[null,h,h,h,h,h,null]:null);
- if(G){
-  const gun=['Pazar','Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi'],dk=x=>{const[a,b]=x.split(':');return a*60+ +b},nk=x=>x.replace(':','.');
-  const yaz=()=>{
-   const p=new Intl.DateTimeFormat('en-US',{timeZone:'Europe/Istanbul',weekday:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()),al=t=>p.find(x=>x.type===t).value;
-   const d=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(al('weekday')),m=al('hour')*60+ +al('minute'),b=G[d],acik=b&&m>=dk(b[0])&&m<dk(b[1]);
-   let y='';if(acik)y=`<b>Şu an açığız.</b> Bugün kapanış ${nk(b[1])}.`;
-   else for(let i=0;i<8;i++){const g=G[(d+i)%7];if(g&&(i||m<dk(g[0]))){y=`<b>Şu an kapalıyız.</b> Açılış ${i===0?'bugün':i===1?'yarın':gun[(d+i)%7]+' günü'} ${nk(g[0])}. WhatsApp'tan yazın, açılınca dönelim.`;break}}
-   const e=document.getElementById('saat');e.className='saat'+(acik?' acik':'');e.innerHTML=y+(SAAT?'':' <i>(örnek saat)</i>');e.hidden=false};
-  yaz();setInterval(yaz,60000);
-  const f=[];[1,2,3,4,5,6,0].forEach(i=>{const t=G[i]?nk(G[i][0])+' - '+nk(G[i][1]):'Kapalı',s=f[f.length-1];if(s&&s.t===t)s.b=gun[i];else f.push({a:gun[i],b:null,t})});
-  const F=document.getElementById('saatF');F.innerHTML=f.map(x=>`${x.a}${x.b?' - '+x.b:''}: ${x.t}`).join('<br>')+(SAAT?'':'<br>(örnek saat)');F.hidden=false;
- }
-}
-
 const mq=svcs.map(s=>s[0]).concat(["Tüm uygulama süreci"]);
 const half=mq.map(t=>`<span>${t}</span>`).join('');
 document.getElementById('marq').innerHTML=half+half;
@@ -718,8 +832,8 @@ track.innerHTML=PRJ.map((p,i)=>`<figure class="card proj rv d${i}" data-p="${i}"
  const kay=y=>track.scrollTo({left:(Math.round(track.scrollLeft/adim())+y)*adim(),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
  /* telefon: tek proje görünür, altta nokta ve oklar */
  const [tg,ti]=document.querySelectorAll('#p4n button'),nk=document.querySelector('#p4n span');nk.innerHTML=PRJ.map(()=>'<i></i>').join('');tg.onclick=()=>kay(-1);ti.onclick=()=>kay(1);
- const bak=()=>{const k=Math.round(track.scrollLeft/adim());[...nk.children].forEach((n,j)=>n.classList.toggle('on',j===k));tg.disabled=k<1;ti.disabled=k>=PRJ.length-1;g.disabled=track.scrollLeft<4;i.disabled=track.scrollLeft>track.scrollWidth-track.clientWidth-4};
- g.onclick=()=>kay(-1);i.onclick=()=>kay(1);track.addEventListener('scroll',bak,{passive:true});addEventListener('resize',bak);bak();
+ const bak=()=>{const k=Math.round(track.scrollLeft/(adim()||1));[...nk.children].forEach((n,j)=>n.classList.toggle('on',j===k));tg.disabled=k<1;ti.disabled=k>=PRJ.length-1;g.disabled=track.scrollLeft<4;i.disabled=track.scrollLeft>track.scrollWidth-track.clientWidth-4};
+ g.onclick=()=>kay(-1);i.onclick=()=>kay(1);track.addEventListener('scroll',bak,{passive:true});addEventListener('resize',bak);new ResizeObserver(bak).observe(track);bak();
  let x0=null,s0=0,cekti=false;
  track.addEventListener('pointerdown',e=>{cekti=false;if(e.pointerType==='mouse'&&e.button===0&&innerWidth>=900){x0=e.clientX;s0=track.scrollLeft}});
  addEventListener('pointermove',e=>{if(x0===null)return;const f=e.clientX-x0;if(!cekti&&Math.abs(f)>6){cekti=true;track.classList.add('cek')}if(cekti)track.scrollLeft=s0-f});
@@ -765,7 +879,7 @@ const az=matchMedia('(prefers-reduced-motion: reduce)').matches;
  const sesCiz=()=>{ses.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.500 9.500z"/>'+(v.muted?'<path d="M16 9.500l5 5M21 9.500l-5 5"/>':'<path d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11"/>')+'</svg>'};
  const by=document.getElementById('flmY'),bekle=o=>{by.textContent=o?'Yükleniyor':''};
  v.addEventListener('waiting',()=>{if(sesli)bekle(true)});for(const o of['playing','pause','ended','error'])v.addEventListener(o,()=>bekle(false));
- b.onclick=e=>{e.stopPropagation();sesli=true;b.remove();v.muted=false;v.loop=false;v.controls=!pc();v.src=v.dataset.src;bekle(true);v.play().catch(()=>bekle(false));if(pc()){ses.hidden=false;sesCiz();v.tabIndex=0;v.setAttribute('aria-label','Tanıtım filmi. Durdurmak veya oynatmak için boşluk tuşuna basın.')}v.focus({preventScroll:true})};
+ b.onclick=e=>{e.stopPropagation();sesli=true;b.remove();v.muted=false;if(!pc()){/* küçük önizleme: sesli izlerken tam ekran */v.removeAttribute('playsinline');v.playsInline=false;if(v.requestFullscreen)v.requestFullscreen().catch(()=>{})}v.loop=false;v.controls=!pc();v.src=v.dataset.src;bekle(true);v.play().catch(()=>bekle(false));if(pc()){ses.hidden=false;sesCiz();v.tabIndex=0;v.setAttribute('aria-label','Tanıtım filmi. Durdurmak veya oynatmak için boşluk tuşuna basın.')}v.focus({preventScroll:true})};
  const degis=()=>v.paused?v.play().catch(()=>{}):v.pause();
  kutu.addEventListener('click',e=>{if(!pc()||e.target.closest('a,button,.rl-c'))return;if(!sesli)b.click();else degis()});
  v.addEventListener('keydown',e=>{if(sesli&&!v.controls&&(e.key===' '||e.key==='Enter')){e.preventDefault();degis()}});
@@ -786,15 +900,10 @@ addEventListener('keydown',e=>{if(e.key==='Escape')closeM()});
 const spy=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)links.forEach(a=>a.classList.toggle('act',a.getAttribute('href')==='#'+e.target.id))},{rootMargin:'-45% 0px -50% 0px'});
 ['giris','hizmetler','isler','maket','hakkimizda','video','iletisim','sss'].forEach(id=>{const s=document.getElementById(id);if(s)spy.observe(s)});
 
-/* telefon: 5'li alt çubuk ve alttan açılan menü */
+/* telefon: 5'li alt çubuk (menü sağ üstte) */
 {
- const alt=document.getElementById('alt'),lm=document.getElementById('lm'),mn=alt.querySelector('button');
- const ac=o=>{lm.classList.toggle('ac',o);mn.setAttribute('aria-expanded',String(o))};
- mn.addEventListener('click',()=>ac(!lm.classList.contains('ac')));
- lm.addEventListener('click',e=>{if(e.target===lm||e.target.closest('a'))ac(false)});
- alt.addEventListener('click',e=>{if(e.target.closest('a'))ac(false)});
- addEventListener('keydown',e=>{if(e.key==='Escape'&&lm.classList.contains('ac')){ac(false);mn.focus()}});
- const sp=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){const id=e.target.id;let v=false;for(const a of alt.querySelectorAll('[data-b]')){const o=a.dataset.b===id;a.classList.toggle('on',o);o?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current');v=v||o}mn.classList.toggle('on',!v);for(const a of lm.querySelectorAll('a'))a.classList.toggle('on',a.hash==='#'+id)}},{rootMargin:'-45% 0px -50% 0px'});
+ const alt=document.getElementById('alt');
+ const sp=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)for(const a of alt.querySelectorAll('[data-b]')){const o=a.dataset.b===e.target.id;a.classList.toggle('on',o);o?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')}},{rootMargin:'-45% 0px -50% 0px'});
  document.querySelectorAll('main section[id]').forEach(x=>sp.observe(x));
  /* hizmetler: yalnız telefonda dokununca açılır */
  const tel=matchMedia('(max-width:899px)'),hz=[...document.querySelectorAll('#svc article')];
