@@ -794,7 +794,7 @@ footer small{grid-column:1/-1;border-top:1px solid #262e5c;padding-top:20px;font
 
 <!-- AÇILIŞ -->
 <div id="ac">
- <video data-tel="img/hero_plan_ev_tel4.mp4" data-ilk="img/hero_plan_ev_ilk3.jpg" data-pc="img/hero_plan_ev_pc.mp4" data-ilkpc="img/hero_plan_ev_ilkpc.jpg" muted playsinline preload="auto" disablepictureinpicture aria-hidden="true"></video>
+ <video data-tel="img/hero_plan_ev_tel5.mp4" data-ilk="img/hero_plan_ev_ilk3.jpg" data-pc="img/hero_plan_ev_pc.mp4" data-ilkpc="img/hero_plan_ev_ilkpc.jpg" muted playsinline preload="auto" disablepictureinpicture aria-hidden="true"></video>
  <div class="acb" aria-hidden="true"><img src="img/logo_mark.png" alt=""><img src="img/logo_yazi_koyu.png" alt=""></div>
  <button type="button">Geç ›</button>
 </div>
@@ -1305,6 +1305,24 @@ const acilisiOynat=()=>{
   /* veri geldiği hâlde oynamıyorsa yedeğe geç; hâlâ iniyorsa bekle */
   const basladiMi=()=>{if(bitti||yedekte||video.currentTime>=.05)return;if(video.paused||video.readyState>=3)yedegeGec();else setTimeout(basladiMi,1000)};
   setTimeout(basladiMi,2500);
+  /* yavaş internette başlar başlamaz takılmasın: 1,5 sn'lik bölüm inene kadar (en çok 1,2 sn) ilk karede bekler; hızlı internette hiç beklemez */
+  const payVar=()=>{const inen=inenSure();return inen>=video.currentTime+1.5||inen>=video.duration-.15};
+  const ilkPay=()=>{
+   if(bitti||yedekte||video.currentTime>.3||payVar())return;
+   video.pause();const son=performance.now()+1200;
+   const surdur=()=>{if(bitti||yedekte)return;if(payVar()||performance.now()>son)video.play().catch(yedegeGec);else setTimeout(surdur,60)};
+   surdur();
+  };
+  if(video.currentTime>0)ilkPay();else video.addEventListener('playing',ilkPay,{once:true});
+  /* internet yetişmez de video yarıda duraklarsa (toplam 1 sn) donuk karede bekletme, siteyi aç.
+     Tarayıcı duraklamayı her zaman bildirmediği için geçen süre ile videonun ilerleyişi karşılaştırılır */
+  let kayip=0,onceAn=performance.now(),onceYer=0;
+  const gozcu=setInterval(()=>{
+   if(bitti||yedekte)return clearInterval(gozcu);
+   const an=performance.now(),yer=video.currentTime,gecen=Math.min(400,an-onceAn);
+   if(onceYer>.1&&!video.paused&&!document.hidden&&!video.ended)kayip=Math.max(0,kayip+gecen-(yer-onceYer)*1000);
+   onceAn=an;onceYer=yer;if(kayip>1000)bitir();
+  },200);
  }else{
   tamamiInince(anaGorselAc);
   /* takılmadan oynayacak kadar inince başlar: ya tamamı indi ya da bu hızla kalanı oynarken yetişecek */
