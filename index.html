@@ -759,6 +759,28 @@ footer small{grid-column:1/-1;border-top:1px solid #262e5c;padding-top:20px;font
  .js .p4 .card.rv{opacity:1;transform:none}
 }
 
+/* ===== 20. BÜYÜK EKRAN: laptop düzeni aynı kalır, ekranla orantılı büyür (--z kat) ===== */
+@media(min-width:1850px) and (min-height:900px){
+ :root{--z:1.15}
+ .top,.hero .in,.scroll-cue,.marq,.band>.in,.band>.isik,footer .in,.fab,.lb{zoom:var(--z)}
+ .fit{padding-top:calc(84px*var(--z));padding-bottom:calc(22px*var(--z))}
+ .hero{min-height:calc(100svh - 84px*var(--z))}
+ .hero .in{padding-inline:calc(5vw/var(--z))}
+ .hero h1{font-size:calc(min(3.45vw,9svh)/var(--z))}
+ .scroll-cue{right:calc(5vw/var(--z))}
+ .marq{height:84px}
+ .sss{padding-block:calc(120px*var(--z))}
+ footer{padding-block:calc(56px*var(--z)) calc(40px*var(--z))}
+ .top{padding-inline:calc(4vw/var(--z))}
+ .top.on{inset:10px calc(3vw/var(--z)) auto;padding-inline:20px 8px}
+ .p4 .card{height:clamp(300px,calc(100svh/var(--z) - 330px),540px)}
+ .lb-r img{max-height:calc(100svh/var(--z) - 205px)}
+}
+@media(min-width:2200px) and (min-height:1060px){:root{--z:1.35}}
+@media(min-width:2400px) and (min-height:1220px){:root{--z:1.6}}
+@media(min-width:3000px) and (min-height:1500px){:root{--z:1.9}}
+@media(min-width:3600px) and (min-height:1850px){:root{--z:2.3}}
+
 /* ===== 19. AZ HAREKET İSTEYEN ZİYARETÇİ ===== */
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{animation:none!important;transition:none!important}
@@ -1028,16 +1050,17 @@ kaydirak.innerHTML=PROJELER.map((p,i)=>`<figure class="card proj rv${i?' d'+i:''
 
  /* bilgisayarda fareyle tutup sürükleme */
  let basX=null,basKayma=0,surukledi=false;
+ const kat=()=>kaydirak.currentCSSZoom||1;/* büyük ekranda sayfa büyütülür: fare yolu aynı ölçüye çevrilir */
  kaydirak.addEventListener('pointerdown',e=>{surukledi=false;if(e.pointerType==='mouse'&&e.button===0&&genisMi()){basX=e.clientX;basKayma=kaydirak.scrollLeft}});
  addEventListener('pointermove',e=>{
   if(basX===null)return;
-  const fark=e.clientX-basX;
+  const fark=(e.clientX-basX)/kat();
   if(!surukledi&&Math.abs(fark)>6){surukledi=true;kaydirak.classList.add('cek')}
   if(surukledi)kaydirak.scrollLeft=basKayma-fark;
  });
  const birak=e=>{
   if(basX===null)return;
-  const fark=e.clientX-basX;basX=null;
+  const fark=(e.clientX-basX)/kat();basX=null;
   if(!surukledi)return;
   const kac=Math.abs(fark)>50?-Math.sign(fark)*Math.max(1,Math.round(Math.abs(fark)/adim())):0;
   kaydirak.scrollTo({left:(Math.round(basKayma/adim())+kac)*adim(),behavior:'smooth'});
