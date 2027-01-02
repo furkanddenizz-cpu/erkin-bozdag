@@ -458,12 +458,9 @@ html:not(.js) #ac{display:none}
 }
 
 /* ===== 11. HAKKIMIZDA (#hakkimizda) ===== */
+/* 2 Ocak 2027: fotoğraf kaldırıldı, yalnız yazı. Bilgisayarda dört adım yan yana, telefonda alt alta */
 .about{background:#efe9e0}
 .about .kicker{color:#115bbd}
-.about .in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(30px,5vw,70px);align-items:center}
-.ofis{position:relative;margin:0;border-radius:20px;overflow:hidden;aspect-ratio:4/5;background:var(--navy)}
-.ofis img{width:100%;height:100%;object-fit:cover}
-.ofis figcaption{position:absolute;inset:auto 0 0 0;padding:60px 22px 18px;color:#fff;font-size:15px;font-weight:500;background:linear-gradient(transparent,rgba(8,10,30,.75))}
 .yol{display:grid;grid-template-columns:minmax(0,1fr);gap:0;list-style:none;margin:28px 0 0;padding:0;counter-reset:a}
 .yol li{position:relative;counter-increment:a;padding:0 0 26px 66px;opacity:0;transform:translateY(20px);transition:opacity .7s,transform .7s var(--ez)}
 html:not(.js) .yol li,.yol.on li{opacity:1;transform:none}
@@ -475,35 +472,35 @@ html:not(.js) .yol li,.yol.on li{opacity:1;transform:none}
 .yol.on li:not(:last-child)::after{transform:none}
 .yol b{display:block;font:700 19px/1.3 Archivo,sans-serif;margin-bottom:3px}
 .yol span{display:block;font-size:16px;line-height:1.55;color:var(--mut);max-width:54ch;text-align:left}
-@media(min-width:900px) and (min-height:480px){
- .about .ofis{aspect-ratio:auto;height:min(calc(100svh - 130px),640px)}
- .yol{margin-top:clamp(14px,3svh,30px)}
- .yol li{padding-bottom:clamp(10px,2.6svh,26px)}
- .yol span{font-size:clamp(14px,2.3svh,16px)}
+@media(min-width:900px){/* bilgisayar */
+ .about h2{margin:10px 0 0}
+ .about .lead{max-width:none;margin:clamp(12px,2.2svh,20px) 0 0;font-size:clamp(17px,1.45vw,21px);line-height:1.55;color:var(--ink)}
+ .about .lead span{display:block} /* her cümle bir satır */
+ .yol{grid-template-columns:repeat(4,minmax(0,1fr));column-gap:clamp(24px,3vw,44px);margin-top:clamp(34px,8svh,72px)}
+ .yol li,.yol li:last-child{padding:70px 0 0}
+ .yol li::before{width:48px;height:48px;font-size:19px}
+ .yol li:not(:last-child)::after{left:48px;right:calc(-1*clamp(24px,3vw,44px));top:23px;bottom:auto;width:auto;height:2px;background:linear-gradient(90deg,#1567d3,#0b93dd);transform:scaleX(0);transform-origin:0 50%}
+ .yol b{font-size:20px;margin-bottom:8px}
+ .yol span{font-size:16.5px}
 }
 @media(max-width:899px){/* telefon */
  .about{padding-block:14px 26px}
- .about .in>div{display:contents}
- .about .kicker{margin:0;align-self:end;grid-area:1/1}
- .about h2{margin:0;grid-area:2/1;align-self:start}
- .about .lead{font-size:15px;line-height:1.45;margin:0;max-width:none;margin-top:6px;grid-area:3/1;align-self:start}
- .about .in{gap:6px 16px;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto auto auto}
- .about .ofis{order:0;border-radius:14px;grid-area:1/2/4/3;width:auto;height:clamp(190px,31svh,330px);aspect-ratio:820/1010;align-self:center}
- .about .ofis img{height:100%;object-fit:cover;width:100%;object-position:50% 50%}
- .about .ofis figcaption{display:none}
- .about .yol{grid-area:4/1/5/3;margin-top:clamp(8px,1.8svh,18px)}
- .about .yol li{padding:0 0 clamp(6px,1.5svh,18px) 48px}
- .about .yol li::before{width:34px;height:34px;font-size:15px}
- .about .yol li:not(:last-child)::after{left:16px;top:34px}
- .about .yol b{font-size:17px;margin-bottom:1px}
+ .about h2{margin:0}
+ .about .lead{font-size:17px;line-height:1.5;margin:10px 0 0;max-width:none;color:var(--ink)}
+ .about .yol{margin-top:clamp(18px,3.6svh,34px)}
+ .about .yol li{padding:0 0 clamp(14px,2.7svh,28px) 58px}
+ .about .yol li::before{width:40px;height:40px;font-size:17px}
+ .about .yol li:not(:last-child)::after{left:19px;top:40px}
+ .about .yol b{font-size:18px;margin-bottom:3px}
  .about .yol li:last-child{padding-bottom:0}
- .about .yol span{font-size:14.5px;line-height:1.4}
+ .about .yol span{font-size:15.5px;line-height:1.48}
 }
 @media(max-width:899px) and (max-height:700px){
- .about .lead{line-height:1.38;margin-top:2px;font-size:13.5px}
- .about .yol span{font-size:13.5px;line-height:1.33}
+ .about .lead{font-size:15px;line-height:1.42;margin-top:6px}
+ .about .yol{margin-top:14px}
+ .about .yol li{padding-bottom:10px}
  .about .yol b{font-size:16px;line-height:1.2}
- .about .ofis{height:clamp(172px,28svh,200px)}
+ .about .yol span{font-size:14px;line-height:1.38}
 }
 
 /* ===== 12. TANITIM FİLMİ (#video) ===== */
@@ -889,11 +886,10 @@ if(!kok.classList.contains('acyok')&&!matchMedia('(prefers-reduced-motion: reduc
 <!-- HAKKIMIZDA -->
 <section class="band about fit" id="hakkimizda"><div class="isik" aria-hidden="true"><i></i></div>
  <div class="in">
-  <figure class="ofis rv"><img src="img/ofis_ic_kirpik.jpg" width="820" height="1010" alt="Erkin Bozdağ Mimarlık ofisinin içi: cam kapı, büyük pencereler ve raylı aydınlatma" loading="lazy"><figcaption>Ofisimizin içi, Karesi / Balıkesir</figcaption></figure>
   <div>
    <div class="kicker rv">Hakkımızda</div>
    <h2 class="rv d1">Biz kimiz?</h2>
-   <p class="lead rv d2">Balıkesir Karesi'de bir mimarlık ofisiyiz. Evinizin ilk çizgisinden anahtarına kadar karşınızda hep aynı kişiyi bulursunuz.</p>
+   <p class="lead rv d2">Balıkesir Karesi'de bir mimarlık ofisiyiz. <span>Evinizin ilk çizgisinden anahtarına kadar karşınızda hep aynı kişiyi bulursunuz.</span></p>
    <ol class="yol">
     <li><b>Dinleriz</b><span>Tapunuzla, arsanızın fotoğrafıyla ya da sadece fikrinizle gelin. İhtiyacınızı birlikte çıkarırız.</span></li>
     <li><b>Çizeriz</b><span>Taslağı ve 3D modeli önceden görürsünüz. Değişiklikleri henüz çizim aşamasındayken yaparız.</span></li>
