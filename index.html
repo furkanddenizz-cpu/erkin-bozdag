@@ -1282,11 +1282,11 @@ const acilisiOynat=()=>{
  const yedegeGec=()=>{
   if(yedekte||bitti)return;yedekte=true;
   anaGorselAc();video.pause();
-  const dar=!genisMi(),[avif,webp]=dar?['img/hero_plan_ev_kare2.avif','img/hero_plan_ev_kare.webp']:['img/hero_plan_ev2.avif','img/hero_plan_ev.webp'];
+  const dar=!genisMi(),[avif,webp]=dar?['img/hero_plan_ev_kare3.avif','img/hero_plan_ev_kare3.webp']:['img/hero_plan_ev2.avif','img/hero_plan_ev.webp'];
   const resim=new Image();resim.alt='';resim.className=dar?'anim kare':'anim';
   if(dar){video.removeAttribute('src');video.load()}
   let webpDenendi=false;
-  resim.onload=()=>{if(bitti)return;video.replaceWith(resim);perde.classList.add('oynuyor');setTimeout(bitir,6900)};
+  resim.onload=()=>{if(bitti)return;video.replaceWith(resim);perde.classList.add('oynuyor');setTimeout(bitir,dar?5900:6900)};
   resim.onerror=()=>{if(webpDenendi||bitti)return bitir();webpDenendi=true;resim.src=webp};
   resim.src=avif;
   setTimeout(()=>{if(!resim.complete)bitir()},9000);
