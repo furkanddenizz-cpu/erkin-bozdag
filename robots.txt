@@ -1,4 +1,2 @@
 User-agent: *
 Allow: /
-
-Sitemap: https://furkanddenizz-cpu.github.io/erkin-bozdag/sitemap.xml
